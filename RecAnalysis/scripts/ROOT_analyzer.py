@@ -38,6 +38,30 @@ Energy_label = "14TeV"
 BenchMark = "BM500-HadLepSemilepA"
 process = "gg-hhj_pp-tthj"
 
+# Cross-sections and Branching Ratios
+
+enhancement = 2.16
+xs_gg_hh_NNLL_sm = 39.59 * 1000 # ab
+xs_gg_hhj_LQs = enhancement * xs_gg_hh_NNLL_sm
+
+xs_pp_tthj = 1
+
+BR_h_tata = 0.067
+BR_h_bb = 0.58
+
+BR_t_Wb = 1
+
+BR_W_qq = 0.67
+BR_W_lvl = 0.22 # Considero e y u
+
+# Calculos
+
+xs_signal = xs_gg_hhj_LQs * (2 * BR_h_tata * BR_h_bb)
+xs_had = xs_pp_tthj * (BR_t_Wb**2 * BR_h_tata * BR_W_qq**2)
+xs_lep = xs_pp_tthj * (BR_t_Wb**2 * BR_h_tata * BR_W_lvl**2)
+xs_semilep = xs_pp_tthj * (BR_t_Wb**2 * BR_h_tata * 2 * BR_W_lvl * BR_W_qq)
+
+
 # Paths
 #
 # Estructura de dos niveles:
@@ -57,18 +81,18 @@ process = "gg-hhj_pp-tthj"
 rutas = {
     "LQ - gg > hhj": {
         "BP1 1.8M": dict(patron="/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
-                         xs=6997.0),
+                         xs=xs_signal),
         "BP1 1.2M":   dict(patron="/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root",
-                         xs=6997.0),
+                         xs=xs_signal),
     },
 
     "BG - pp > tthj": {
         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_pp_tthj_h-tata_1800k_104_*_delphes_events.root",
-                          xs=2932.6),
-        "Semi-lep A": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep_A/ROOTs/output_pp_tthj_semilep_A_126_*_delphes_events.root",
-                          xs=9962), 
+                          xs=xs_lep),
+        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep_A/ROOTs/output_*_delphes_events.root",
+                          xs=xs_semilep), 
         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_pp_tthj_had_119_*_delphes_events.root",
-                          xs=17778.7),
+                          xs=xs_had),
     },
 
 #   OJO: la produccion pp_tthj-semilep NO es semileptonica. Su card de MadSpin declara
