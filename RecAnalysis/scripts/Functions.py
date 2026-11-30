@@ -28,15 +28,19 @@ def pi_formatter(x, pos):
         return rf"${int(n)}\pi$"
     return rf"${int(2*n)}\pi/2$"
 
-def print_sample_info(Delphes, Energy_label, Total_events, time_of_flight, data_to_analyse):
+# FIX: la firma no coincidia con como se llama en ROOT_analyzer. Se la llamaba con
+#      (Delphes, Energy_label, BenchMark, process, data_to_analyse), o sea que BenchMark
+#      se imprimia bajo "Total events" y process bajo "Time of flight". Ajusto la firma
+#      a lo que realmente se pasa en lugar de tocar el llamado.
+def print_sample_info(Delphes, Energy_label, BenchMark, process, data_to_analyse):
 
     print("┌────────────────────────────────────────────────┐")
     print("│                 SAMPLE INFORMATION             │")
     print("├────────────────────────────────────────────────┤")
     print(f"│ Delphes       : {Delphes:<31}│")
     print(f"│ Energy        : {Energy_label:<31}│")
-    print(f"│ Total events  : {Total_events:<31}│")
-    print(f"│ Time of flight: {time_of_flight:<31}│")
+    print(f"│ BenchMark     : {BenchMark:<31}│")
+    print(f"│ Process       : {process:<31}│")
     print("├────────────────────────────────────────────────┤")
     print(f"│ Dataset       : {data_to_analyse:<31}│")
     print("└────────────────────────────────────────────────┘")
@@ -132,7 +136,8 @@ def Taus_and_bjets(jets):
     taus = jets[(jets['TauTag'] == 1) & (jets['BTag'] == 0)]
     bjets = jets[(jets['TauTag'] == 0) & (jets['BTag'] == 1)]
 
-    N_events = len(ak.sum(jets, axis=1))
+    N_events = len(jets)      # FIX: antes era len(ak.sum(jets, axis=1)), que daba lo mismo
+                              #      de casualidad (suma los records y mide el largo).
     N_taus = ak.num(taus, axis=1)
     N_bjets = ak.num(bjets, axis=1)
 
@@ -143,7 +148,9 @@ def kinematic_hierarchical_order(taus, bjets):
     taus_cut, bjets_cut = taus[mask], bjets[mask]
     tau1, tau2 = taus_cut[:,0], taus_cut[:,1]
     b1, b2     = bjets_cut[:,0], bjets_cut[:,1]
-    return tau1, tau2, b1, b2, taus_cut, bjets_cut
+    # Devuelvo tambien la mascara: ROOT_analyzer la necesita para arrastrar el indice
+    # de subproceso (origen) por esta seleccion. Antes quedaba encerrada aca adentro.
+    return tau1, tau2, b1, b2, taus_cut, bjets_cut, mask
 
 def PT_and_IM_of_products(tau1, tau2, b1, b2):
     
