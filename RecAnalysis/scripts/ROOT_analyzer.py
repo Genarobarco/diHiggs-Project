@@ -33,10 +33,10 @@ Pre_eta_jet = 2.5
 Pre_PT_track = 0      # GeV
 Pre_eta_track = 2.5
 
-Delphes = "HL-LHC"
+Delphes = "ComparacionBGsHad"
 Energy_label = "14TeV"
-BenchMark = "BM500-AllBGs"
-process = "gg-hhj_pp-tthj"
+BenchMark = "Pruebas"
+process = "pp-tthj-had"
 
 # Cross-sections and Branching Ratios
 
@@ -78,22 +78,36 @@ xs_semilep = xs_pp_tthj * (BR_t_Wb**2 * BR_h_tata * 2 * BR_W_lvl * BR_W_qq)
 #     numero de eventos, la mezcla quedaria determinada por cuantos eventos se
 #     generaron de cada uno y no por la fisica.
 
-rutas = {
-    "LQ - gg > hhj": {
-        "BP1 1.8M": dict(patron="/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
-                         xs=xs_signal),
-        "BP1 1.2M":   dict(patron="/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root",
-                         xs=xs_signal),
-    },
 
-    "BG - pp > tthj": {
-        "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_pp_tthj_h-tata_1800k_104_*_delphes_events.root",
-                          xs=xs_lep),
-        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
-                          xs=xs_semilep), 
+rutas = {
+    "BG - pp > tthj - Viejo": {
         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_pp_tthj_had_119_*_delphes_events.root",
                           xs=xs_had),
     },
+    "BG - pp > tthj - Nuevo": {
+        "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had_more/ROOTs/output_pp_tthj_had_144_*_delphes_events.root",
+                          xs=xs_had),
+    },
+}
+
+
+
+# rutas = {
+#     "LQ - gg > hhj": {
+#         "BP1 1.8M": dict(patron="/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
+#                          xs=xs_signal),
+#         "BP1 1.2M":   dict(patron="/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root",
+#                          xs=xs_signal),
+#     },
+# 
+#     "BG - pp > tthj": {
+#         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_pp_tthj_h-tata_1800k_104_*_delphes_events.root",
+#                           xs=xs_lep),
+#         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
+#                           xs=xs_semilep), 
+#         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_pp_tthj_had_119_*_delphes_events.root",
+#                           xs=xs_had),
+#     },
 
 #   OJO: la produccion pp_tthj-semilep NO es semileptonica. Su card de MadSpin declara
 #   dos canales por top de forma independiente, asi que genera las cuatro combinaciones
@@ -104,7 +118,7 @@ rutas = {
 #       "semileptonico": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_pp_tthj_had_120_*_delphes_events.root",
 #                             xs=53074.5),
 #   },
-}
+# }
 
 
 # ============================================================================

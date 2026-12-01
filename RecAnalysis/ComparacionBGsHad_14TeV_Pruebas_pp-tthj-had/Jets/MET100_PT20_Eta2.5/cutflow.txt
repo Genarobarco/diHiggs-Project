@@ -1,0 +1,12 @@
+BenchMark: Pruebas
+Process: pp-tthj-had
+Delphes: ComparacionBGsHad
+$\sqrt{s}$ = 14TeV
+MET > 100 GeV
+$p_T$ > 20 GeV
+$|\eta| < 2.5$
+
+Muestra             Generados  Pasan MET  Acept. MET  Sel. 2t+2b   Acept.  Acept. tot.  Ev. doble tag  % doble
+----------------------------------------------------------------------------------------------------------------
+BG - pp > tthj - Viejo     858427     156678      18.25%        5792    3.70%        0.67%          17773   11.34%
+BG - pp > tthj - Nuevo     114709      21042      18.34%         705    3.35%        0.61%           2369   11.26%
