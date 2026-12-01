@@ -44,7 +44,7 @@ enhancement = 2.16
 xs_gg_hh_NNLL_sm = 39.59 * 1000 # ab
 xs_gg_hhj_LQs = enhancement * xs_gg_hh_NNLL_sm
 
-xs_pp_tthj = 1
+xs_pp_tthj = 0.4632 * 1000000 # ab
 
 BR_h_tata = 0.067
 BR_h_bb = 0.58
@@ -89,7 +89,7 @@ rutas = {
     "BG - pp > tthj": {
         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_pp_tthj_h-tata_1800k_104_*_delphes_events.root",
                           xs=xs_lep),
-        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep_A/ROOTs/output_*_delphes_events.root",
+        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
                           xs=xs_semilep), 
         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_pp_tthj_had_119_*_delphes_events.root",
                           xs=xs_had),
