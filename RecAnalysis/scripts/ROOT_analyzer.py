@@ -35,7 +35,7 @@ Pre_eta_track = 2.5
 
 Delphes = "HL-LHC"
 Energy_label = "14TeV"
-BenchMark = "BM500-HadLepSemilepA"
+BenchMark = "BM500-AllBGs"
 process = "gg-hhj_pp-tthj"
 
 # Cross-sections and Branching Ratios
