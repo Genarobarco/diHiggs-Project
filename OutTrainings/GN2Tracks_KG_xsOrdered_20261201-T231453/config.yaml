@@ -17,7 +17,7 @@ trainer:
       online: null
       prefix: null
     dict_kwargs:
-      name: GN2Tau_tracks_V05_xsOrdered
+      name: GN2Tracks_KG_xsOrdered
   callbacks:
   - class_path: salt.callbacks.Checkpoint
     init_args:
@@ -74,7 +74,7 @@ trainer:
   plugins: null
   sync_batchnorm: false
   reload_dataloaders_every_n_epochs: 0
-  default_root_dir: /home/gbarco/DiHiggsProject/OutTrainings/GN2Tau_tracks_V05_xsOrdered_20261201-T231453
+  default_root_dir: /home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_xsOrdered_20261201-T231453
   enable_autolog_hparams: true
   model_registry: null
 model:
@@ -195,7 +195,7 @@ data:
   num_val: -1
   num_test: -1
   move_files_temp: null
-  class_dict: /home/gbarco/DiHiggsProject/OutTrainings/GN2Tau_tracks_V05_xsOrdered_20261201-T231453/class_dict.yaml
+  class_dict: /home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_xsOrdered_20261201-T231453/class_dict.yaml
   test_file: /mnt/R5/gbarco/TrainingV05_KGC_AllBGs_XsOrdered/pp_output_test.h5
   train_vds_path: null
   val_vds_path: null
@@ -206,7 +206,7 @@ data:
   prefetch_factor: 2
   multiprocessing_context: null
   config_s3: null
-  norm_dict: /home/gbarco/DiHiggsProject/OutTrainings/GN2Tau_tracks_V05_xsOrdered_20261201-T231453/norm_dict.yaml
+  norm_dict: /home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_xsOrdered_20261201-T231453/norm_dict.yaml
   variables:
     tracks:
     - PT
@@ -231,7 +231,7 @@ data:
   ignore_finite_checks: false
   recover_malformed: false
   transforms: null
-name: GN2Tau_tracks_V05_xsOrdered
+name: GN2Tracks_KG_xsOrdered
 force: false
 tag: false
 compile: false
