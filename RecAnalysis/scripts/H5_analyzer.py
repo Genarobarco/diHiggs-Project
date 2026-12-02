@@ -28,14 +28,14 @@ Pre_eta_jet = 2.5
 Pre_PT_track = 0      # GeV
 Pre_eta_track = 2.5
 
-Delphes = "HL-LHC"
-Energy_label = "14TeV"
-BenchMark = "BM500_AllBGs"
-process = "gg-hhj_pp-tthj"
+Delphes = "Prueba"
+Energy_label = "-"
+BenchMark = "-"
+process = "-"
 
 # --- Archivos de test (entrada de salt test) y salidas del clasificador (salida de salt test)
 TEST_DIR = Path("/mnt/R5/gbarco/TrainingV05_KGC_AllBGs_XsOrdered/")
-CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tau_tracks_V05_xsOrdered_20261201-T231453/ckpts/")
+CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_xsOrdered_20261201-T231453/ckpts/")
 N_EPOCH = "049"
 
 # --- Corte en el clasificador: D = log(p_tau / p_qcd)
