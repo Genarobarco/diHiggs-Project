@@ -30,8 +30,8 @@ Pre_eta_track = 2.5
 
 Delphes = "HL-LHC"
 Energy_label = "14TeV"
-BenchMark = "BM500"
-process = "gg-hhj"
+BenchMark = "BM500_AllBGs"
+process = "gg-hhj_pp-tthj"
 
 # --- Archivos de test (entrada de salt test) y salidas del clasificador (salida de salt test)
 TEST_DIR = Path("/mnt/R5/gbarco/TrainingV05_KGC_AllBGs_XsOrdered/")

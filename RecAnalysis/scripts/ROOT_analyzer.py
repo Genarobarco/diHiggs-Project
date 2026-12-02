@@ -80,11 +80,11 @@ xs_semilep = xs_pp_tthj * (BR_t_Wb**2 * BR_h_tata * 2 * BR_W_lvl * BR_W_qq)
 
 
 
- rutas = {
+rutas = {
      "LQ - gg > hhj": {
-         "BP1 1.8M": dict(patron="/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
+         "BP500 1.8M": dict(patron="/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
                           xs=xs_signal),
-         "BP1 1.2M":   dict(patron="/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root",
+         "BP500 1.2M":   dict(patron="/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root",
                           xs=xs_signal),
      },
  
