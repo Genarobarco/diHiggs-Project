@@ -34,8 +34,8 @@ BenchMark = "BM500"
 process = "gg-hhj"
 
 # --- Archivos de test (entrada de salt test) y salidas del clasificador (salida de salt test)
-TEST_DIR = Path("/mnt/R5/gbarco/TrainingV04-KGC_Balaced/")
-CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_HadLep-Balanced_20261126-T181353/ckpts/")
+TEST_DIR = Path("/mnt/R5/gbarco/TrainingV05_KGC_AllBGs_XsOrdered/")
+CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tau_tracks_V05_xsOrdered_20261201-T231453/ckpts/")
 N_EPOCH = "049"
 
 # --- Corte en el clasificador: D = log(p_tau / p_qcd)
@@ -47,7 +47,7 @@ GNN_CUT = None
 # nombre de cada muestra : (sufijo de los archivos de test, color)
 muestras = {
     "LQ - gg > hhj": ("signal", "tab:blue"),
-    "BG Had&Lep - pp > tthj": ("background", "tab:red"),
+    "BG - pp > tthj": ("background", "tab:red"),
 }
 
 # ============================================================================
