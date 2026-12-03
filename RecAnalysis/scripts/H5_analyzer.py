@@ -34,8 +34,8 @@ BenchMark = "-"
 process = "-"
 
 # --- Archivos de test (entrada de salt test) y salidas del clasificador (salida de salt test)
-TEST_DIR = Path("/mnt/R5/gbarco/TrainingV05_KGC_AllBGs_XsOrdered/")
-CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_xsOrdered_20261201-T231453/ckpts/")
+TEST_DIR = Path("/mnt/R5/gbarco/TrainingV06_KGC_XsOrdered_50j/")
+CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_V06_xsOrdered_50j_20261203-T134008/ckpts/")
 N_EPOCH = "049"
 
 # --- Corte en el clasificador: D = log(p_tau / p_qcd)

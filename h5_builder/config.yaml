@@ -31,7 +31,7 @@ tables:
       - Charge
 
   - name: 'Jets'
-    n_rows: 10
+    n_rows: 50
     prefixes: 'Jet'
     separator: '.'
     cuts:
