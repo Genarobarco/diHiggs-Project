@@ -44,11 +44,43 @@ N_EPOCH = "049"
 GNN_WP = 0.70
 GNN_CUT = None
 
-# nombre de cada muestra : (sufijo de los archivos de test, color)
-muestras = {
-    "LQ - gg > hhj": ("signal", "tab:blue"),
-    "BG - pp > tthj": ("background", "tab:red"),
+# ----------------------------------------------------------------------------
+# Muestras: cada una es una LISTA de archivos que se concatenan para sumar
+# estadistica. Hacen falta dos h5 por archivo:
+#
+#   test : el h5 que entro a salt test, con la cinematica (delphes_jets, tracks)
+#   pred : la salida de salt test correspondiente, con los scores por evento
+#
+# Se da "pred" explicito, o "sufijo" y se busca en CKPT_DIR con el patron
+# epoch=<N_EPOCH>-*__test_<sufijo>*.h5, que es como venia funcionando.
+#
+# El corte del clasificador y la normalizacion se aplican sobre la muestra YA
+# concatenada, asi que las curvas solida y punteada de cada muestra comparten
+# denominador: el total de eventos de esa muestra antes del clasificador.
+# ----------------------------------------------------------------------------
+
+rutas = {
+    "LQ - gg > hhj": dict(
+        color="tab:blue",
+        archivos=[
+            dict(test=TEST_DIR / "pp_output_test_signal.h5", sufijo="signal"),
+            # Para sumar una tanda nueva sin volver a mergear, se agrega otra linea
+            # con su propio par. Si la prediccion no esta en CKPT_DIR, va explicita:
+            # dict(test=OTRO_DIR / "pp_output_test_signal_v2.h5",
+            #      pred=OTRO_CKPT / "epoch=049-val_loss=0.00000__test_signal_v2.h5"),
+        ],
+    ),
+
+    "BG - pp > tthj": dict(
+        color="tab:red",
+        archivos=[
+            dict(test=TEST_DIR / "pp_output_test_background.h5", sufijo="background"),
+        ],
+    ),
 }
+
+# cual de las entradas es la señal: define el working point
+SIGNAL_KEY = "LQ - gg > hhj"
 
 # ============================================================================
 # Data Loading
@@ -63,9 +95,9 @@ def padded_to_jagged(array, valid):
     return ak.unflatten(array[valid], counts)
 
 
-def load_test_h5(sample):
-    """Lee pp_output_test_<sample>.h5 y lo devuelve con los nombres de branch de Delphes."""
-    with h5py.File(TEST_DIR / f"pp_output_test_{sample}.h5", "r") as h5:
+def load_test_h5(path):
+    """Lee un h5 de test y lo devuelve con los nombres de branch de Delphes."""
+    with h5py.File(path, "r") as h5:
         jets = h5["delphes_jets"][:]
         tracks = h5["tracks"][:]
         labels = h5["jets"]["flavour_label"][:]
@@ -95,43 +127,69 @@ def load_test_h5(sample):
     return data, labels
 
 
-def load_discriminant(sample):
-    """Lee la salida de salt test y devuelve D = log(p_tau / p_qcd) por evento."""
-    files = sorted(CKPT_DIR.glob(f"epoch={N_EPOCH}-*__test_{sample}*.h5"))
+def ruta_pred(spec):
+    """Devuelve el h5 de salida de salt test de este archivo: explicito o por sufijo."""
+    if spec.get("pred") is not None:
+        return Path(spec["pred"])
+    sufijo = spec["sufijo"]
+    files = sorted(CKPT_DIR.glob(f"epoch={N_EPOCH}-*__test_{sufijo}*.h5"))
     if not files:
-        raise FileNotFoundError(f"No encuentro la salida de salt test '{sample}' para epoch={N_EPOCH} en {CKPT_DIR}")
-    with h5py.File(files[0], "r") as h5:
+        raise FileNotFoundError(f"No encuentro la salida de salt test '{sufijo}' para epoch={N_EPOCH} en {CKPT_DIR}")
+    return files[0]
+
+
+def load_discriminant(path):
+    """Lee la salida de salt test y devuelve D = log(p_tau / p_qcd) por evento."""
+    with h5py.File(path, "r") as h5:
         j = h5["jets"]
         prefix = next(n[: -len("_phadtaujets")] for n in j.dtype.names if n.endswith("_phadtaujets"))
         p_tau = j.fields(f"{prefix}_phadtaujets")[:]
         p_qcd = j.fields(f"{prefix}_pqcdjets")[:]
         labels = j.fields("flavour_label")[:]
-    print(f"  {sample}: predicciones de {files[0].name}")
     return np.log((p_tau + 1e-8) / (p_qcd + 1e-8)), labels
+
+
+def load_muestra(nombre, archivos):
+    """Concatena todos los archivos de una muestra: cinematica + discriminante."""
+    partes_data, partes_D = [], []
+
+    for spec in archivos:
+        p_test = Path(spec["test"])
+        p_pred = ruta_pred(spec)
+
+        data, labels_in = load_test_h5(p_test)
+        D_i, labels_out = load_discriminant(p_pred)
+
+        # la fila i de la salida de salt test es el evento i del test: lo verificamos
+        if len(D_i) != len(data) or not np.array_equal(labels_in, labels_out):
+            raise RuntimeError(f"{nombre} / {p_test.name}: el test.h5 y la salida de salt test no estan alineados.")
+
+        partes_data.append(data)
+        partes_D.append(D_i)
+        print(f"   {p_test.name}: {len(data):,} eventos  (pred: {p_pred.name})")
+
+    return ak.concatenate(partes_data), np.concatenate(partes_D)
 
 
 # 1) Test completo (antes del clasificador) y discriminante de cada evento
 test_data, D = {}, {}
-for name, (sample, _) in muestras.items():
-    test_data[name], labels_in = load_test_h5(sample)
-    D[name], labels_out = load_discriminant(sample)
-    # la fila i de la salida de salt test es el evento i del test: lo verificamos
-    if len(D[name]) != len(test_data[name]) or not np.array_equal(labels_in, labels_out):
-        raise RuntimeError(f"{name}: el test.h5 y la salida de salt test no están alineados.")
+for name, cfg in rutas.items():
+    print(f"  {name}:")
+    test_data[name], D[name] = load_muestra(name, cfg["archivos"])
+    print(f"   total concatenado: {len(test_data[name]):,} eventos")
 
-# 2) Corte en el clasificador
-signal_name = next(n for n, (s, _) in muestras.items() if s == "signal")
-GNN_cut = GNN_CUT if GNN_CUT is not None else float(np.quantile(D[signal_name], 1 - GNN_WP))
+# 2) Corte en el clasificador, sobre la señal YA concatenada
+GNN_cut = GNN_CUT if GNN_CUT is not None else float(np.quantile(D[SIGNAL_KEY], 1 - GNN_WP))
 print(f"Corte GNN: D > {GNN_cut:.3f}")
 
 # 3) Las 4 muestras a comparar: cada una antes y después del clasificador
 all_data, style, n_test = {}, {}, {}
-for name, (sample, color) in muestras.items():
+for name, cfg in rutas.items():
     passed = D[name] > GNN_cut
     all_data[name] = test_data[name]
     all_data[f"{name} (GNN)"] = test_data[name][passed]
-    style[name] = dict(color=color, linestyle="-")
-    style[f"{name} (GNN)"] = dict(color=color, linestyle="--")
+    style[name] = dict(color=cfg["color"], linestyle="-")
+    style[f"{name} (GNN)"] = dict(color=cfg["color"], linestyle="--")
     n_test[name] = n_test[f"{name} (GNN)"] = len(test_data[name])
     print(f"  {name}: {len(passed):,} eventos de test -> {passed.sum():,} pasan la GNN ({passed.mean():.1%})")
 
@@ -433,7 +491,9 @@ def build_taus_and_bjets(jets_input):
 def build_selected_pairs(taus, bjets):
     out = {}
     for key in taus:
-        t1, t2, bb1, bb2, tc, bc = f.kinematic_hierarchical_order(taus[key], bjets[key])
+        # [:6] para tolerar las dos versiones de la funcion: la vieja devuelve 6 valores
+        # y la de ROOT_analyzer devuelve ademas la mascara de seleccion.
+        t1, t2, bb1, bb2, tc, bc = f.kinematic_hierarchical_order(taus[key], bjets[key])[:6]
         out[key] = {"tau1": t1, "tau2": t2, "b1": bb1, "b2": bb2,
                     "taus": tc, "bjets": bc}
     return out
