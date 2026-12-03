@@ -34,8 +34,8 @@ BenchMark = "-"
 process = "-"
 
 # --- Archivos de test (entrada de salt test) y salidas del clasificador (salida de salt test)
-TEST_DIR = Path("/mnt/R5/gbarco/TrainingV06_KGC_XsOrdered_50j/")
-CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_V06_xsOrdered_50j_20261203-T134008/ckpts/")
+TEST_DIR = Path("/mnt/R5/gbarco/TrainingV05_KGC_AllBGs_XsOrdered/")
+CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_xsOrdered_20261201-T231453/ckpts/")
 N_EPOCH = "049"
 
 # --- Corte en el clasificador: D = log(p_tau / p_qcd)
@@ -63,18 +63,16 @@ rutas = {
     "LQ - gg > hhj": dict(
         color="tab:blue",
         archivos=[
-            dict(test=TEST_DIR / "pp_output_test_signal.h5", sufijo="signal"),
-            # Para sumar una tanda nueva sin volver a mergear, se agrega otra linea
-            # con su propio par. Si la prediccion no esta en CKPT_DIR, va explicita:
-            # dict(test=OTRO_DIR / "pp_output_test_signal_v2.h5",
-            #      pred=OTRO_CKPT / "epoch=049-val_loss=0.00000__test_signal_v2.h5"),
+            dict(test=TEST_DIR / "pp_output_all_Signal.h5",
+                 pred=CKPT_DIR / "epoch=049-val_loss=0.00000__all_Signal.h5"),
         ],
     ),
 
     "BG - pp > tthj": dict(
         color="tab:red",
         archivos=[
-            dict(test=TEST_DIR / "pp_output_test_background.h5", sufijo="background"),
+            dict(test=TEST_DIR / "pp_output_all_BG.h5",
+                 pred=CKPT_DIR / "epoch=049-val_loss=0.00000__all_BG.h5"),
         ],
     ),
 }
