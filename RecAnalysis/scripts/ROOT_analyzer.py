@@ -23,7 +23,7 @@ saving_path = '/home/gbarco/DiHiggsProject/RecAnalysis/'
 
 # MET Selection
 
-MET_LowerBond = 100    # GeV
+MET_LowerBond = 0    # GeV
 
 # Jets preselection cuts
 Pre_PT_jet = 20       # GeV
@@ -89,11 +89,11 @@ rutas = {
      },
  
      "BG - pp > tthj": {
-         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_pp_tthj_h-tata_1800k_104_*_delphes_events.root",
+         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
                            xs=xs_lep),
          "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
                            xs=xs_semilep), 
-         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_pp_tthj_had_*_delphes_events.root",
+         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
                            xs=xs_had),
      },
 
