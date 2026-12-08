@@ -1,0 +1,52 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: unsrt.bst
+Database file #1: sample.bib
+Warning--empty journal in ATLAS:LQ_overview
+Warning--empty journal in CMS:LLP_displaced_jets
+Warning--empty journal in CMS:LLP_displaced_vertices
+Warning--empty journal in Bi:2023
+Warning--can't use both author and editor fields in LHCHXSWG:2016
+You've used 66 entries,
+            1791 wiz_defined-function locations,
+            829 strings with 15266 characters,
+and the built_in function-call counts, 13781 in all, are:
+= -- 1107
+> -- 764
+< -- 4
++ -- 283
+- -- 217
+* -- 961
+:= -- 2395
+add.period$ -- 202
+call.type$ -- 66
+change.case$ -- 65
+chr.to.int$ -- 0
+cite$ -- 71
+duplicate$ -- 598
+empty$ -- 1299
+format.name$ -- 217
+if$ -- 2960
+int.to.chr$ -- 0
+int.to.str$ -- 66
+missing$ -- 67
+newline$ -- 337
+num.names$ -- 66
+pop$ -- 108
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 217
+stack$ -- 0
+substring$ -- 697
+swap$ -- 78
+text.length$ -- 4
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 5
+while$ -- 130
+width$ -- 68
+write$ -- 728
+(There were 5 warnings)

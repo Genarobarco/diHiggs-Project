@@ -1,0 +1,337 @@
+\begin{thebibliography}{10}
+
+\bibitem{ATLAS:2012discovery}
+{ATLAS Collaboration}.
+\newblock Observation of a new particle in the search for the {Standard} {Model} {Higgs} boson with the {ATLAS} detector at the {LHC}.
+\newblock {\em Phys. Lett. B}, 716:1--29, 2012.
+
+\bibitem{CMS:2012discovery}
+{CMS Collaboration}.
+\newblock Observation of a new boson at a mass of 125~{GeV} with the {CMS} experiment at the {LHC}.
+\newblock {\em Phys. Lett. B}, 716:30--61, 2012.
+
+\bibitem{bernstein1974spontaneous}
+Jeremy Bernstein.
+\newblock Spontaneous symmetry breaking, gauge theories, the higgs mechanism and all that.
+\newblock {\em Reviews of modern physics}, 46(1):7, 1974.
+
+\bibitem{MandlShaw:2010}
+Franz Mandl and Graham Shaw.
+\newblock {\em Quantum Field Theory}.
+\newblock John Wiley \& Sons, Chichester, UK, 2nd edition, 2010.
+
+\bibitem{MandlShaw:2010:cap17}
+Franz Mandl and Graham Shaw.
+\newblock {\em Quantum Field Theory}, chapter~17, pages 385--402.
+\newblock John Wiley \& Sons, Chichester, UK, 2nd edition, 2010.
+\newblock Cap.~17, \emph{A Gauge Theory of Weak Interactions}; la rotación de Weinberg es la Ec.~(17.45), p.~397.
+
+\bibitem{DaRold:2021}
+Leandro Da~Rold, Manuel Epele, Anibal Medina, Nicol{\'a}s~I. Mileo, and Alejandro Szynkman.
+\newblock Enhancement of the double {Higgs} production via leptoquarks at the {LHC}.
+\newblock {\em JHEP}, 08:100, 2021.
+
+\bibitem{Glover:1988}
+E.~W.~N. Glover and J.~J. van~der Bij.
+\newblock {Higgs} boson pair production via gluon fusion.
+\newblock {\em Nucl. Phys. B}, 309(2):282--294, 1988.
+
+\bibitem{Plehn:1996}
+Tilman Plehn, Michael Spira, and Peter~M. Zerwas.
+\newblock Pair production of neutral {Higgs} particles in gluon-gluon collisions.
+\newblock {\em Nucl. Phys. B}, 479:46--64, 1996.
+\newblock Erratum: Nucl. Phys. B {\bf 531} (1998) 655, \texttt{10.1016/S0550-3213(98)00406-4}.
+
+\bibitem{Dawson:1998}
+Sally Dawson, Stefan Dittmaier, and Michael Spira.
+\newblock Neutral {Higgs} boson pair production at hadron colliders: {QCD} corrections.
+\newblock {\em Phys. Rev. D}, 58:115012, 1998.
+
+\bibitem{BarrientosBendezu:2001}
+A.~A. Barrientos~Bendez{\'u} and Bernd~A. Kniehl.
+\newblock Pair production of neutral {Higgs} bosons at the {CERN} {Large} {Hadron} {Collider}.
+\newblock {\em Phys. Rev. D}, 64:035006, 2001.
+
+\bibitem{Butterworth:2015oua}
+Jon Butterworth et~al.
+\newblock {PDF4LHC} recommendations for {LHC Run II}.
+\newblock {\em J. Phys. G}, 43:023001, 2016.
+
+\bibitem{DaRold:2024}
+Leandro Da~Rold, Manuel Epele, Anibal~D. Medina, Nicol{\'a}s~I. Mileo, and Alejandro Szynkman.
+\newblock Double {Higgs} production at the {HL-LHC}: probing a loop-enhanced model with kinematical distributions.
+\newblock {\em JHEP}, 05:072, 2024.
+
+\bibitem{ATLAS:LQ_top_lep}
+{ATLAS Collaboration}.
+\newblock Search for pair production of scalar leptoquarks decaying into first- or second-generation leptons and top quarks in proton--proton collisions at $\sqrt{s}=13$ {TeV} with the {ATLAS} detector.
+\newblock {\em Eur. Phys. J. C}, 81(4):313, 2021.
+
+\bibitem{ATLAS:LQ_scalar_2016}
+{ATLAS Collaboration}.
+\newblock Search for scalar leptoquarks in $pp$ collisions at $\sqrt{s}=13$ {TeV} with the {ATLAS} experiment.
+\newblock {\em New J. Phys.}, 18(9):093016, 2016.
+
+\bibitem{ATLAS:LQ_overview}
+Vincent W.~S. Wong.
+\newblock Searching for leptoquarks with the {ATLAS} detector.
+\newblock 2019.
+
+\bibitem{ATLAS:LQ_3rdgen}
+{ATLAS Collaboration}.
+\newblock Searches for third-generation scalar leptoquarks in $\sqrt{s}=13$ {TeV} $pp$ collisions with the {ATLAS} detector.
+\newblock {\em JHEP}, 06:144, 2019.
+
+\bibitem{ATLAS:fourjet}
+{ATLAS Collaboration}.
+\newblock A search for pair-produced resonances in four-jet final states at $\sqrt{s}=13$ {TeV} with the {ATLAS} detector.
+\newblock {\em Eur. Phys. J. C}, 78(3):250, 2018.
+
+\bibitem{ATLAS:LLP_displaced_muon}
+{ATLAS Collaboration}.
+\newblock Search for long-lived, massive particles in events with a displaced vertex and a muon with large impact parameter in $pp$ collisions at $\sqrt{s}=13$ {TeV} with the {ATLAS} detector.
+\newblock {\em Phys. Rev. D}, 102(3):032006, 2020.
+
+\bibitem{CMS:LLP_displaced_jets}
+{CMS Collaboration}.
+\newblock Search for long-lived particles using displaced jets in proton-proton collisions at $\sqrt{s}=13$ {TeV}.
+\newblock 2020.
+
+\bibitem{ATLAS:LLP_charged}
+{ATLAS Collaboration}.
+\newblock Search for heavy charged long-lived particles in the {ATLAS} detector in 36.1~fb$^{-1}$ of proton-proton collision data at $\sqrt{s}=13$ {TeV}.
+\newblock {\em Phys. Rev. D}, 99(9):092007, 2019.
+
+\bibitem{CMS:LLP_displaced_vertices}
+{CMS Collaboration}.
+\newblock Search for long-lived particles decaying to jets with displaced vertices in proton-proton collisions at $\sqrt{s}=13$ {TeV}.
+\newblock 2021.
+
+\bibitem{Alwall:2011}
+Johan Alwall, Michel Herquet, Fabio Maltoni, Olivier Mattelaer, and Tim Stelzer.
+\newblock {MadGraph} 5: Going beyond.
+\newblock {\em JHEP}, 06:128, 2011.
+
+\bibitem{Alwall:2014}
+J.~Alwall, R.~Frederix, S.~Frixione, V.~Hirschi, F.~Maltoni, O.~Mattelaer, et~al.
+\newblock The automated computation of tree-level and next-to-leading order differential cross sections, and their matching to parton shower simulations.
+\newblock {\em JHEP}, 07:079, 2014.
+
+\bibitem{Butterworth:2015}
+Jon Butterworth, Stefano Carrazza, Amanda Cooper-Sarkar, Albert De~Roeck, Joel Feltesse, Stefano Forte, et~al.
+\newblock {PDF4LHC} recommendations for {LHC} {Run II}.
+\newblock {\em J. Phys. G}, 43:023001, 2016.
+
+\bibitem{Mangano:2006}
+Michelangelo~L. Mangano, Mauro Moretti, Fulvio Piccinini, and Michele Treccani.
+\newblock Matching matrix elements and shower evolution for top-quark production in hadronic collisions.
+\newblock {\em JHEP}, 01:013, 2007.
+
+\bibitem{Artoisenet:2013}
+Pierre Artoisenet, Rikkert Frederix, Olivier Mattelaer, and Robbert Rietkerk.
+\newblock Automatic spin-entangled decays of heavy resonances in {Monte} {Carlo} simulations.
+\newblock {\em JHEP}, 03:015, 2013.
+
+\bibitem{Sjostrand:2006}
+Torbj{\"o}rn Sj{\"o}strand, Stephen Mrenna, and Peter~Z. Skands.
+\newblock {PYTHIA} 6.4 physics and manual.
+\newblock {\em JHEP}, 05:026, 2006.
+
+\bibitem{Sjostrand:2008}
+Torbj{\"o}rn Sj{\"o}strand, Stephen Mrenna, and Peter~Z. Skands.
+\newblock A brief introduction to {PYTHIA} 8.1.
+\newblock {\em Comput. Phys. Commun.}, 178:852--867, 2008.
+
+\bibitem{Sjostrand:2015}
+Torbj{\"o}rn Sj{\"o}strand, Stefan Ask, Jesper~R. Christiansen, Richard Corke, Nishita Desai, Philip Ilten, et~al.
+\newblock An introduction to {PYTHIA} 8.2.
+\newblock {\em Comput. Phys. Commun.}, 191:159--177, 2015.
+
+\bibitem{pythia83}
+Christian Bierlich et~al.
+\newblock A comprehensive guide to the physics and usage of {PYTHIA} 8.3.
+\newblock {\em SciPost Phys. Codebases}, page~8, 2022.
+
+\bibitem{Delphes:2013}
+J.~de~Favereau, C.~Delaere, P.~Demin, A.~Giammanco, V.~Lema{\^i}tre, A.~Mertens, and M.~Selvaggi.
+\newblock {DELPHES} 3, {A} modular framework for fast simulation of a generic collider experiment.
+\newblock {\em JHEP}, 02:057, 2014.
+
+\bibitem{DeFlorian:2013virt}
+Daniel de~Florian and Javier Mazzitelli.
+\newblock Two-loop virtual corrections to {Higgs} pair production.
+\newblock {\em Phys. Lett. B}, 724:306, 2013.
+
+\bibitem{DeFlorian:2013nnlo}
+Daniel de~Florian and Javier Mazzitelli.
+\newblock {Higgs} boson pair production at next-to-next-to-leading order in {QCD}.
+\newblock {\em Phys. Rev. Lett.}, 111:201801, 2013.
+
+\bibitem{Maltoni:2014}
+Fabio Maltoni, Eleni Vryonidou, and Marco Zaro.
+\newblock Top-quark mass effects in double and triple {Higgs} production in gluon-gluon fusion at {NLO}.
+\newblock {\em JHEP}, 11:079, 2014.
+
+\bibitem{Frederix:2014}
+R.~Frederix, S.~Frixione, V.~Hirschi, F.~Maltoni, O.~Mattelaer, P.~Torrielli, et~al.
+\newblock {Higgs} pair production at the {LHC} with {NLO} and parton-shower effects.
+\newblock {\em Phys. Lett. B}, 732:142, 2014.
+
+\bibitem{Grigo:2014}
+Jonathan Grigo, Kirill Melnikov, and Matthias Steinhauser.
+\newblock Virtual corrections to {Higgs} boson pair production in the large top quark mass limit.
+\newblock {\em Nucl. Phys. B}, 888:17, 2014.
+
+\bibitem{Grigo:2015}
+Jonathan Grigo, Jens Hoff, and Matthias Steinhauser.
+\newblock {Higgs} boson pair production: top quark mass effects at {NLO} and {NNLO}.
+\newblock {\em Nucl. Phys. B}, 900:412, 2015.
+
+\bibitem{Borowka:2016prl}
+S.~Borowka, N.~Greiner, G.~Heinrich, S.~P. Jones, M.~Kerner, J.~Schlenk, et~al.
+\newblock {Higgs} boson pair production in gluon fusion at next-to-leading order with full top-quark mass dependence.
+\newblock {\em Phys. Rev. Lett.}, 117:012001, 2016.
+
+\bibitem{Degrassi:2016}
+Giuseppe Degrassi, Pier~Paolo Giardino, and Ramona Gr{\"o}ber.
+\newblock On the two-loop virtual {QCD} corrections to {Higgs} boson pair production in the {Standard} {Model}.
+\newblock {\em Eur. Phys. J. C}, 76:411, 2016.
+
+\bibitem{DeFlorian:2016diff}
+D.~de~Florian, M.~Grazzini, C.~Hanga, S.~Kallweit, J.~M. Lindert, P.~Maierh{\"o}fer, et~al.
+\newblock Differential {Higgs} boson pair production at next-to-next-to-leading order in {QCD}.
+\newblock {\em JHEP}, 09:151, 2016.
+
+\bibitem{Spira:2016}
+Michael Spira.
+\newblock Effective multi-{Higgs} couplings to gluons.
+\newblock {\em JHEP}, 10:026, 2016.
+
+\bibitem{Borowka:2016jhep}
+S.~Borowka, N.~Greiner, G.~Heinrich, S.~P. Jones, M.~Kerner, J.~Schlenk, et~al.
+\newblock Full top quark mass dependence in {Higgs} boson pair production at {NLO}.
+\newblock {\em JHEP}, 10:107, 2016.
+
+\bibitem{Heinrich:2017}
+G.~Heinrich, S.~P. Jones, M.~Kerner, G.~Luisoni, and E.~Vryonidou.
+\newblock {NLO} predictions for {Higgs} boson pair production with full top quark mass dependence matched to parton showers.
+\newblock {\em JHEP}, 08:088, 2017.
+
+\bibitem{Jones:2018}
+Stephen Jones and Silvan Kuttimalai.
+\newblock Parton shower and {NLO}-matching uncertainties in {Higgs} boson pair production.
+\newblock {\em JHEP}, 02:176, 2018.
+
+\bibitem{Davies:2018planar}
+Joshua Davies, Go~Mishima, Matthias Steinhauser, and David Wellmann.
+\newblock Double-{Higgs} boson production in the high-energy limit: planar master integrals.
+\newblock {\em JHEP}, 03:048, 2018.
+
+\bibitem{Banerjee:2018}
+Pulak Banerjee, Sophia Borowka, Prasanna~K. Dhani, Thomas Gehrmann, and V.~Ravindran.
+\newblock Two-loop massless {QCD} corrections to the $g+g \to h+h$ four-point amplitude.
+\newblock {\em JHEP}, 11:130, 2018.
+
+\bibitem{Davies:2019analytic}
+Joshua Davies, Go~Mishima, Matthias Steinhauser, and David Wellmann.
+\newblock Double {Higgs} boson production at {NLO} in the high-energy limit: complete analytic results.
+\newblock {\em JHEP}, 01:176, 2019.
+
+\bibitem{Baglio:2019}
+Julien Baglio, Francisco Campanario, Seraina Glaus, Margarete M{\"u}hlleitner, Michael Spira, and Juraj Streicher.
+\newblock Gluon fusion into {Higgs} pairs at {NLO} {QCD} and the top mass scheme.
+\newblock {\em Eur. Phys. J. C}, 79:459, 2019.
+
+\bibitem{Davies:2019combined}
+J.~Davies, G.~Heinrich, S.~P. Jones, M.~Kerner, G.~Mishima, M.~Steinhauser, et~al.
+\newblock Double {Higgs} boson production at {NLO}: combining the exact numerical result and high-energy expansion.
+\newblock {\em JHEP}, 11:024, 2019.
+
+\bibitem{Chen:2020plb}
+Long-Bin Chen, Hai~Tao Li, Hua-Sheng Shao, and Jian Wang.
+\newblock {Higgs} boson pair production via gluon fusion at {N$^3$LO} in {QCD}.
+\newblock {\em Phys. Lett. B}, 803:135292, 2020.
+
+\bibitem{Chen:2020jhep}
+Long-Bin Chen, Hai~Tao Li, Hua-Sheng Shao, and Jian Wang.
+\newblock The gluon-fusion production of {Higgs} boson pair: {N$^3$LO} {QCD} corrections and top-quark mass effects.
+\newblock {\em JHEP}, 03:072, 2020.
+
+\bibitem{Baglio:2020}
+J.~Baglio, F.~Campanario, S.~Glaus, M.~M{\"u}hlleitner, J.~Ronca, M.~Spira, et~al.
+\newblock {Higgs}-pair production via gluon fusion at hadron colliders: {NLO} {QCD} corrections.
+\newblock {\em JHEP}, 04:181, 2020.
+
+\bibitem{Muhlleitner:2022}
+M.~M{\"u}hlleitner, J.~Schlenk, and M.~Spira.
+\newblock Top-{Yukawa}-induced corrections to {Higgs} pair production.
+\newblock {\em JHEP}, 10:185, 2022.
+
+\bibitem{Davies:2022}
+J.~Davies, G.~Mishima, K.~Sch{\"o}nwald, M.~Steinhauser, and H.~Zhang.
+\newblock {Higgs} boson contribution to the leading two-loop {Yukawa} corrections to $gg \to hh$.
+\newblock {\em JHEP}, 08:259, 2022.
+
+\bibitem{AH:2023}
+Ajjath {A H} and Hua-Sheng Shao.
+\newblock {N$^3$LO+N$^3$LL} {QCD} improved {Higgs} pair cross sections.
+\newblock {\em JHEP}, 02:067, 2023.
+
+\bibitem{Davies:2023approx}
+J.~Davies, G.~Mishima, K.~Sch{\"o}nwald, and M.~Steinhauser.
+\newblock Analytic approximations of $2 \to 2$ processes with massive internal particles.
+\newblock {\em JHEP}, 06:063, 2023.
+
+\bibitem{Davies:2023light}
+J.~Davies, K.~Sch{\"o}nwald, and M.~Steinhauser.
+\newblock Towards $gg \to hh$ at next-to-next-to-leading order: Light-fermionic three-loop corrections.
+\newblock {\em Phys. Lett. B}, 845:138146, 2023.
+
+\bibitem{Davies:2023ew}
+J.~Davies, K.~Sch{\"o}nwald, M.~Steinhauser, and H.~Zhang.
+\newblock Next-to-leading order electroweak corrections to $gg \to hh$ and $gg \to gh$ in the large-$m_t$ limit.
+\newblock {\em JHEP}, 10:033, 2023.
+
+\bibitem{Bi:2023}
+Huan-Yu Bi, Luo-Hao Huang, Rui-Jun Huang, Yan-Qing Ma, and Hong-Ming Yu.
+\newblock Electroweak corrections to double {Higgs} production at the {LHC}.
+\newblock 2023.
+
+\bibitem{DaRold:2025}
+Leandro Da~Rold, Manuel Epele, Anibal~D. Medina, Nicol{\'a}s~I. Mileo, and Alejandro Szynkman.
+\newblock Exploring enhanced non-resonant di-{Higgs} production at the {HL-LHC} with neural networks.
+\newblock {\em Eur. Phys. J. C}, 86:1260, 2026.
+
+\bibitem{ATLAS:tautrigger_run3}
+{ATLAS Collaboration}.
+\newblock Performance of the {ATLAS} tau trigger in {Run 3} and future prospects.
+\newblock {\em Submitted to JINST}, 2026.
+
+\bibitem{CMS:tautrigger_hlt}
+{CMS Collaboration}.
+\newblock High-level hadronic tau lepton triggers of the {CMS} experiment in proton-proton collisions at $\sqrt{s}=13.6$ {TeV}.
+\newblock {\em JINST}, 21:P04002, 2026.
+
+\bibitem{LHCHXSWG:2016}
+{LHC Higgs Cross Section Working Group}.
+\newblock {\em Handbook of {LHC} {Higgs} Cross Sections: 4. Deciphering the Nature of the {Higgs} Sector}, volume~2 of {\em CERN Yellow Reports: Monographs}.
+\newblock CERN, Geneva, 2017.
+
+\bibitem{uproot_docs}
+{Scikit-HEP}.
+\newblock {Uproot} documentation: {Getting} started.
+\newblock \url{https://uproot.readthedocs.io/en/latest/basic.html}, 2026.
+\newblock Consultado el 7 de diciembre de 2026.
+
+\bibitem{Barco:diHiggs}
+Genaro Barco.
+\newblock {diHiggs-Project}: c\'odigo de an\'alisis para la producci\'on doble de {Higgs}.
+\newblock \url{https://github.com/Genarobarco/diHiggs-Project}, 2026.
+\newblock Repositorio de {GitHub}.
+
+\bibitem{CMS:bbtautau_resonant}
+{CMS Collaboration}.
+\newblock Search for heavy resonances decaying into two {Higgs} bosons in the $b\bar{b}\tau^{+}\tau^{-}$ final state in proton-proton collisions at $\sqrt{s}=13$ {TeV}.
+\newblock {\em Submitted to Eur. Phys. J. C}, 2026.
+
+\end{thebibliography}

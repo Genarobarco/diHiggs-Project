@@ -1,0 +1,695 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{slashed}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\graphicspath{{Images/}}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{makecell}
+\renewcommand\theadfont{\bfseries}
+\renewcommand\theadgape{}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{tikz-feynman}
+\tikzfeynmanset{compat=1.1.0}
+\usetikzlibrary{calc,decorations.pathreplacing}
+
+
+\newcommand{\Rt}{\tilde{R}_2}
+\newcommand{\Sb}{\bar{S}_1}
+
+\interfootnotelinepenalty=10000
+
+\title{Your Paper}
+\author{You}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+RESUMEN
+\end{abstract}
+
+\section{Introducción}
+
+El modelo estándar (SM, \textit{Standard Model}) constituye, a día de hoy, junto a la Relatividad General (GR, \textit{General Relativity}) los dos pilares de la física moderna en la descripción de la naturaleza así como la conocemos. El SM agrupa tres de las cuatro fuerzas fundamentales, siendo estas Electromagnética (EM), Nuclear Fuerte y Nuclear Débil, realizando una descripción cuántica de los campos que permean el espacio y sus interacciones. Este modelo ha sido puesto a prueba por más de cinco décadas por experimentos de diversa índole, ratificando la estructura de las interacciones por él descriptas con un alto grado de precisión. En el año 2012, los experimentos ATLAS y CMS del LHC (\textit{Large Hadron Collider}) en CERN (\textit{Conseil Européen pour la Recherche Nucléaire}) publicaron sus resultados en la búsqueda de la última pieza del espectro de partículas propuesto por el SM, el bosón de Higgs. La partícula descubierta por estos experimentos guarda una gran resemblanza con el bosón de Higgs teórico, y experimentos posteriores se han encargado de verificar su naturaleza y acoplamientos, determinando su lugar como el bosón de Higgs esperado. \cite{ATLAS:2012discovery, CMS:2012discovery}
+
+Más allá de los grandes éxitos del SM, es sabido que los fenómenos que observamos hoy en día no son descriptibles por éste. Tales como la materia oscura, la energía oscura, o la propia inclusión de la GR en una anhelada Teoría de Gravitación Cuántica. Es por esto que la búsqueda de física más allá del modelo estándar (BSM, \textit{Beyond Standard Model}) suscita interés y despierta expectativas. En este sentido, dentro del SM y mediante los experimentos actuales, la producción múltiple de bosones de Higgs es la única puerta para acceder a las interacciones con el potencial de Higgs, responsable del rompimiento espontáneo de la simetría electrodébil (EW, \textit{Electroweak}), mecanismo fundamental por el cual las partículas adquieren masa. Sin embargo, la producción doble de Higgs iniciada por gluones presenta una cancelación de diagramas de tipo triangulo y caja con quarks top en el loop que se vuelve exacta en la energía umbral de producción. Esto da lugar a secciones eficaces de aproximadamente 17 fb$^{-1}$, a \textit{leading order} (LO) y 39 fb$^{-1}$ a \textit{next-to-next-to}-LO (NNLO) lo que implica que los exerimentos ATLAS y CMS operando con luminocidades de $\mathcal{L} \approx 140$ fb$^{-1}$ tengan una sensibilidad muy pequeña para su detección. Las proyecciones para la fase alta luminocidad del LHC (HL-LHC, \textit{High Luminocity} LHC) con $\mathcal{L} \approx 3000$ fb$^{-1}$ sugieren significancias de $\sim 7\sigma$ pero solo tras combinar todos los canales prometedores y ambos experimentos.
+
+Es en este contexto que se vuelven interesantes aquellos modelos BSM donde la cancelación de diagramas no opere y consecuentemente la sección eficaz de producción doble se vea aumentada, mejorando así las perspectivas de detección. Modelos de LeptoQuarks (LQ), como partículas que interactúen con el bosón de Higgs y con los fermiones del SM son una forma factible de aumento de sección eficaz en la producción doble de Higgs. Esto dado que los LQs pueden correr en los loops iniciados por gluones, debido a su naturaleza escalar con carga de color y que por demás poseen fuertes interacciones cúbicas y cuárticas que implican al Higgs. Los LQs se han puesto en auge como unos de los principales candidatos para explicar anomalías leptónicas, como el momento anómalo del muón y decaimientos del mesón B. Sin embargo, debido a su naturaleza de leptoquark, estos se encuentran usualmente envueltos en transiciones de color de primera y segunda generación. Por demás, no son pocos los \textit{constrains} que se aplican a estos LQs, ya que su inclusión en la teoría no puede modificar secciones eficacez medidas ya con alta precisión.  rabajos previos del grupos de Altas Energías del Instituto de Física de La Plata (IFLP), con quien se realiza este proyecto, mostraron que la inclusión de más de una especie de LQs con interacciones cúbicas grandes con el Higgs puede dar lugar a importantes incrementos en la sección eficaz de producción doble en el LHC, a la vez que se satisfacen las restricciones experimentales provenientes de observables con un solo Higgs, búsquedas directas de LQs, y medidas de precisión electrodébiles. En particular, se encontró que en escenarios donde uno de los LQs es liviano, con masas entre 400 y 600 GeV, es posible duplicar la sección eficaz a LO de producción doble respecto del SM, mejorando sustancialmente las perspectivas de descubrimiento. Un segundo trabajo se enfocó en el canal de decaimiento más prometedor, con dos quarks b y dos fotones en el estado final ($b \bar{b} \gamma \gamma$), y en cómo es posible explotar las características distintivas que la presencia de los LQs en el loop genera en distribuciones diferenciales tales como la masa invariante del par de bottoms y de fotones, el momento transverso y las variables angulares. Asimismo, se identificaron escenarios donde sería posible alcanzar significancias al nivel de descubrimiento para el HL-LHC en este canal específico. 
+
+En principio la producción doble de Higgs puede ser estudiada en distintos canales que se corresponden con los posibles modos de decaimiento del par de bosones de Higgs. Sin embargo, no todos ellos tienen las mismas chances de ser detectados en el LHC. Una jerarquía puede establecerse de manera preliminar teniendo en cuenta la tasa de desintegración de cada canal, cuán eficiente es la selección en tiempo real (\textit{trigger}) del estado final en cuestión y la relación señal-fondo. En este sentido, se prefiere que al menos uno de los dos Higgs decaiga según su modo con mayor tasa de desintegración $H \to b \bar{b}$, con lo que los posibles canales son $b \bar{b} \gamma \gamma$ , $b \bar{b} \tau^+ \tau^-$, $b \bar{b} b \bar{b}$ y $b \bar{b} VV*$, con $V = Z$ o $W$. De estos canales, el primero resulta ser el más promisorio, aún cuando la tasa de desintegración del Higgs a fotones es muy pequeña (0.223$\%$), debido a la muy buena resolución de la masa del par de fotones y la alta eficiencia del trigger basado en los dos fotones. El siguiente canal más preponderante es $b \bar{b} \tau^+ \tau^-$ , aún cuando la tasa de desintegración del par $HH$ en este estado final sea del 7.3$\%$ contra 34$\%$ para el decaimiento a $b \bar{b} b \bar{b}$, lo cual se debe principalmente a que el fondo irreducible, es decir aquel que da lugar al mismo estado final sin necesidad de identificar erróneamente ningún objeto, para $b \bar{b} b \bar{b}$ proviene de procesos puramente fuertes (QCD, \textit{Quantum Chromo Dynamics}), mientras que en el caso de $b \bar{b} \tau^+ \tau^-$ los procesos de fondo involucrados combinan interacciones fuertes y débiles, lo que lleva a que tengan secciones eficaces mucho menores mejorando la relación señal-fondo. Más aún, para el canal de decaimiento semileptónico del par de taus, la presencia de un leptón (electrón o muón) favorece sustancialmente la identificación de los eventos de interés. Una importante limitación del canal con taus respecto al canal con fotones radicaba en la eficiencia de reconstrucción del par de taus, probabilidad que afecta cuadráticamente al número de eventos de señal esperados para este canal. Sin embargo, en los últimos años la utilización de herramientas de aprendizaje automático (ML, \textit{Maching Learning}) basadas en redes neuronales gráficas (GNNs, \textit{Graph Neural Networks} y mecanismos de atención (\textit{Transformers}) para identificar jets han mejorado significativamente la sensibilidad de varios modos de decaimiento, entre ellos $H \to b \bar{b}$ y $H \to \tau^+ \tau^-$, con taus hadrónicos. En el caso del SM incluso se proyecta para las luminosidades del HL-LHC una sensibilidad mayor, en términos de significancia estadística, para el canal con dos taus que para el canal con dos fotones.
+
+Este trabajo se centra entonces en el estudio fenomenológico de la producción doble de Higgs, en el contexto del modelo de LQs desarrollado por el grupo de Altas Energías del IFLP. Mediante el uso de herramientas de ML y de un análisis usual de señales, se estudiará el canal de decaimiento $b \bar{b} \tau^+ \tau^-$ de la producción doble de Higgs, determinando el la naturaleza de la teoría y el aumento en significancia que pueden otorgan estás nuevas tecnologías.
+
+
+\section{Marco Teórico}
+
+\subsection{Mecanismo de Higgs y ruptura espontánea de simetría}
+
+El mecanismo de Higgs \cite{bernstein1974spontaneous}, desarrollado por Peter Higgs (29 de mayo de 1929 - 8 de abril de 2024), sentó las bases del Modelo Estándar, al dilucidar el método de ruptura de simetría electro-debil, mediante el cual los bosones $W^\pm, Z_0$ adquieren masa mientras que el campo fotónico $A_\mu$ permanece no masivo, respetando la renormalización de la teoría \cite{MandlShaw:2010}. Para esto, partimos de una teoría electrodebil de leptones no masivos, dada por una densidad lagrangiana
+\begin{equation}
+\mathcal{L} = \mathcal{L}^{L} + \mathcal{L}^{B} ,
+\label{lagrangiano basico}
+\end{equation}
+donde $\mathcal{L}^{L}$ y $\mathcal{L}^{B}$ representan las densidades lagrangianas de los campos leptónicos no masivos y los campos bosónicos de gauge libres
+\begin{equation}
+\mathcal{L}^{\mathrm{L}} = \mathrm{i}\big[\overline{\Psi}_l^{L}(x)\slashed{D}\,\Psi_l^{L}(x)
+ + \overline{\psi}_l^{R}(x)\slashed{D}\,\psi_l^{R}(x)
+ + \overline{\psi}_{\nu_l}^{R}(x)\slashed{D}\,\psi_{\nu_l}^{R}(x)\big] ,
+\end{equation}
+
+\begin{equation}
+\mathcal{L}^{B} = -\tfrac{1}{4}B_{\mu\nu}(x)B^{\mu\nu}(x)
+   - \tfrac{1}{4}G_{i\mu\nu}(x)G_i^{\mu\nu}(x) ,
+\end{equation}
+donde los campos $B_{\mu \nu} (x)$ y $W_{\mu \nu} (x)$ componen a los campos físicos $W^\pm (x), Z_0(x)$ y $A_\mu(x)$ una vez realizada la rotación de Weinberg \cite{MandlShaw:2010:cap17}. 
+
+La densidad lagrangiana \ref{lagrangiano basico} es invariante frente al grupo de transformaciones $SU(2)\times U(1)_Y$, dadas por
+\begin{equation}
+\left.
+\begin{aligned}
+\Psi_l^{L}(x) &\to \Psi_l^{L'}(x) = \exp\!\left[\mathrm{i}g\tau_j\omega_j(x)/2\right]\Psi_l^{L}(x) \\
+\overline{\Psi}_l^{L}(x) &\to \overline{\Psi}_l^{L'}(x)
+   = \overline{\Psi}_l^{L}(x)\exp\!\left[-\mathrm{i}g\tau_j\omega_j(x)/2\right] \\
+\psi_l^{R}(x) &\to \psi_l^{R'}(x) = \psi_l^{R}(x), \quad
+\psi_{\nu_l}^{R}(x) \to \psi_{\nu_l}^{R'}(x) = \psi_{\nu_l}^{R}(x) \\
+\overline{\psi}_l^{R}(x) &\to \overline{\psi}_l^{R'}(x) = \overline{\psi}_l^{R}(x), \quad
+\overline{\psi}_{\nu_l}^{R}(x) \to \overline{\psi}_{\nu_l}^{R'}(x) = \overline{\psi}_{\nu_l}^{R}(x).
+\end{aligned}\right\}
+\end{equation}
+
+\begin{equation}\left.\begin{aligned}
+\psi(x) &\to \psi'(x) = \exp\!\left[\mathrm{i}g'Yf(x)\right]\psi(x) \\
+\overline{\psi}(x) &\to \overline{\psi}'(x) = \overline{\psi}(x)\exp\!\left[-\mathrm{i}g'Yf(x)\right]
+\end{aligned}\right\}\end{equation}
+
+Para romper espontaneamente la simetría, introducimos el llamado \textbf{campo de Higgs}. Este debe ser un campo escalar, con valor de expectación de vacío (vev) no nulo y no invariante ante transformaciones de gauge mencionadas. Llamamos a este campo
+\begin{equation}
+\boldsymbol{\Phi}(x) = \begin{pmatrix} \phi_a(x) \\ \phi_b(x) \end{pmatrix}
+\end{equation}
+donde $\phi_a(x)$ y $\phi_b(x)$ son campos escalares ante transformaciones de Lorentz. Tomando las transfomraciones de gauge del campo de Higgs como
+\begin{equation}\left.\begin{aligned}
+\boldsymbol{\Phi}(x) &\to \boldsymbol{\Phi}'(x)
+   = \exp\!\left[\mathrm{i}g\tau_j\omega_j(x)/2\right]\boldsymbol{\Phi}(x) \\
+\boldsymbol{\Phi}^{\dagger}(x) &\to \boldsymbol{\Phi}^{\dagger'}(x)
+   = \boldsymbol{\Phi}^{\dagger}(x)\exp\!\left[-\mathrm{i}g\tau_j\omega_j(x)/2\right]
+\end{aligned}\right\},
+\label{transf su2 higgs}
+\end{equation}
+\begin{equation}\left.\begin{aligned}
+\boldsymbol{\Phi}(x) &\to \boldsymbol{\Phi}'(x)
+   = \exp\!\left[\mathrm{i}g'Yf(x)\right]\boldsymbol{\Phi}(x) \\
+\boldsymbol{\Phi}^{\dagger}(x) &\to \boldsymbol{\Phi}^{\dagger'}(x)
+   = \boldsymbol{\Phi}^{\dagger}(x)\exp\!\left[-\mathrm{i}g'Yf(x)\right]
+\end{aligned}\right\},
+\label{transf u1 higgs}
+\end{equation}
+por lo cual, una densidad lagrangiana de la forma
+\begin{equation}
+\mathcal{L}^{\mathrm{H}}(x) = \left[D^{\mu}\boldsymbol{\Phi}(x)\right]^{\dagger}
+   \left[D_{\mu}\boldsymbol{\Phi}(x)\right]
+ - \mu^{2}\boldsymbol{\Phi}^{\dagger}(x)\boldsymbol{\Phi}(x)
+ - \lambda\left[\boldsymbol{\Phi}^{\dagger}(x)\boldsymbol{\Phi}(x)\right]^{2}.
+\end{equation}
+es nuevamente invariante ante $SU(2)\times U(1)$. De aquí se construye por tanto una teoría invariante gauge dada por 
+\begin{equation}
+\mathcal{L} = \mathcal{L}^{L} + \mathcal{L}^{B} + \mathcal{L}^{H} .
+\end{equation}
+
+Ahora, requerimos que el vev del campo de Higgs sea no nulo. Tomando $\lambda > 0$ y $\mu^2 < 0$, la densidad de energía clásica es un mínimo para un campo de Higgs constante, tal que
+\begin{equation}
+\boldsymbol{\Phi}(x) = \boldsymbol{\Phi}_0
+  = \begin{pmatrix} \phi_a^0 \\ \phi_b^0 \end{pmatrix} ,
+\qquad
+\boldsymbol{\Phi}_0^{\dagger}\boldsymbol{\Phi}_0
+  = \left|\phi_a^0\right|^2 + \left|\phi_b^0\right|^2 = \frac{-\mu^2}{2\lambda} .
+  \label{condicion de vev}
+\end{equation}
+La elección de un vev es, por tanto, arbitraria siempre que satisfaga la condición \eqref{condicion de vev}, dado que, cualquiera que sea este, siempre estarán relacionadas por una transformación de fase. En particular, tomamos
+\begin{equation}
+\boldsymbol{\Phi}_0 = \begin{pmatrix} \phi_a^0 \\ \phi_b^0 \end{pmatrix}
+  = \begin{pmatrix} 0 \\ v/\sqrt{2} \end{pmatrix} ,\quad v = \left(-\mu^2/\lambda\right)^{1/2} \quad (>0),
+\end{equation}
+y parametrizamos el campo de Higgs como variaciones en torno a este vacío
+\begin{equation}
+\boldsymbol{\Phi}(x) = \frac{1}{\sqrt{2}}
+  \begin{pmatrix} \eta_1(x) + \mathrm{i}\eta_2(x) \\ v + \sigma(x) + \mathrm{i}\eta_3(x) \end{pmatrix} .
+\end{equation}
+Es de este modo que, vemos como el campo de gauge se encuentra conformado por cuatro campos: $\sigma(x)$ y $\eta_i(x), i = 1,2,3$. Sin embargo, en pos de las transformaciones \eqref{transf su2 higgs} y \eqref{transf u1 higgs}, es que vemos que los campos $\eta_i(x)$, llamados \textit{modos de Goldstone} en honor a Jeffrey Goldstone (3 de septiembre 1933 – 12 de octubre 2026), son no físicos, debido a que estos pueden ser anulados en lo que llamamos \textit{gauge unitario}
+\begin{equation}
+\boldsymbol{\Phi}(x) = \frac{1}{\sqrt{2}}
+  \begin{pmatrix} 0 \\ v + \sigma(x) \end{pmatrix} ,
+  \label{gauge unitario}
+\end{equation}
+mientras que $\sigma(x)$ es el aclamado bosón de Higgs.
+
+La adquisición de masa de los bosónes de gauge físicos $W^\pm, Z_0$ y los fermiones $\psi(x)_l, l = e, \mu, \tau$ proviene entonces la ruptura espotanea de de simetría de gauge $SU(2)\times U(1)$ que sufre el campo de Higgs al adquirir vev no nulo. En este gauge los modos de Goldstone son "absorbidos", dotando de masa a los campos físicos $W^\pm, Z_0$ y dejando no masivo al campo fotónico $A_\mu$.
+
+
+\subsection{Modelo de Leptoquarks}
+\label{Sec: modelo de LQs}
+
+En esta sección se desarrolla el modelo de LeptoQuarks (LQs) descripto en [PRIMER PAPER]. Partimos de añadir al SM una cantidad de tres LQs determinados como:
+
+\begin{equation}
+    \bar{R}_2 \sim (\textbf{3}, \textbf{2})_{1/6} \quad S_1 \sim (\bar{\textbf{3}}, \textbf{1})_{1/3} \quad \bar{S}_1 \sim (\bar{\textbf{3}}, \textbf{1})_{-2/3} , 
+\end{equation}
+donde los números en paréntesis indican las propiedades de transformación del grupo de gauge $SU(3)_C \times SU(2)_L$ correspondientes a cada LQ, mientras que el subíndice indica la hipercarga asociada al LQ. Siguiendo la notación de indices
+\begin{align*}
+    \text{griegos: }& \alpha, \beta, ... \text{ para carga de }\textbf{color} \\
+    \text{latinos: }& i, j, ... \text{ para }\textbf{isoespín}\text{ en la representación fundamental}
+\end{align*}
+y tomando los campos escalares como $\phi = H, \bar{R}_2, S_1, \bar{S}_1$, tenemos que el potencial renormalizable más general resulta
+\begin{equation}
+    V = V_{mass} + V_{int} + V_{4} \label{potencial}
+\end{equation}
+donde
+\begin{align}
+V_{mass} &= \sum_\phi m_\phi^2 \phi^2 \,, \label{termino de masa}\\[2pt]
+V_{int} &= \mu_1 H^\dagger \tilde{R}_2 S_1
+     + \mu_2 \tilde{R}_2^{\,j} \epsilon_{jk} H^k \bar{S}_1 + \mathrm{h.c.} \,, \label{termino de interaccion}\\[2pt]
+V_4 &= \sum_\phi \lambda_\phi (\phi^\dagger \phi)^2
+     + \lambda_1 H^\dagger H\, \tilde{R}_2^\dagger \tilde{R}_2
+     + \lambda_2 H^\dagger H\, S_1^\dagger S_1
+     + \lambda_3 H^\dagger H\, \bar{S}_1^\dagger \bar{S}_1
+     + \lambda_4 \bar{S}_1^\dagger \bar{S}_1 \tilde{R}_2^\dagger \tilde{R}_2 + \ldots
+       \nonumber \\
+    &\quad \ldots + \lambda_5 S_1^\dagger S_1 \tilde{R}_2^\dagger \tilde{R}_2
+     + \lambda_6 S_1^\dagger S_1 \bar{S}_1^\dagger \bar{S}_1
+     + \lambda_1' H^\dagger \sigma_i H\, \tilde{R}_2^\dagger \sigma_i \tilde{R}_2
+     + \lambda_{\tilde{R}_2}' \tilde{R}_2^\dagger \sigma_i t^a \tilde{R}_2\,
+       \tilde{R}_2^\dagger \sigma_i t^a \tilde{R}_2 + \ldots
+       \nonumber \\
+    &\quad \ldots+ \lambda_7 \tilde{R}_2^{\alpha i} \tilde{R}_2^{\beta j}
+       S_1^{\delta} \bar{S}_1^{\rho}\,
+       \epsilon_{\alpha\beta\gamma} \epsilon_{ij} \epsilon_{\delta\rho\gamma}
+     + \lambda_8 \tilde{R}_2^{\alpha i} S_1^{\beta *} \bar{S}_1^{\gamma *}
+       H^{i*}\, \epsilon_{\alpha\beta\gamma} + \ldots
+       \nonumber \\
+    &\quad \ldots + \lambda_9 \tilde{R}_2^{\alpha i} \tilde{R}_2^{\beta j}
+       \tilde{R}_2^{\gamma k} H^{\ell *}\,
+       \epsilon_{\alpha\beta\gamma} \epsilon_{ij} \epsilon_{k\ell}
+     + \mathrm{h.c.} \label{termino cuartico}\,,
+\end{align}
+donde $\epsilon_{i_1, i_2, ... i_d}$ es el símbolo de Levi-Civita en $d$ dimensiones, bajo la convención $\epsilon_{1, 2, ... d} = +1$, las $\sigma ^ i$ son las matrices de Pauli y $t^\alpha$ las matrices de color de Gell-Mann. En particular, se denota como los términos \eqref{termino de interaccion} y \eqref{termino cuartico}, que involucran dos campos de Higgs $H$, llevan a interacciones cúbicas y cuárticas respectivamente. Estas interacciones se reflejan en Contribuciónes adicionales a la fusión de gluones a 1-loop respecto del SM, para la producción doble de Higgs. Bajo un marco fenomenológico del LHC, podemos despreciar los términos cuárticos salvo aquellos que involucren los acoplamientos $\lambda_H, \lambda_{1,2,3}$ y $\lambda'_1$, siendo $\lambda_H$ el término de autointeracción cuártico del Higgs. Estos términos, cuando evaluados en el valor de expectación de vacío (vev, \textit{vacuum expectation value}), contribuyen a la masa de los LQs y pueden ser relevantes para la producción simple y doble de Higgs.
+
+Dado el potencial \eqref{potencial}, es posible que todos los escalares involucrados en este presenten vev en regiones particulares del espacio de parámetros. De este modo, debemos ajustar las condiciones necesarias para que, ante una ruptura de simetría electrodébil, no exista una ruptura de carga de color/EM ante los LQs adquiriendo un vev. Para ello, nos centramos en las regiones donde los LQ no adquieren vev, lo que por demás y debido al alto grado de parámetros que entran en el potencial \eqref{potencial}, nos permite descartar los términos de interacción cuártica. De este modo, extremizando el Lagrangiano consecuente con \eqref{potencial} y considerando los términos cuárticos como reales, $\lambda_H, \lambda_{1,2,3}$ positivos y la condición $\lambda_1 > |\lambda'_1|$ para garantizar un potencial acotado por debajo, tenemos:
+
+\begin{align}
+\left.\frac{\delta\mathcal{L}}{\delta \Rt}\right|_{\mathrm{vev}}
+  &= \mu_1 \langle H\rangle^\dagger \langle S_1\rangle
+   - \mu_2 \langle H\rangle^{T}\epsilon \langle \Sb\rangle
+   + m_{\Rt}^2 \langle \Rt\rangle^\dagger = 0 \,, \\
+\left.\frac{\delta\mathcal{L}}{\delta S_1}\right|_{\mathrm{vev}}
+  &= \mu_1 \langle H\rangle^\dagger \langle \Rt\rangle
+   + m_{S_1}^2 \langle S_1\rangle^{*} = 0 \,, \\
+\left.\frac{\delta\mathcal{L}}{\delta \Sb}\right|_{\mathrm{vev}}
+  &= -\mu_2 \langle H\rangle^{T}\epsilon \langle \Rt\rangle
+   + m_{\Sb}^2 \langle \Sb\rangle^{*} = 0 \,,
+\end{align}
+lo que en el gauge unitario para H y separando las componente \textit{up} y \textit{down} de $\Rt$ lleva alas ecuaciones
+\begin{align}
+\mu_1 \frac{v}{\sqrt{2}} \langle S_1\rangle^{*}
+  + m_{\Rt}^2 \langle \Rt^{d}\rangle &= 0 \,, \nonumber \\
+\mu_1 \frac{v}{\sqrt{2}} \langle \Rt^{d}\rangle
+  + m_{S_1}^2 \langle S_1\rangle^{*} &= 0 \, \label{sistema down},
+\end{align}
+
+\begin{align}
+\mu_2 \frac{v}{\sqrt{2}} \langle \Sb\rangle^{*}
+  + m_{\Rt}^2 \langle \Rt^{u}\rangle &= 0 \,, \nonumber \\
+\mu_2 \frac{v}{\sqrt{2}} \langle \Rt^{u}\rangle
+  + m_{\Sb}^2 \langle \Sb\rangle^{*} &= 0 \,\label{sistema up}.
+\end{align}
+
+El sistema dado por \eqref{sistema down} y \eqref{sistema up} tiene una solución de vev nulo para los LQs siempre que se satisfaga
+\begin{align}
+\mu_1^2 \frac{v^2}{2} &\neq m_{\Rt}^2\, m_{S_1}^2 \,, \nonumber \\
+\mu_2^2 \frac{v^2}{2} &\neq m_{\Rt}^2\, m_{\Sb}^2 \,.
+\end{align}
+es decir, siempre que consideremos valores en los que esta relación se satisface, los LQs no adquiriran un vev de ruptura cargado de color o EM.
+
+Luego de que la ruptura espontánea de simetría electrodébil tome lugar, una vez el bosón de Higgs adquiera vev, toma lugar una mezcla de las componentes de los LQs. En particular, se obtiene que la componente \textit{up} del doblete, $\Rt^u$ con carga EM igual a $Q = 2/3$, se mezcla con $\Sb$, y la componente \textit{down}, $\Rt^d$ con carga EM $Q = -1/3$, se mezcla con $S_1$. Esta combinación de los campos de LQs se presenta explicita al escribir las matrices de masa que involucran los cuatro campos
+\begin{equation}
+\mathcal{M}_d^2 =
+\begin{pmatrix}
+ m_{\Rt}^2 + \dfrac{v^2}{2}(\lambda_1-\lambda_1') & \mu_1 \dfrac{v}{\sqrt{2}} \\[8pt]
+ \mu_1^{*} \dfrac{v}{\sqrt{2}} & m_{S_1}^2 + \lambda_2 \dfrac{v^2}{2}
+\end{pmatrix} ,
+\end{equation}
+
+\begin{equation}
+\mathcal{M}_u^2 =
+\begin{pmatrix}
+ m_{\Rt}^2 + \dfrac{v^2}{2}(\lambda_1+\lambda_1') & \mu_2 \dfrac{v}{\sqrt{2}} \\[8pt]
+ \mu_2^{*} \dfrac{v}{\sqrt{2}} & m_{\Sb}^2 + \lambda_3 \dfrac{v^2}{2}
+\end{pmatrix} .
+\end{equation}
+
+Asumiendo todos los parámetros como reales, tenemos que la diagonalización simultánea de estas matrices establece los autovalores y autovectores en la base física como
+
+\begin{equation}
+\begin{pmatrix} \chi_2^{d} \\ \chi_1^{d} \end{pmatrix}
+= U_d \begin{pmatrix} \Rt^{d} \\ S_1^{*} \end{pmatrix}
+= \begin{pmatrix} -\sin\theta_d & \cos\theta_d \\ \cos\theta_d & \sin\theta_d \end{pmatrix}
+  \begin{pmatrix} \Rt^{d} \\ S_1^{*} \end{pmatrix} ,
+\end{equation}
+
+\begin{equation}
+\begin{pmatrix} \chi_2^{u} \\ \chi_1^{u} \end{pmatrix}
+= U_u \begin{pmatrix} \Rt^{u} \\ \Sb^{*} \end{pmatrix}
+= \begin{pmatrix} -\sin\theta_u & \cos\theta_u \\ \cos\theta_u & \sin\theta_u \end{pmatrix}
+  \begin{pmatrix} \Rt^{u} \\ \Sb^{*} \end{pmatrix} ,
+\end{equation}
+con autovalores
+\begin{align}
+m^2_{\chi^{d}_{2,1}} &= \frac{1}{2}\Bigg( m_{\Rt}^2 + m_{S_1}^2
+  + \frac{v^2}{2}\left(\lambda_1-\lambda_1'+\lambda_2\right)
+  \nonumber \\ &\hspace{2.2em}
+  \mp \sqrt{\left( m_{\Rt}^2 - m_{S_1}^2
+  + \frac{v^2}{2}\left(\lambda_1-\lambda_1'-\lambda_2\right) \right)^{2}
+  + 2\mu_1^2 v^2}\;\Bigg) , \nonumber \\[6pt]
+m^2_{\chi^{u}_{2,1}} &= \frac{1}{2}\Bigg( m_{\Rt}^2 + m_{\Sb}^2
+  + \frac{v^2}{2}\left(\lambda_1+\lambda_1'+\lambda_3\right)
+  \nonumber \\ &\hspace{2.2em}
+  \mp \sqrt{\left( m_{\Rt}^2 - m_{\Sb}^2
+  + \frac{v^2}{2}\left(\lambda_1+\lambda_1'-\lambda_3\right) \right)^{2}
+  + 2\mu_2^2 v^2}\;\Bigg) .
+\end{align}
+
+Los ángulos de mezcla $\theta_d, \theta_u$ y los autovalores de masa $m_{\chi^{d}_{2,1}}, m_{\chi^{u}_{2,1}}$ están relacionados mediante
+\begin{equation}
+\begin{aligned}
+2\mu_1^2 v^2 &= (\sin 2\theta_d)^2
+  \left( m^2_{\chi_1^{d}} - m^2_{\chi_2^{d}} \right)^{2} , \\
+2\mu_2^2 v^2 &= (\sin 2\theta_u)^2
+  \left( m^2_{\chi_1^{u}} - m^2_{\chi_2^{u}} \right)^{2}
+\end{aligned}
+\end{equation}
+
+La derivación de los acoplamientos entre el campo de Higgs y los LQs en la base física, así como el análisis dimensional del tamaño de los mismos, se puede encontrar en \cite{DaRold:2021}. Por último, el lagrangiano en la base de interacción para los LQs y los fermiones del SM, en ausencia de $\nu_R$, resulta
+
+\begin{align}
+\mathcal{L}_{\Rt} &= y_{2\ell}\, \bar{d}_R \Rt \epsilon \ell_L + \mathrm{h.c.} \,,
+  \nonumber \\
+\mathcal{L}_{\Sb} &= z_{\Sb d}\, \bar{d}^{\,c}_R \Sb^{*} d_R + \mathrm{h.c.} \,,
+  \nonumber \\
+\mathcal{L}_{S_1} &= y_{S_1\ell}\, \bar{q}^{\,c}_L S_1 \epsilon \ell_L
+  + y_{S_1 e}\, \bar{u}^{\,c}_R S_1 e_R
+  + z_{S_1 q_L}\, \bar{q}^{\,c}_L S_1^{*} \epsilon q_L
+  + z_{S_1 q_R}\, \bar{u}^{\,c}_R S_1^{*} d_R + \mathrm{h.c.} \,.
+\end{align}
+
+\subsection{Produccion doble de Higgs}
+
+La sección eficaz de la producción doble de Higgs iniciada por gluones, aquella invariante de Lorentz, se puede escribir de la siguiente manera \cite{Glover:1988, Plehn:1996, Dawson:1998, BarrientosBendezu:2001} 
+
+\begin{equation}
+    \frac{d \hat{\sigma}_{gg \to hh}}{\hat{t}} = \frac{G_F^2 \alpha_s^2}{2^14\pi^3\hat{s}^2}\left( |\mathcal{F}|^2 + |\mathcal{G}|^2 \right)
+\end{equation}
+
+donde $\hat{s}$ representa la masa invariante del par de Higgs producidos y $\hat{t}$ es el momento cuadrado transferido de uno de los gluones del estado inicial a uno de los Higgs del estado final. Luego, los factores de forma $\mathcal{F}$ y $\mathcal{G}$, contienen las Contribuciónes de igual y contraria polarización de los gluones iniciales, respectivamente. En la figura \ref{fig:diagramas triangle and box}, se presentan dos diagramas genéricos de la producción doble de Higgs iniciada por gluones, donde los quarks \textit{top} corren a lo largo del loop.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{Images/Modelo/Diagramas-TriangularyBox.png}
+    \caption{Diagramas genéricos de producción doble de Higgs iniciada por gluones. Debido a la carga de color que portan los gluones iniciales, la producción doble de Higgs a más bajo orden es necesariamente a orden \textit{loop}, mediada por \textit{quarks} top.}
+    \label{fig:diagramas triangle and box}
+\end{figure}
+
+Lo factores de forma, a su vez, se escriben como suma de varios términos relacionados a las distintas configuraciones de \textit{loops}
+
+\begin{equation}
+\begin{aligned}
+\mathcal{F} &= \mathcal{F}_{\triangle} + \mathcal{F}_{\square}
+  + \sum_{k=u,d}\left\{ \sum_{i=1,2}\left[\mathcal{F}^{(1)}_{\chi^k_i}
+  + \mathcal{F}^{(2)}_{\chi^k_i}\right]
+  + \frac{1}{2}\sum_{i=1,2}\sum_{j=1,2}\left[\mathcal{F}^{(3)}_{\chi^k_i\chi^k_j}
+  + \mathcal{F}^{(4)}_{\chi^k_i\chi^k_j}\right]\right\} , \\[6pt]
+\mathcal{G} &= \mathcal{G}_{\triangle} + \mathcal{G}_{\square}
+  + \sum_{k=u,d}\left\{ \sum_{i=1,2}\left[\mathcal{G}^{(1)}_{\chi^k_i}
+  + \mathcal{G}^{(2)}_{\chi^k_i}\right]
+  + \frac{1}{2}\sum_{i=1,2}\sum_{j=1,2}\left[\mathcal{G}^{(3)}_{\chi^k_i\chi^k_j}
+  + \mathcal{G}^{(4)}_{\chi^k_i\chi^k_j}\right]\right\} .
+  \label{form ecuations}
+\end{aligned}
+\end{equation}
+
+Los primeros dos términos de cada factor de forma provienen del Modelo Estándar, siendo estos los \textit{loops} mediados por \textit{quarks} top (ver Figura \ref{fig:diagramas triangle and box}). Luego, dado que estos factores de forma son proporcionales a la masa del \textit{quark} mediador, podemos despreciar los demás sabores. A continuación, cada factor de forma presenta los \textit{loops} mediados por los LQs en la base de masa $\chi^u_1, \chi^u_2, \chi^d_1$ y $\chi^d_2$, como se presentó en la Sección \ref{Sec: modelo de LQs}. Estos términos dan lugar a nuevos diagramas, como se muestra en la Figura \ref{fig:formfactors}.
+
+\begin{figure}[htbp]
+\centering
+
+\begin{subfigure}[b]{\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{Images/Modelo/formfactors1.png}
+  \caption{Contribuciónes a los factores de forma $\mathcal{F}^{(1)}_{\chi^k_i}$ y  $\mathcal{G}^{(1)}_{\chi^k_i}$}
+  \label{fig:ff1}
+\end{subfigure}
+
+\vspace{1.2em}
+
+\begin{subfigure}[b]{\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{Images/Modelo/formfactors2.png}
+  \caption{Contribución a los factores de forma $\mathcal{F}^{(2)}_{ij}$ y $\mathcal{G}^{(2)}_{ij}$}
+  \label{fig:ff2}
+\end{subfigure}
+
+\vspace{1.2em}
+
+\begin{subfigure}[b]{0.41\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{Images/Modelo/formfactors3.png}
+  \caption{Contribución a los factores de forma $\mathcal{F}^{(3)}_{ij}$ y  $\mathcal{G}^{(3)}_{ij}$}
+  \label{fig:ff3}
+\end{subfigure}
+\hspace{0.06\textwidth}
+\begin{subfigure}[b]{0.41\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{Images/Modelo/formfactors4.png}
+  \caption{Contribución a los factores de forma $\mathcal{F}^{(4)}_{ij}$ y  $\mathcal{G}^{(4)}_{ij}$}
+  \label{fig:ff4}
+\end{subfigure}
+
+\caption{Nuevos diagramas de producción doble de Higgs iniciada por fusión de gluones, donde los LQs en la base de masa corren a lo largo de los \textit{loops}}
+\label{fig:formfactors}
+\end{figure}
+
+La sección diferencial total de la producción de par de Higgs se puede calcular mediante la integración sobre $\hat{t}$ y tomando la convolución con la sección eficaz partónica
+
+\begin{equation}
+\sigma_{hh}(s) = \int_{4m_h^2/s}^{1} d\tau \; \frac{\mathrm{d}\mathcal{L}_{gg}}{\mathrm{d}\tau}(\tau,s)
+ \times \int_{t_-(\tau s)}^{t_+(\tau s)} d\hat{t} \; \frac{\mathrm{d}\hat{\sigma}_{hh}}{\mathrm{d}\hat{t}}(\tau s,\hat{t}),
+\end{equation}
+donde $s$ denota la energía de centro de masa de la colisión protón-protón que da lugar al proceso de fusión de gluones, donde hacemos uso de la relación $\hat{s} = \tau s$. El cálculo de la luminosidad de gluones $\mathrm{d}\mathcal{L}_{gg}/\mathrm{d}\tau$ se realizó considerando el conjunto de distribuciones partónicas (PDF, \textit{parton distribution functions}), \texttt{PDF4LHC15\_nnlo\_mc}, del grupo \texttt{PDF4LHC15} \cite{Butterworth:2015oua}, a \textit{next-to-next-to-leading order} (NNLO).
+
+En trabajos previos del grupo de Fenomenología del IFLP, se ha demostrado que escenarios con un LQs liviano proveen un \textit{enhancement} de la sección diferencial de producción doble de Higgs \cite{DaRold:2021, DaRold:2024}. En particular, un \textit{benchmark} (BM) con un LQ liviano $m_{LQ} \sim 464$ GeV permite duplicar la sección eficaz de producción doble de Higgs respecto de aquella esperada por el SM \cite{DaRold:2024}. Los parámetros de este BM se presentan en la Tab. \ref{tab:BenchMark-Parameters}, siendo estos calculados en la base de masa del potencial \ref{potencial}, segun
+\begin{equation}
+V = \sum_{i,q} |\chi^q_i|^2 m^2_{\chi^q_i}
+  + h \sum_{i,j,q} \chi^{q*}_i \chi^q_j \, \mathscr{C}^{(q)}_{ij}
+  + h^2 \sum_{i,j,q} \chi^{q*}_i \chi^q_j \, \mathcal{Q}^{(q)}_{ij}
+  + \dots
+  \label{Potencial en base de masa}
+\end{equation}
+donde se asume la conservación de los números bariónicos ($B$) y leptónico ($L$) son conservados, lo que evita que existan procesos que den lugar al decaimiento del protón. Y la constante de acomplamiento $\mu_1 = 0$. A continuación, se asignan los números $B$ y $L$ a los distintos LQs como
+\begin{equation}
+    B(\Rt) = -B(\hat{S}_1) = 2B(S_1) = -2/3 ,\quad L(\Rt) = L(\hat{S}_1) = 0 , \quad  L(S_1) = -1 .
+\end{equation}
+Los parámetros $\mathscr{C}^{(q)}_{ij}$ y $\mathcal{Q}^{(q)}_{ij}$ representan los acoplamiento cúbicos y cuárticos respectivamente, y con $i,j = 1,2$ y $q = u,d$ indicando los estados de carga electromagnética siendo estos $u = 2/3$ y $d = -1/3$. 
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{cccccccc}
+\toprule[1.5pt]
+$m_{\chi^u_1}$ & $m_{\chi^u_2}$ & $m_{\chi^d_1}$ & $m_{\chi^d_2}$ &
+$\mathscr{C}^{(u)}$ & $\mathscr{C}^{(d)}$ &
+$\mathcal{Q}^{(u)}$ & $\mathcal{Q}^{(d)}$ \\
+\midrule[1.5pt]
+\rule[-4ex]{0pt}{10ex}%
+2297 & 464 & 2250 & 899 &
+$\begin{pmatrix} 2068 & -3650 \\ -3650 & -1297 \end{pmatrix}$ &
+$\mathrm{diag}(412,1213)$ &
+$\begin{pmatrix} 1.013 & 0.098 \\ 0.098 & 0.552 \end{pmatrix}$ &
+$\mathrm{diag}(0.838,2.465)$ \\
+\bottomrule
+\end{tabular}
+\caption{Masas y acoplamientos cúbicos $\mathscr{C}^{(q)}$ y cuárticos
+$\mathcal{Q}^{(q)}$ de los leptoquarks para el punto de referencia BM500,
+en la base de masas presentada en \eqref{Potencial en base de masa}. Las masas y acoplamientos cúbicos se encuentran en GeV, mientras que los acoplamientos cuárticos son adimensionales.}
+\label{tab:BenchMark-Parameters}
+\end{table}
+
+\subsection{Límites en la masa de los LQs}
+\label{constraints}
+
+Las cotas más restrictivas sobre la masa de los leptoquarks provienen de las búsquedas directas en colisionadores. Dado que la producción de pares está dominada por QCD, los límites se expresan en términos de las fracciones de decaimiento y dependen del estado final. Para estados finales con quarks top y leptones livianos, así como para leptoquarks acoplados dominantemente a quarks y leptones de primera y segunda generación, se excluyen masas por debajo de $m_{LQ}\simeq 1.6$~TeV cuando la fracción de decaimiento al canal correspondiente es cercana a la unidad \cite{ATLAS:LQ_top_lep,ATLAS:LQ_scalar_2016,ATLAS:LQ_overview}. Los decaimientos a quarks y leptones de tercera generación están menos restringidos, con $m_{LQ}\gtrsim 800$--$900$~GeV \cite{ATLAS:LQ_3rdgen}, y las cotas se relajan apreciablemente en el canal diquark, donde se excluyen masas inferiores a $410$~GeV para el decaimiento a $qq$ y a $610$~GeV para $bq$ \cite{ATLAS:fourjet}. Estos límites suponen un decaimiento \textit{prompt}. Si, en cambio, el leptoquark fuese \textit{longlive} resultan aplicables las búsquedas de squarks de vida larga, que excluyen masas bien por encima de $1$~TeV \cite{ATLAS:LLP_displaced_muon,CMS:LLP_displaced_jets,ATLAS:LLP_charged,CMS:LLP_displaced_vertices}. Exigir una longitud de decaimiento menor que $0.1$~mm, de modo de permanecer fuera de ese régimen, requiere acoplamientos $y,z\gtrsim 10^{-6}\,(\mathrm{TeV}/m_{LQ})^{2}$.
+
+Los restantes observables restringen principalmente la estructura de acoplamientos y los desdoblamientos de masa, antes que la escala de masa misma. Entre las correcciones oblicuas, sólo el parámetro $T$ resulta competitivo: alimentado por el desdoblamiento del doblete y por el mezclado entre los leptoquarks, puede alcanzar valores $T\gtrsim 1$ para masas en el rango $0.5$--$2$~TeV con desdoblamientos de orden uno, mientras que la contribución a $S$ es despreciable. Las mediciones de precisión del vértice $Zb\bar{b}$ exigen acoplamientos a fermiones menores que la unidad para $m_{LQ}\simeq 0.5$~TeV, y las transiciones con cambio de sabor acotan productos de acoplamientos con un escalado $(m_{LQ}/\mathrm{TeV})^{2}$. Ambas clases de cotas se satisfacen tomando acoplamientos suficientemente pequeños, lo cual no altera a primer orden la fenomenología del Higgs. En conjunto con las asignaciones de número bariónico y leptónico que conservan ambas cantidades, estas restricciones delimitan los dos escenarios considerados: uno con un leptoquark liviano de masa $400$--$600$~GeV, viable porque los estados que no acoplan a leptones a nivel de operadores de dimensión cuatro decaen a dijets, y otro con todos los leptoquarks por encima de $800$~GeV, donde el decaimiento a $q\ell$ impone la cota de tercera generación.
+
+% =================================================================================================
+% CHAPTER 3
+% =================================================================================================
+\section{Simulación}
+
+La generación de di-Higgs, tanto a nivel partónico (generación) como a nivel de reconstrucción (detector), se realizó mediante \textsc{MadGraph5\_aMC@NLO} (MG5) \cite{Alwall:2011,Alwall:2014} con el conjunto de PDFs \texttt{PDF4LHC15\_nnlo\_mc} \cite{Butterworth:2015}, a $\sqrt{s}=14$~TeV. Además, se consideró un \textit{jet} extra mediante el esquema de \emph{matching} partón-jet MLM \cite{Mangano:2006}. Los decaimiento del Higgs fueron simulados mediante \textsc{MadSpin} \cite{Artoisenet:2013}. La lluvia partónica y la hadronización se implementaron con \textsc{Pythia}~8 \cite{Sjostrand:2006,Sjostrand:2008,Sjostrand:2015, pythia83}, y una simulación rápida del detector se llevó a cabo con \textsc{Delphes}3 \cite{Delphes:2013}, donde se empleó la tarjeta de proyección para el HL-LHC. El modelo UFO de LQs se encuentra disponible en \texttt{https://github.com/manuepele/SM\_LQs.git}. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{Images/Partonico/InvariantMass_and_PT_distribution.png}
+    \caption{Distribuciones partónicas (generación) de masa invariante del par de Higgs, $m_{hh}$, y momento transverso, $p_T^h$, simulado mediante MG5 a $\sqrt{s}=14$~TeV.}
+    \label{fig:Distribuciones de masa y PT}
+\end{figure}
+
+En la figura \ref{fig:Distribuciones de masa y PT} se presentan las distribuciones, a nivel de generación, de masa invariante del par de Higgs, $m_{hh}$, y momento transverso, $p_T^h$, de la producción doble de Higgs para SM y para LQs, a $\sqrt{s}=14$~TeV. Se observa la resonancia usual en $m_{hh} \sim 400$ GeV, correspondiente al doble de la masa del top mediador en el \textit{loop}. A continuación, para el modelo de LQs se observa una segunda resonancia en torno a $m_{hh} \sim 1000$ Gev, propia de los nuevos diagramas presentados en \ref{fig:formfactors}, mediados por el LQ más liviano $m_{LQ} \sim 464$ GeV. Los productos de decaimiento de los Higgs en capa de masa del LQ más liviano se encuentran, por tanto, en régimen \textit{boosteado}.
+
+La \textit{cross-section} del proceso de producción de di-Higgs por fusión de gluones en el modelo de LQ fue tomada de \cite{DaRold:2024}, siendo esta aproximadamente $\sim 2.16$ veces mayor a la \textit{cross-section} de producción del SM a NNLL: $\sigma^{\text{NNLL}}_{\text{SM}} = 39.59$ fb$^{-1}$. Las siguientes contribuciones a la producción doble de Higgs pueden encontrarse en \cite{DeFlorian:2013virt,DeFlorian:2013nnlo,Maltoni:2014,Frederix:2014,
+Grigo:2014,Grigo:2015,Borowka:2016prl,Degrassi:2016,DeFlorian:2016diff,
+Spira:2016,Borowka:2016jhep,Heinrich:2017,Jones:2018,Davies:2018planar,
+Banerjee:2018,Davies:2019analytic,Baglio:2019,Davies:2019combined,
+Chen:2020plb,Chen:2020jhep,Baglio:2020,Muhlleitner:2022,Davies:2022,
+AH:2023,Davies:2023approx,Davies:2023light,Davies:2023ew,Bi:2023}.
+
+\subsection{Señal}
+\label{Sec:partonico signal}
+
+El estudio de la producción doble de Higgs conlleva determinar los canales de decaimiento del par de bosones $H$ con mayor probabilidad de ser detectados en el LHC. Estableciendo una jerarquía de estos canales guiada por la tasa de desintegración de cada canal, la eficiencia de selección en tiempo real (\textit{trigger}), y la relación señal fondo, podemos establecer que, tomando uno de los bosones decayendo a su modo más probable $H \to b \bar{b}$, los canales de decaimiento del par en orden promisorio son: $b \bar{b} \gamma \gamma$, $b \bar{b}\tau^+ \tau^-$, $b \bar{b}b \bar{b}$ y $b \bar{b} V V^*$ con $V = Z$ o $W$. El primero de estos canales es el más prometedor, incluso cuando la tasa de decaimiento de $H \to \gamma \gamma$ es muy baja ($0.223\%$), debido a la alta resolución de masa del par de fotones y la alta eficiencia del \textit{trigger} para esta clase de señal. Tal es la capacidad de detección de este canal ($H \to \gamma \gamma$) que el descubrimiento por parte de ATLAS y CMS de una partícula altamente similar al bosón de Higgs esperado se realizó reconstruyendo la misma \cite{ATLAS:2012discovery, CMS:2012discovery}. Por parte de la producción doble de Higgs, estudios realizados sobre el canal de decaimiento $b \bar{b} \gamma \gamma$ por parte del grupo de Altas Energías del Instituto de Física de La Plata (IFLP), en el contexto del modelo de LQ desarrollado en la Sec \ref{Sec: modelo de LQs}, pueden encontrarse en \cite{DaRold:2024, DaRold:2025}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Images/Modelo/DiagramaSeñal.png}
+    \caption{Diagrama de Feynmann del canal de decaimiento $H H \to b \bar{b}\tau^+ \tau^-$ generado por fusión de gluones. El proceso $gg \to H H$ se encuentra mediado por \textit{loops} de quarks top y leptoquarks (ver Sec. \ref{Sec: modelo de LQs}).}
+    \label{fig: diagrama señal}
+\end{figure}
+
+El segundo canal más prometedor es entonces $H H \to b \bar{b}\tau^+ \tau^-$ (ver Fig. \ref{fig: diagrama señal}). La tasa de desintegración de este canal es del $7.3\%$, muy por debajo del $34\%$ de canal $b \bar{b} b \bar{b}$. Sin embargo, el fondo irreducible\footnote{Aquel proceso que da lugar al mismo estado final sin necesidad de una identificación errónea de sus constituyentes.} del proceso $H H \to b \bar{b}\tau^+ \tau^-$ conlleva interacciones fuértes (QCD) y débiles (EW), lo que provee a estos fondos de secciones eficaces mucho menores que aquellos fondos irreducibles con estado final $b \bar{b} b \bar{b}$. La gran limitación del canal $H H \to b \bar{b}\tau^+ \tau^-$ proviene de la eficiencia de \textit{tagging} de los taus. En este sentido, gracias a las nuevas tecnologías de redes neuronales (GNNs, \textit{Transformers}) y \textit{machine learning} (ML), trabajos recientes muestran como su implementación en etapas tempranas del \textit{trigger}, así como en la reconstrucción de trazas, puede implicar un aumento significativo en la eficiencia de detección de taus, sobre todo en vísperas del HL-LHC \cite{ATLAS:tautrigger_run3, CMS:tautrigger_hlt}.
+
+Una dificultad inherente a la reconstrucción de leptones $\tau$ es la pérdida de energía por emisión de un neutríno tauónico en cualquiera de sus canales de decaimiento. Se presenta en Fig. \ref{fig:tau-decay} el diagrma de Feynmann de decaimiento del $\tau$.  
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[c]{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.80,line width=1.0pt,font=\large]
+    \begin{feynman}
+      \vertex (ti) at (-2.2, 2.0) {\(\tau^{-}\)};
+      \vertex (v1) at ( 0.0, 0.0);
+      \vertex (nu) at ( 2.2, 2.0) {\(\nu_\tau\)};
+      \vertex (v2) at ( 0.0,-3.4);
+      \vertex (f1) at ( 2.2,-2.3) {\(e^{-},\mu^{-},q\)};
+      \vertex (f2) at ( 2.2,-4.7) {\(\bar{\nu}_e,\bar{\nu}_\mu,\bar{q}'\)};
+      \diagram*{
+        (ti) -- [fermion] (v1),
+        (v1) -- [fermion] (nu),
+        (v1) -- [boson, edge label'=\(W^{-}\)] (v2),
+        (v2) -- [fermion] (f1),
+        (f2) -- [fermion] (v2),
+      };
+    \end{feynman}
+  \end{tikzpicture}
+  \caption{Diagrama de Feynman del decaimiento del leptón $\tau$. Los decaimientos hadrónico o leptónico de este provienen de los decaimientos del bosón W, que debido a la diferencia de masas es altamente virtual en el sistema propio del $\tau$.}
+  \label{fig:tau-decay}
+\end{subfigure}
+\hfill
+\begin{subfigure}[c]{0.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{Reco/cono-tau-trazas.pdf}
+  \caption{Reconstrucción del decaimiento hadrónico del $\tau$. Este modo abarca el $\sim 64\%$ de los decaimientos del $\tau$, siendo el restante el correspondiente al modo leptónico $\tau \to \nu_\tau + l + \nu_l$, $l = e, \mu$. Los decaimiento hadrónicos, por su parte, producen la emisión de piones $\pi^{\pm,0}$, siendo el canal $1-$\textit{prong} el correspondiente a $\tau^\pm \to \pi^\pm + (\geq \pi^0) + \nu_\tau$ con un $\sim 50\%$ y el $3-$\textit{prong} el correspondiente a $\tau^\pm \to \pi^\pm + \pi^\mp + \pi^\pm + (\geq \pi^0) + \nu_\tau$ con un $\sim 15\%$ del total de decaimientos hadrónicos.}
+  \label{fig:tau-cone}
+\end{subfigure}
+\caption{Decaimientos hadrónico y leptónico del $\tau$. (a) Diagrama de Feynmann de decaimiento del leptón $\tau$. (b) Cono de reconstrucción mediante de los modos de decaimiento hadrónicos $1-$\textit{prong} y $3-$\textit{prong}.}
+\label{fig:tau}
+\end{figure}
+
+\subsubsection{Explico como se taggean los taus?}
+\subsubsection{Detallo el detector ATLAS y la detección de trazas?}
+\subsubsection{Decaimiento del tau? - Trazas!}
+
+El régimen boosteado del par de Higgs tiene implicancias sobre sus productos de decaimiento. En la Fig. \ref{fig:1D distribucion DR partonico tauybjets} se presenta la distribución angular entre los \textit{jets} de $\tau^+$ y $\tau^-$, y los \textit{b-jets} $b$ y $\bar{b}$. Seleccionando aquellos eventos con dos $\tau$ y dos $b$, se observa en línea punteada la distribución angular entre cada par de jets finales para el proceso $g g \to H H \to (\tau^+ \tau^-)(b \bar{b})$ mediado por el quark top según SM. Este píco se relaciona a la resonancia principal de $m_{HH} \sim 2m_t$, presente en la Fig \ref{fig:Distribuciones de masa y PT}. A continuación, se observa en línea azul la distribución angular del mismo proceso pero mediado por LQs, en pos de Ec. \ref{form ecuations}. Las líneas roja y verde contemplan las distribuciones angulares entre los jets finales para aquellos procesos que validen una masa invariante $200 \text{ GeV} < m_{HH} < 600 \text{ GeV}$ y $800 \text{ GeV} < m_{HH} < 1200 \text{ GeV}$, respectivamente. Lejos de ser arbitrarios, estos límites abarcan las resonancias de la distribución de masa invariante del proceso de producción doble de Higgs descripto (ver Fig \ref{fig:Distribuciones de masa y PT}). Como se observa, aquellos eventos que ratifican una masa invariante del doble de capa de masa del LQ liviano, \textit{i.e.}, aquellos mediados por $\chi^u_1$ en el \textit{loop}, presentan una separación angular de sus productos de decaimiento $\Delta R (\tau^+,\tau^-) = \Delta R(b,\bar{b}) \sim 0.5$. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{Images/Partonico/DeltaR_distribution.png}
+    \caption{Distribución angular partónica entre los productos de decaimiento del par de Higgs, $(\tau^+, \tau^-)$ y $(b,\bar{b})$. Se observa en línea punteada la distribución angular correespondiente a un proceso $g g \to HH$ usual del SM, y en línea azul el correspondiente al mismo proceso en el marco del modelo de LQs descripto en Sec. \ref{Sec: modelo de LQs}. El pico principal centrado en $\Delta R \sim 2$ se asocia a la resonancia $m_{HH} \sim 400 GeV$. La línea roja indica $\Delta R(\tau^+, \tau^-)$ y $\Delta R(b,\bar{b})$ para eventos con $200 \text{ GeV} < m_{HH} < 600 \text{ GeV}$, mientras que la línea verde hace lo propio para eventos con $800 \text{ GeV} < m_{HH} < 1200 \text{ GeV}$. Este último convalida el régimen boosteado del par de Higgs, y por extensión de sus productos de decaimiento.}
+    \label{fig:1D distribucion DR partonico tauybjets}
+\end{figure}
+
+La relación entre cada par de productos de decaimiento no es independiente, sino que ambos procesos se encuentran interrelacionados. La Fig. \ref{fig:Distribucion angular 2D} detalla la distribución angular bi-dimensional entre los productos de decaimiento $(\tau^+, \tau^-)$ y $(b,\bar{b})$ del proceso $g g \to H H \to (\tau^+ \tau^-)(b \bar{b})$ mediado por leptoquarks. Se observa como el máximo de la misma se presenta en $[\Delta R(\tau^+, \tau^-), \Delta R(b,\bar{b})] \sim [0.5, 0.5]$.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{Images/Partonico/2D-DeltaR_distribution.png}
+    \caption{Distribución angular bi-dimensional entre los productos de decaimiento $(\tau^+, \tau^-)$ y $(b,\bar{b})$ del proceso $g g \to H H \to (\tau^+ \tau^-)(b \bar{b})$ mediado por leptoquarks. El máximo se presenta en $[\Delta R(\tau^+, \tau^-), \Delta R(b,\bar{b})] \sim [0.5, 0.5]$, indicando la correlación entre ambas cantidades.}
+    \label{fig:Distribucion angular 2D}
+\end{figure}
+
+
+\subsubsection{Tiempo de vuelo del tau?}
+\subsubsection{Histogramas truth sin jet?}
+
+\subsection{Fondo}
+\label{Sec: fondo}
+
+Los fondos irreducibles del proceso de señal $H H \to b \bar{b}\tau^+ \tau^-$ son aquellos con estado final $b \bar{b}\tau^+ \tau^-$. Consideramos entonces el proceso $p p \to t \bar{t} H$ (ver Fig. \ref{fig: diagrama fondo}), donde $H \to \tau^+ \tau^-$ y los tops decaen en su modo más probable $t \to W^+ b$, $t \to W^- \bar{b}$. Los \textit{branching ratio} (BR) de estos decaimientos fueron extraídos de Ref. \cite{LHCHXSWG:2016}, y se presentan en la Tab. \ref{tab: Branching Ratios}. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Images/Modelo/DiagramaFondo.pdf}
+    \caption{Diagrama de Feynmann del proceso $p p \to t \bar{t} H \to (W^+ b)(W^- \bar{b})(\tau^+\tau^-)$. Este proceso comprende el fondo irreducible de la señal $H H \to b \bar{b}\tau^+ \tau^-$, y se compone de los tres tipos de decaimiento del par de bosones $W$, siendo estos hadrónico ($W^+ W^- \to (q \bar{q}) (q \bar{q}$)), leptónico ($W^+ W^- \to (l \nu_{l}) (l \nu_{l}$)) y semileptónico $W^+ W^- \to (q \bar{q}) (l \nu_{l}$), con $q = u, d, s, c$ y $l = e, \mu$.}
+    \label{fig: diagrama fondo}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lc}
+\toprule[1.5pt]
+\textbf{Proceso} & \textbf{BR} \\
+\midrule[1.5pt]
+$h \to \tau^+\tau^-$   & $6.27\%$  \\
+$h \to b\bar{b}$       & $58.2\%$  \\
+$t \to W b$            & $99.8\%$  \\
+$W \to q\bar{q}'$      & $67.4\%$  \\
+$W \to e\nu_e$         & $10.71\%$ \\
+$W \to \mu\nu_\mu$     & $10.63\%$ \\
+\bottomrule
+\end{tabular}
+\hspace{1.5em}%
+\renewcommand{\arraystretch}{1.2}%
+\begin{minipage}[c]{0.49\textwidth}
+  \caption{Fracciones de decaimiento de los procesos de señal y fondo
+  utilizados en este trabajo. Los decaimientos del Higgs corresponden a
+  $m_h = 125$~GeV \cite{LHCHXSWG:2016}, las del bosón $W$ y el quark top,
+  a los promedios del PDG.}
+  \label{tab: Branching Ratios}
+\end{minipage}%
+\end{table}
+
+El proceso  conlleva los tres decaimientos del par de bosones $W$, donde cada uno de ellos puede decaer hadrónicamente ($W \to q + \bar{q}$ con $q = u, d, s, c$); leptónicamente ($W \to l + \nu_l$ con $l = e, \mu$) o semileptónicamente, como la combinación de ambos. Los decaimiento hadrónico y leptónico a $b$ y $\tau$, respectivamente, no fueron considerados al poder ser descartados mediante la selección de eventos con dos quark $b$ y dos leptones $\tau$. Por su parte, el decaimiento hadrónico a $t$ tampoco fue considerado debido a que este es altamente virtual, debido a que $m_W = 80$ GeV $<$ $m_t \sim 172$ GeV.
+
+En la figura \ref{fig:Pair distributions} se presentan las distribuciones partónicas de masa invariante ($M$) y momento transverso ($p_T$) de los pares $\tau \tau$ y $b\bar{b}$ de señal (LQ) y fondo (BG). A este nivel la reconstrucción de la masa del bosón de Higgs es exacta, razón por la cual las distribuciones $M(\tau \tau)$ y $M(b\bar{b})$ de LQ, y $M(\tau \tau)$ de BG se solapan en 125 GeV. Por el contrario, $M(b\bar{b})$ de BG no presenta un pico definido. Las distribuciones de momento transverso no son análogas. Por el lado de la señal, las distribuciones $p_T(\tau \tau)$ y $p_T(b\bar{b})$ son idénticas, marcando un segundo pico en torno a los 450 GeV, producto del régimen boosteado de la producción de Higgs. Por el lado del fondo, cada par $p_T(\tau \tau)$ y $p_T(b\bar{b})$ presenta sutilez diferencias, siendo la primera aquella con una leve extensión a la región de mayor $p_T$. Este comportamiento se encuentra asociado a que $p_T(\tau \tau)$ proviene del Higgs, mientras que cada quark $b$ proviene del decaimiento del bosón W ($m_W = 80$ GeV).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{Images/Partonico/Pairs_distribution.png}
+    \caption{Distribuciones partónicas de masa invariante ($M$) y momento transverso ($p_T$) de los pares $\tau \tau$ y $b\bar{b}$ de señal (LQ) y fondo (BG). A nivel partónico, la reconstrucción de la masa del bosón de Higgs es exacta, por lo que los tres procesos de decaimiento que dan lugar a este presentan distribuciones idénticas. Por el contrario, la masa invariante del par $b\bar{b}$ del BG, proveniente cada uno del decaimiento de uno de los bosones W, no se encuentra bien definida. La distribución de $p_T$ de cada par sí presenta diferencias entre LQ y BG. Para la señal, ambas distribuciones son análogas, presentando un pico en torno a los 450 GeV, mientras que para el fondo, es la distribución del par $\tau \tau$ la cual se extiende hacia a la región de alto $p_T$.}
+    \label{fig:Pair distributions}
+\end{figure}
+
+\subsection{Reconstrucción}
+
+La reconstrucción de los eventos desarrollados a nivel partónico en la sección previa se realizó considerando las expectativas de rendimiento de los detectores ATLAS y CMS para el HL-LHC mediante \textsc{Delphes3}. La selección de eventos, análisis y ploteo de las distribuciones se realizó mediante la librería \textsc{UpRoot} \cite{uproot_docs} y se puede encontrar en Ref. \cite{Barco:diHiggs}.
+
+
+En la figura \ref{fig:MET distribution} se presenta la distribución de energía transversa (MET, \textit{missing energy transverse}) de la señal y el fondo discutidos en la sección previa. Para la reconstrucción de eventos pertenecientes al régimen boosteado se estableció un \textit{trigger} de MET de MET$> 100$ GeV. Esta elección comprende criterios físicos así como computacioneles. Los primeros se basan en el  hecho de que los bosónes $H$ producidos por LQs corriendo en el \textit{loop} presentan grandes \textit{boosts} de Lorentz, de modo que los neutrinos provenientes del decaimiento del par $\tau^+\tau^-$ acarrean un momento sustancial, asegurando una alta eficiencia para este tipo de \textit{triggers}. Luego, mientras que trabajos de CMS \cite{CMS:bbtautau_resonant} establecen este \textit{trigger} en 180 GeV, la elección de 100 GeV para este trabajo se debe al alto gasto computacional, y temporal, de simulación. En este sentido, la aceptancia de MET $>100$ GeV se encuentra en $\sim 30$ para señal y $\sim 40$ para fondo, por lo que establece un buen punto de equilibrio entre la adquisición de eventos dentro del régimen boosteado y el tiempo de simulación necesario para obtener estadística suficiente que valide el criterio. Además, la reconstrucción de \textit{jets} consideró una preselección bajo los criterios de \textit{jets} con $p_T > 20$ GeV y $|\eta| < 2.5$.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Images/Reco/MET_distribution.png}
+    \caption{Distribución de energía transversa perdida (MET) de los procesos de señal $gg \to hh \to \tau^+\tau^-b\bar{b}$ bajo el modelo de LQ y fondo $pp \to t\bar{t}h$ usual del SM. La simulación de cada proceso se realizó con la inclusión de un \textit{jet} extra. Se observa en los distintos tipos de línea la contribución de cada proceso de fondo, dado por los modos de decaimiento del bosón W descriptos en Sec. \ref{Sec: fondo}.}
+    \label{fig:MET distribution}
+\end{figure}
+
+Se seleccionaron los eventos con $\geq2$ $\tau$'s y $\geq2$ $b$'s mediante los algoritmos de \textit{tagging} de \textsc{Delphes3}, los cuales presentan una eficiencia de reconstrucción baja, lo que se ve reflejado en la Tab. \ref{tab: Cutflow}. Para eventos con más de dos taus o dos b's, se consideraron solo los dos de mayor $p_T$ (ver Fig. \ref{fig:Pt particular}). La reconstrucción de $\tau$'s solo comprende aquellos que decaen hadrónicamente\footnote{La cadena de decaimiento del $\tau$ comprende la emisión de un neutríno tauónico y un bosón W, que luego decae hadrónica o leptónicamente en pos de sus \textit{branching ratios} (ver Tab. \ref{tab: Branching Ratios}). El decaimiento hadrónico del W comprende los llamados "taus visibles", $\tau_{vis}$.} a mesones $\pi^{\pm,0}$, lo que equivale a un $66\%$ de la población total de $\tau$'s. La baja eficiencia de identificación de $\tau$'s también comprende aquellos que son equívocamente taggeados como quarks $b$. Estos eventos validan tanto el filtro de $\tau$ como el de $b$, y por tanto fueron excluídos del análisis.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule[1.5pt]
+\thead{Muestra} & \thead{Generados} & \thead{Pasan\\MET} & \thead{Acept.\\MET}
+ & \thead{Sel.\\$2\tau+2b$} & \thead{Acept.} & \thead{Acept.\\total}
+ & \thead{Ev. doble\\tag} & \thead{\%\\doble} \\
+\midrule[1.5pt]
+LQ -- $gg \to hhj$   & 1\,959\,106 & 560\,332    & 28.60\% & 17\,716 & 3.16\% & 0.90\% & 33\,265     & 5.94\%   \\
+\midrule
+\quad Leptónico      & 1\,189\,370 & 440\,185    & 37.01\% & 10\,498 & 2.38\% & 0.88\% & ---         & ---      \\
+\quad Semileptónico  & 1\,355\,772 & 470\,181    & 34.68\% & 14\,929 & 3.18\% & 1.10\% & ---         & ---      \\
+\quad Hadrónico      & 1\,660\,755 & 303\,652    & 18.28\% & 11\,117 & 3.66\% & 0.67\% & ---         & ---      \\
+BG -- $pp \to t\bar{t}hj$ & 4\,205\,897 & 1\,214\,018 & 28.86\% & 36\,544 & 3.01\% & 0.87\% & 131\,231 & 10.81\% \\
+\bottomrule
+\end{tabular}
+\caption{Aceptancias de los distintos filtros aplicados para la selección de eventos (\textit{trigger} de MET) y para el análisis a nivel reconstrucción, la preselección también incluyó \textit{jets} con $p_T > 20$ GeV y $|\eta| < 2.5$.}
+\label{tab: Cutflow}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Reco/MET100/pt_distribution.png}
+    \caption{Distribución de $p_T$ de los $\tau-$\textit{jets} y $b-$\textit{jets} reconstruídos por \textsc{Delphes}3 mediante los métodos de \texttt{TauTag} y \texttt{BTag}, ordenados por $p_T$.}
+    \label{fig:Pt particular}
+\end{figure}
+
+Se presenta en Fig. \ref{fig:reco pairs distributions} las distribuciones de masa invariante $M$ y momento transverso $p_T$, a nivel reconstrucción, de los pares $\tau\tau$ y $b\bar{b}$. A izquierda las distribuciones correspondientes al proceso de señal $gg \to hh$ en el marco del modelo de LQs (ver Sec. \ref{Sec: modelo de LQs}), a derecha las distribuciones del proceso de fondo $pp \to t\bar{t}h$. Comparando con Fig. \ref{fig:Pair distributions}, es notoria la distancia en la reconstrucción de masa invariante del bosón de Higgs. Esto se debe a la pérdida de energía debido a la emisión del neutrino tauónico en el decaimiento de éste, lo cual aleja la resonancia de $M(\tau\tau)$ del pico esperado en $\sim 125$ GeV. Analogamente, tanto la pérdida de energía (reflejada en la distribución de MET), como la reducción en estadística (discutida previamente), concluyen la disolución a simple vista del segundo pico en la distribución de $p_T$ de los pares provenientes del Higgs.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{Images/Partonico/InvariantMass_and_PT_distribution.png}
+    \caption{Distribuciones de masa invariante $M$ y momento transverso $p_T$, a nivel reconstrucción, de los pares $\tau\tau$ y $b\bar{b}$. A izquierda las distribuciones correspondientes al proceso de señal $gg \to hh$ en el marco del modelo de LQs (ver Sec. \ref{Sec: modelo de LQs}), a derecha las distribuciones del proceso de fondo $pp \to t\bar{t}h$.}
+    \label{fig:reco pairs distributions}
+\end{figure}
+
+Las distribuciones angulares entre los productos de decaimiento reconstruídos, $\tau\tau$ y $b\bar{b}$ se presentan en las Fig. \ref{fig:reco uni DeltaR} y \ref{fig:reco 2D deltaR}. Así como se mencionó en la sección \ref{Sec:partonico signal}, la resonancia correspondiente a $\Delta R \sim 0.5$ corresponde al régimen boosteado en la producción doble de Higgs. En este sentido, el \textit{trigger} de MET implementado beneficia a este pico por sobre el primero, asociado al quark top corriendo en el \textit{loop} (ver Fig. \ref{fig:1D distribucion DR partonico tauybjets}). 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{Images/Reco/MET100/DeltaR_distribution.png}
+    \caption{Distribución angular a nivel reconstrucción entre los pares $\tau\tau$ y y $b\bar{b}$, con preselección de MET $> 100$ GeV, $p_T>20$ GeV y $|\eta|<2.5$. Se observa como el \textit{trigger} de MET establece una preferencia clara sobre los eventos en régimen boosteado.}
+    \label{fig:reco uni DeltaR}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{Images/Reco/MET100/2D-DeltaR_por_muestra.png}
+    \caption{Distribución angular bi-dimensional a nivel reconstrucción entre los productos de decaimiento $\tau\tau$ y $b\bar{b}$, con preselección de MET $> 100$ GeV, $p_T>20$ GeV y $|\eta|<2.5$. El máximo se presenta en $[\Delta R(\tau_{vis}, \tau_{vis}), \Delta R(b,\bar{b})] \sim [0.5, 0.5]$, como se observó en el análisis partónico (ver Fig. \ref{fig:Distribucion angular 2D}).}
+    \label{fig:reco 2D deltaR}
+\end{figure}
+
+Por último, se presenta la distribución de masa invariante de los cuatro productos de decaimiento $\tau \tau b \bar{b}$ en la Fig. \ref{fig:Invariant Mass}. La comparación con la distribución partónica (ver Fig. \ref{fig:Distribuciones de masa y PT}) destaca dos cualidades principales: en primer lugar la resonancia $M_{HH} \sim 400$ GeV se encuentra disminuida, esto se debe principalmente al corte en MET, ya que los bosones geerados por tops corriendo en el \textit{loop} no presentan \textit{boosts} de Lorentz tan severos y por tanto los neutrinos provenientes de esos $\tau$'s no validan el criterio. En este sentido, el \textit{trigger} de MET efectivamente acredita a aquellos Higgs producidos por la resonancia del LQ liviano corriendo en el \textit{loop}. En segundo lugar, la resonancia asociada al LQ que a nivel partónico se encontraba en $M_{HH} \sim 1000$ GeV ahora se encuentra entre los $600$ y $800$ GeV, esto se debe a que los $\tau_{vis}$ utilizados para la reconstrucción no acarrean toda la energía del decaimiento del $H$, sino que parte de esta dota al neutrino de momento que se almacena posteriormente en la MET. Asimismo, debido a que la reconstrucción es solo hadrónica, la estadística es aproximadamente dos tercios del total de $H$ decaídos en $\tau$'s.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Reco/MET100/InvariantMass_distribution.png}
+    \caption{Distribución de masa invariante a nivel reconstrucción del par de Higgs mediante sus productos de decaimiento $\tau\tau b \bar{b}$. Se observa un decrecimiento de la resonancia asociada a la masa del quark top (ver Sec. \ref{Sec:partonico signal}) debido a la preselección en MET. Así mismo, la segunda resonancia asociada a la masa del LQ liviano se encuentra por debajo de la reconstrucción partónica, debido a la pérdida de energía por emisión de un $\nu_\tau$ por parte de los $\tau_{vis}$ en su decaimiento hadrónico.}
+    \label{fig:Invariant Mass}
+\end{figure}
+
+
+
+
+
+
+
+
+\section{GNNs}
+\subsection{Que es una red neuronal}
+\subsection{Generalizacion a Transformers y redes de Grafos}
+\subsection{Entorno de Salt}
+
+
+
+
+\bibliographystyle{unsrt}
+\bibliography{sample}
+
+\end{document}
