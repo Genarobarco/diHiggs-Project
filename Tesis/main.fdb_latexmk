@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex main"] 1796740871.68549 "main.aux" "main.bbl" "main" 1796740879.33273 0
-  "./sample.bib" 1796709468 34664 fdbd0f47acc72817fad7d991ed8bccc2 ""
+["bibtex main"] 1796830978.88233 "main.aux" "main.bbl" "main" 1796830987.21832 0
+  "./sample.bib" 1796776835.56577 37339 d440bfe3e05c78368962bc45e6c91462 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/unsrt.bst" 1292289607 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "main.aux" 1796740878.8034 27988 c5c811855fc91bbc3de832c485658100 "pdflatex"
+  "main.aux" 1796830986.72157 27955 351647b2e6d01307b965a38af7f1fa24 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796740871.88615 "/home/usuario/VSCode/diHiggs-Project/Tesis/main.tex" "main.pdf" "main" 1796740879.333 0
-  "/home/usuario/VSCode/diHiggs-Project/Tesis/main.tex" 1796740863.95433 64116 655c28777582f3a9f25a9ed4bf066ca0 ""
+["pdflatex"] 1796830979.06078 "/home/usuario/VSCode/diHiggs-Project/Tesis/main.tex" "main.pdf" "main" 1796830987.21856 0
+  "/home/usuario/VSCode/diHiggs-Project/Tesis/main.tex" 1796830970.94079 65376 4aec5338bbc24562c629a20d5668e7b4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecbx0500.tfm" 1136768653 3584 0913860e6fa2bdf78ecaf460b391112b ""
@@ -275,13 +275,14 @@
   "Images/Reco/MET100/2D-DeltaR_por_muestra.png" 1796709468 190401 d48ffd80389b35e3e071107b6595db04 ""
   "Images/Reco/MET100/DeltaR_distribution.png" 1796709468 299484 464afea0602b86cee5a06f6061c7152e ""
   "Images/Reco/MET100/InvariantMass_distribution.png" 1796709468 217105 96278588891f9d100fe426da0bdd59a7 ""
+  "Images/Reco/MET100/pT_and_IM_pairs.png" 1796709468 406638 83438319b09371a33a07f92416a188e7 ""
   "Images/Reco/MET100/pt_distribution.png" 1796709468 234685 b7c34d7f62e46071d4db60ffa6f47ed5 ""
   "Images/Reco/MET_distribution.png" 1796709468 204688 f2bd0e7857140f4d9815d85610aba182 ""
   "Images/Reco/cono-tau-trazas.pdf" 1796739023.14813 34766 678cbccf79fdadb1c3c3931a4db1d53d ""
-  "main.aux" 1796740878.8034 27988 c5c811855fc91bbc3de832c485658100 "pdflatex"
-  "main.bbl" 1796740871.87638 14836 f5fc2e82c0177d5c8c50ee4945b0c3e5 "bibtex main"
-  "main.out" 1796740878.8064 3469 aeaf1855853c20ad6929cc675b271cf3 "pdflatex"
-  "main.tex" 1796740863.95433 64116 655c28777582f3a9f25a9ed4bf066ca0 ""
+  "main.aux" 1796830986.72157 27955 351647b2e6d01307b965a38af7f1fa24 "pdflatex"
+  "main.bbl" 1796830979.05324 14836 f5fc2e82c0177d5c8c50ee4945b0c3e5 "bibtex main"
+  "main.out" 1796830986.72357 3351 bb50b105f0159480fbbd8588050d52f2 "pdflatex"
+  "main.tex" 1796830970.94079 65376 4aec5338bbc24562c629a20d5668e7b4 ""
   (generated)
   "main.aux"
   "main.fls"

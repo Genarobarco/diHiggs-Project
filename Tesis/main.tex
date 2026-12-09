@@ -58,6 +58,11 @@ En principio la producción doble de Higgs puede ser estudiada en distintos cana
 Este trabajo se centra entonces en el estudio fenomenológico de la producción doble de Higgs, en el contexto del modelo de LQs desarrollado por el grupo de Altas Energías del IFLP. Mediante el uso de herramientas de ML y de un análisis usual de señales, se estudiará el canal de decaimiento $b \bar{b} \tau^+ \tau^-$ de la producción doble de Higgs, determinando el la naturaleza de la teoría y el aumento en significancia que pueden otorgan estás nuevas tecnologías.
 
 
+% =================================================================================================
+% CHAPTER 2
+% =================================================================================================
+
+\newpage
 \section{Marco Teórico}
 
 \subsection{Mecanismo de Higgs y ruptura espontánea de simetría}
@@ -445,6 +450,7 @@ Las cotas más restrictivas sobre la masa de los leptoquarks provienen de las b�
 
 Los restantes observables restringen principalmente la estructura de acoplamientos y los desdoblamientos de masa, antes que la escala de masa misma. Entre las correcciones oblicuas, sólo el parámetro $T$ resulta competitivo: alimentado por el desdoblamiento del doblete y por el mezclado entre los leptoquarks, puede alcanzar valores $T\gtrsim 1$ para masas en el rango $0.5$--$2$~TeV con desdoblamientos de orden uno, mientras que la contribución a $S$ es despreciable. Las mediciones de precisión del vértice $Zb\bar{b}$ exigen acoplamientos a fermiones menores que la unidad para $m_{LQ}\simeq 0.5$~TeV, y las transiciones con cambio de sabor acotan productos de acoplamientos con un escalado $(m_{LQ}/\mathrm{TeV})^{2}$. Ambas clases de cotas se satisfacen tomando acoplamientos suficientemente pequeños, lo cual no altera a primer orden la fenomenología del Higgs. En conjunto con las asignaciones de número bariónico y leptónico que conservan ambas cantidades, estas restricciones delimitan los dos escenarios considerados: uno con un leptoquark liviano de masa $400$--$600$~GeV, viable porque los estados que no acoplan a leptones a nivel de operadores de dimensión cuatro decaen a dijets, y otro con todos los leptoquarks por encima de $800$~GeV, donde el decaimiento a $q\ell$ impone la cota de tercera generación.
 
+\newpage
 % =================================================================================================
 % CHAPTER 3
 % =================================================================================================
@@ -482,11 +488,11 @@ El estudio de la producción doble de Higgs conlleva determinar los canales de d
 
 El segundo canal más prometedor es entonces $H H \to b \bar{b}\tau^+ \tau^-$ (ver Fig. \ref{fig: diagrama señal}). La tasa de desintegración de este canal es del $7.3\%$, muy por debajo del $34\%$ de canal $b \bar{b} b \bar{b}$. Sin embargo, el fondo irreducible\footnote{Aquel proceso que da lugar al mismo estado final sin necesidad de una identificación errónea de sus constituyentes.} del proceso $H H \to b \bar{b}\tau^+ \tau^-$ conlleva interacciones fuértes (QCD) y débiles (EW), lo que provee a estos fondos de secciones eficaces mucho menores que aquellos fondos irreducibles con estado final $b \bar{b} b \bar{b}$. La gran limitación del canal $H H \to b \bar{b}\tau^+ \tau^-$ proviene de la eficiencia de \textit{tagging} de los taus. En este sentido, gracias a las nuevas tecnologías de redes neuronales (GNNs, \textit{Transformers}) y \textit{machine learning} (ML), trabajos recientes muestran como su implementación en etapas tempranas del \textit{trigger}, así como en la reconstrucción de trazas, puede implicar un aumento significativo en la eficiencia de detección de taus, sobre todo en vísperas del HL-LHC \cite{ATLAS:tautrigger_run3, CMS:tautrigger_hlt}.
 
-Una dificultad inherente a la reconstrucción de leptones $\tau$ es la pérdida de energía por emisión de un neutríno tauónico en cualquiera de sus canales de decaimiento. Se presenta en Fig. \ref{fig:tau-decay} el diagrma de Feynmann de decaimiento del $\tau$.  
+Una dificultad inherente a la reconstrucción de leptones $\tau$ es la pérdida de energía por emisión de un neutríno tauónico en cualquiera de sus canales de decaimiento. Se presentan en Fig. \ref{fig:tau decays} el diagrma de Feynmann de decaimiento del $\tau$ y el cono de reconstrucción de este, correspondiente al modo hadrónico de decaimiento. Los modos de decaimiento leptónico del $\tau$ abarcan un $\sim 36\%$, repartiendose equitativamente entre los canales electronico $e + \nu_e$ y muónico $\mu + \nu_\mu$. Por otro lado, los modos de decaimiento hadrónico abarcan el restante $\sim 64\%$, y contemplan la emisión de uno ($1-$\textit{prong}) o tres ($3-$\textit{prong}) piones cargados, con una probabilidad de $50\%$ y $14\%$, respectivamente. La emisión de estos piones y las consecuentes trazas que estos generan en los detectores, debido al deposito de energía en sus celdas, determinan la reconstrucción de los llamados $\tau$ visibles, $\tau_{vis}$.   
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[c]{0.48\textwidth}
+\begin{subfigure}[c]{0.4\textwidth}
   \centering
   \begin{tikzpicture}[scale=0.80,line width=1.0pt,font=\large]
     \begin{feynman}
@@ -506,22 +512,21 @@ Una dificultad inherente a la reconstrucción de leptones $\tau$ es la pérdida 
     \end{feynman}
   \end{tikzpicture}
   \caption{Diagrama de Feynman del decaimiento del leptón $\tau$. Los decaimientos hadrónico o leptónico de este provienen de los decaimientos del bosón W, que debido a la diferencia de masas es altamente virtual en el sistema propio del $\tau$.}
-  \label{fig:tau-decay}
+  \label{fig:tau decay diagram}
 \end{subfigure}
 \hfill
 \begin{subfigure}[c]{0.5\textwidth}
   \centering
-  \includegraphics[width=\linewidth]{Reco/cono-tau-trazas.pdf}
+  \includegraphics[width=0.8\linewidth]{Reco/cono-tau-trazas.pdf}
   \caption{Reconstrucción del decaimiento hadrónico del $\tau$. Este modo abarca el $\sim 64\%$ de los decaimientos del $\tau$, siendo el restante el correspondiente al modo leptónico $\tau \to \nu_\tau + l + \nu_l$, $l = e, \mu$. Los decaimiento hadrónicos, por su parte, producen la emisión de piones $\pi^{\pm,0}$, siendo el canal $1-$\textit{prong} el correspondiente a $\tau^\pm \to \pi^\pm + (\geq \pi^0) + \nu_\tau$ con un $\sim 50\%$ y el $3-$\textit{prong} el correspondiente a $\tau^\pm \to \pi^\pm + \pi^\mp + \pi^\pm + (\geq \pi^0) + \nu_\tau$ con un $\sim 15\%$ del total de decaimientos hadrónicos.}
   \label{fig:tau-cone}
 \end{subfigure}
 \caption{Decaimientos hadrónico y leptónico del $\tau$. (a) Diagrama de Feynmann de decaimiento del leptón $\tau$. (b) Cono de reconstrucción mediante de los modos de decaimiento hadrónicos $1-$\textit{prong} y $3-$\textit{prong}.}
-\label{fig:tau}
+\label{fig:tau decays}
 \end{figure}
 
-\subsubsection{Explico como se taggean los taus?}
-\subsubsection{Detallo el detector ATLAS y la detección de trazas?}
-\subsubsection{Decaimiento del tau? - Trazas!}
+
+
 
 El régimen boosteado del par de Higgs tiene implicancias sobre sus productos de decaimiento. En la Fig. \ref{fig:1D distribucion DR partonico tauybjets} se presenta la distribución angular entre los \textit{jets} de $\tau^+$ y $\tau^-$, y los \textit{b-jets} $b$ y $\bar{b}$. Seleccionando aquellos eventos con dos $\tau$ y dos $b$, se observa en línea punteada la distribución angular entre cada par de jets finales para el proceso $g g \to H H \to (\tau^+ \tau^-)(b \bar{b})$ mediado por el quark top según SM. Este píco se relaciona a la resonancia principal de $m_{HH} \sim 2m_t$, presente en la Fig \ref{fig:Distribuciones de masa y PT}. A continuación, se observa en línea azul la distribución angular del mismo proceso pero mediado por LQs, en pos de Ec. \ref{form ecuations}. Las líneas roja y verde contemplan las distribuciones angulares entre los jets finales para aquellos procesos que validen una masa invariante $200 \text{ GeV} < m_{HH} < 600 \text{ GeV}$ y $800 \text{ GeV} < m_{HH} < 1200 \text{ GeV}$, respectivamente. Lejos de ser arbitrarios, estos límites abarcan las resonancias de la distribución de masa invariante del proceso de producción doble de Higgs descripto (ver Fig \ref{fig:Distribuciones de masa y PT}). Como se observa, aquellos eventos que ratifican una masa invariante del doble de capa de masa del LQ liviano, \textit{i.e.}, aquellos mediados por $\chi^u_1$ en el \textit{loop}, presentan una separación angular de sus productos de decaimiento $\Delta R (\tau^+,\tau^-) = \Delta R(b,\bar{b}) \sim 0.5$. 
 
@@ -543,8 +548,9 @@ La relación entre cada par de productos de decaimiento no es independiente, sin
 \end{figure}
 
 
-\subsubsection{Tiempo de vuelo del tau?}
-\subsubsection{Histogramas truth sin jet?}
+\textbf{Tiempo de vuelo del tau?}
+
+\textbf{Detallo el detector ATLAS y la detección de trazas?}
 
 \subsection{Fondo}
 \label{Sec: fondo}
@@ -594,9 +600,12 @@ En la figura \ref{fig:Pair distributions} se presentan las distribuciones partó
     \label{fig:Pair distributions}
 \end{figure}
 
+
+
+\newpage
 \subsection{Reconstrucción}
 
-La reconstrucción de los eventos desarrollados a nivel partónico en la sección previa se realizó considerando las expectativas de rendimiento de los detectores ATLAS y CMS para el HL-LHC mediante \textsc{Delphes3}. La selección de eventos, análisis y ploteo de las distribuciones se realizó mediante la librería \textsc{UpRoot} \cite{uproot_docs} y se puede encontrar en Ref. \cite{Barco:diHiggs}.
+La reconstrucción de los eventos (descriptos a nivel partónico en la sección previa), se realizó considerando las expectativas de rendimiento de los detectores ATLAS y CMS para el HL-LHC mediante \textsc{Delphes3}. La selección de eventos, análisis y ploteo de las distribuciones se realizó mediante la librería \textsc{UpRoot} \cite{uproot_docs} y se puede encontrar en Ref. \cite{Barco:diHiggs}.
 
 
 En la figura \ref{fig:MET distribution} se presenta la distribución de energía transversa (MET, \textit{missing energy transverse}) de la señal y el fondo discutidos en la sección previa. Para la reconstrucción de eventos pertenecientes al régimen boosteado se estableció un \textit{trigger} de MET de MET$> 100$ GeV. Esta elección comprende criterios físicos así como computacioneles. Los primeros se basan en el  hecho de que los bosónes $H$ producidos por LQs corriendo en el \textit{loop} presentan grandes \textit{boosts} de Lorentz, de modo que los neutrinos provenientes del decaimiento del par $\tau^+\tau^-$ acarrean un momento sustancial, asegurando una alta eficiencia para este tipo de \textit{triggers}. Luego, mientras que trabajos de CMS \cite{CMS:bbtautau_resonant} establecen este \textit{trigger} en 180 GeV, la elección de 100 GeV para este trabajo se debe al alto gasto computacional, y temporal, de simulación. En este sentido, la aceptancia de MET $>100$ GeV se encuentra en $\sim 30$ para señal y $\sim 40$ para fondo, por lo que establece un buen punto de equilibrio entre la adquisición de eventos dentro del régimen boosteado y el tiempo de simulación necesario para obtener estadística suficiente que valide el criterio. Además, la reconstrucción de \textit{jets} consideró una preselección bajo los criterios de \textit{jets} con $p_T > 20$ GeV y $|\eta| < 2.5$.
@@ -644,7 +653,7 @@ Se presenta en Fig. \ref{fig:reco pairs distributions} las distribuciones de mas
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=\linewidth]{Images/Partonico/InvariantMass_and_PT_distribution.png}
+    \includegraphics[width=\linewidth]{Images/Reco/MET100/pT_and_IM_pairs.png}
     \caption{Distribuciones de masa invariante $M$ y momento transverso $p_T$, a nivel reconstrucción, de los pares $\tau\tau$ y $b\bar{b}$. A izquierda las distribuciones correspondientes al proceso de señal $gg \to hh$ en el marco del modelo de LQs (ver Sec. \ref{Sec: modelo de LQs}), a derecha las distribuciones del proceso de fondo $pp \to t\bar{t}h$.}
     \label{fig:reco pairs distributions}
 \end{figure}
@@ -676,18 +685,24 @@ Por último, se presenta la distribución de masa invariante de los cuatro produ
 
 
 
+\newpage
 
-
-
-
+% =================================================================================================
+% CHAPTER 4
+% =================================================================================================
 
 \section{GNNs}
 \subsection{Que es una red neuronal}
+\subsection{Formalismo}
 \subsection{Generalizacion a Transformers y redes de Grafos}
 \subsection{Entorno de Salt}
+\subsection{Sets de entrenemiento, variables y distribuciones}
+\subsection{performance de la red - ROC y scores por fondo}
+\subsection{Significancia y estudio estadístico}
+\subsection{Reconstrucción}
 
 
-
+\newpage
 
 \bibliographystyle{unsrt}
 \bibliography{sample}

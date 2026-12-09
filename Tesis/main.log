@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.8)  8 DEC 2026 11:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.8)  9 DEC 2026 12:42
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -669,66 +669,60 @@ File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 ) [1
 
 {/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [2] [3]
-Overfull \hbox (0.45349pt too wide) in paragraph at lines 172--174
+Overfull \hbox (0.45349pt too wide) in paragraph at lines 177--179
 \T1/cmr/m/n/10 donde los n�meros en par�n-te-sis in-di-can las propiedades de trans-for-ma-ci�n del grupo de gauge $\OML/cmm/m/it/10 SU\OT1/cmr/m/n/10 (3)[] \OMS/cmsy/m/n/10 ^^B
  []
 
 [4] [5]
-<Images/Modelo/Diagramas-TriangularyBox.png, id=179, 2021.5525pt x 783.92876pt>
+<Images/Modelo/Diagramas-TriangularyBox.png, id=176, 2021.5525pt x 783.92876pt>
 File: Images/Modelo/Diagramas-TriangularyBox.png Graphic file (type png)
 <use Images/Modelo/Diagramas-TriangularyBox.png>
-Package pdftex.def Info: Images/Modelo/Diagramas-TriangularyBox.png  used on input line 331.
+Package pdftex.def Info: Images/Modelo/Diagramas-TriangularyBox.png  used on input line 336.
 (pdftex.def)             Requested size: 443.57848pt x 172.01031pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<Images/Modelo/formfactors1.png, id=183, 928.6695pt x 230.66174pt>
+[6]
+<Images/Modelo/formfactors1.png, id=195, 928.6695pt x 230.66174pt>
 File: Images/Modelo/formfactors1.png Graphic file (type png)
 <use Images/Modelo/formfactors1.png>
-Package pdftex.def Info: Images/Modelo/formfactors1.png  used on input line 361.
+Package pdftex.def Info: Images/Modelo/formfactors1.png  used on input line 366.
 (pdftex.def)             Requested size: 443.57848pt x 110.17435pt.
-<Images/Modelo/formfactors2.png, id=185, 909.99976pt x 245.11575pt>
+<Images/Modelo/formfactors2.png, id=197, 909.99976pt x 245.11575pt>
 File: Images/Modelo/formfactors2.png Graphic file (type png)
 <use Images/Modelo/formfactors2.png>
-Package pdftex.def Info: Images/Modelo/formfactors2.png  used on input line 370.
+Package pdftex.def Info: Images/Modelo/formfactors2.png  used on input line 375.
 (pdftex.def)             Requested size: 443.57848pt x 119.48315pt.
-<Images/Modelo/formfactors3.png, id=186, 377.61075pt x 224.037pt>
+<Images/Modelo/formfactors3.png, id=198, 377.61075pt x 224.037pt>
 File: Images/Modelo/formfactors3.png Graphic file (type png)
 <use Images/Modelo/formfactors3.png>
-Package pdftex.def Info: Images/Modelo/formfactors3.png  used on input line 379.
+Package pdftex.def Info: Images/Modelo/formfactors3.png  used on input line 384.
 (pdftex.def)             Requested size: 181.86879pt x 107.90231pt.
-<Images/Modelo/formfactors4.png, id=187, 383.63326pt x 235.47975pt>
+<Images/Modelo/formfactors4.png, id=199, 383.63326pt x 235.47975pt>
 File: Images/Modelo/formfactors4.png Graphic file (type png)
 <use Images/Modelo/formfactors4.png>
-Package pdftex.def Info: Images/Modelo/formfactors4.png  used on input line 386.
+Package pdftex.def Info: Images/Modelo/formfactors4.png  used on input line 391.
 (pdftex.def)             Requested size: 181.86879pt x 111.63486pt.
-[6] [7 <./Images/Modelo/Diagramas-TriangularyBox.png (PNG copy)>] [8 <./Images/Modelo/formfactors1.png> <./Images/Modelo/formfactors2.png> <./Images/Modelo/formfactors3.png> <./Images/Modelo/formfactors4.png>]
-Overfull \hbox (5.42189pt too wide) in paragraph at lines 453--454
+ [7 <./Images/Modelo/Diagramas-TriangularyBox.png (PNG copy)>] [8 <./Images/Modelo/formfactors1.png> <./Images/Modelo/formfactors2.png> <./Images/Modelo/formfactors3.png> <./Images/Modelo/formfactors4.png>] [9]
+Overfull \hbox (5.42189pt too wide) in paragraph at lines 459--460
 \T1/cmr/m/n/10 LHC. El mod-elo UFO de LQs se en-cuen-tra disponible en \T1/cmtt/m/n/10 https://github.com/manuepele/SM_LQs.git\T1/cmr/m/n/10 . 
  []
 
-<Images/Partonico/InvariantMass_and_PT_distribution.png, id=256, 1084.05pt x 433.62pt>
+<Images/Partonico/InvariantMass_and_PT_distribution.png, id=265, 1084.05pt x 433.62pt>
 File: Images/Partonico/InvariantMass_and_PT_distribution.png Graphic file (type png)
 <use Images/Partonico/InvariantMass_and_PT_distribution.png>
-Package pdftex.def Info: Images/Partonico/InvariantMass_and_PT_distribution.png  used on input line 457.
+Package pdftex.def Info: Images/Partonico/InvariantMass_and_PT_distribution.png  used on input line 463.
 (pdftex.def)             Requested size: 443.57848pt x 177.42805pt.
-[9 <./Images/Partonico/InvariantMass_and_PT_distribution.png>]
-<Images/Modelo/DiagramaSeñal.png, id=287, 1541.76pt x 1027.84pt>
+<Images/Modelo/DiagramaSeñal.png, id=276, 1541.76pt x 1027.84pt>
 File: Images/Modelo/DiagramaSeñal.png Graphic file (type png)
 <use Images/Modelo/DiagramaSeñal.png>
-Package pdftex.def Info: Images/Modelo/DiagramaSeñal.png  used on input line 478.
+Package pdftex.def Info: Images/Modelo/DiagramaSeñal.png  used on input line 484.
 (pdftex.def)             Requested size: 221.78923pt x 147.84888pt.
 
+LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-Package tikz-feynman Warning: The key you tried to use '/graph drawing/node distance' requires LuaTeX. It will be ignored. on input line 493.
-
-
-Package tikz-feynman Warning: The key you tried to use '/graph drawing/level distance' requires LuaTeX. It will be ignored. on input line 493.
-
-
-Package tikz-feynman Warning: The key you tried to use '/graph drawing/sibling distance' requires LuaTeX. It will be ignored. on input line 493.
-
+[10 <./Images/Partonico/InvariantMass_and_PT_distribution.png>]
 
 Package tikz-feynman Warning: The key you tried to use '/graph drawing/node distance' requires LuaTeX. It will be ignored. on input line 499.
 
@@ -738,100 +732,119 @@ Package tikz-feynman Warning: The key you tried to use '/graph drawing/level dis
 
 Package tikz-feynman Warning: The key you tried to use '/graph drawing/sibling distance' requires LuaTeX. It will be ignored. on input line 499.
 
-<Images/Reco/cono-tau-trazas.pdf, id=295, 274.7876pt x 316.37598pt>
+
+Package tikz-feynman Warning: The key you tried to use '/graph drawing/node distance' requires LuaTeX. It will be ignored. on input line 505.
+
+
+Package tikz-feynman Warning: The key you tried to use '/graph drawing/level distance' requires LuaTeX. It will be ignored. on input line 505.
+
+
+Package tikz-feynman Warning: The key you tried to use '/graph drawing/sibling distance' requires LuaTeX. It will be ignored. on input line 505.
+
+<Images/Reco/cono-tau-trazas.pdf, id=304, 274.7876pt x 316.37598pt>
 File: Images/Reco/cono-tau-trazas.pdf Graphic file (type pdf)
 <use Images/Reco/cono-tau-trazas.pdf>
-Package pdftex.def Info: Images/Reco/cono-tau-trazas.pdf  used on input line 514.
-(pdftex.def)             Requested size: 221.78923pt x 255.36038pt.
-[10 <./Images/Modelo/DiagramaSeñal.png (PNG copy)>] [11 <./Images/Reco/cono-tau-trazas.pdf>]
-<Images/Partonico/DeltaR_distribution.png, id=351, 1156.32pt x 433.62pt>
+Package pdftex.def Info: Images/Reco/cono-tau-trazas.pdf  used on input line 520.
+(pdftex.def)             Requested size: 177.43205pt x 204.2854pt.
+<Images/Partonico/DeltaR_distribution.png, id=309, 1156.32pt x 433.62pt>
 File: Images/Partonico/DeltaR_distribution.png Graphic file (type png)
 <use Images/Partonico/DeltaR_distribution.png>
-Package pdftex.def Info: Images/Partonico/DeltaR_distribution.png  used on input line 530.
+Package pdftex.def Info: Images/Partonico/DeltaR_distribution.png  used on input line 535.
 (pdftex.def)             Requested size: 443.57848pt x 166.3388pt.
-<Images/Partonico/2D-DeltaR_distribution.png, id=355, 650.43pt x 505.89pt>
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<Images/Partonico/2D-DeltaR_distribution.png, id=313, 650.43pt x 505.89pt>
 File: Images/Partonico/2D-DeltaR_distribution.png Graphic file (type png)
 <use Images/Partonico/2D-DeltaR_distribution.png>
-Package pdftex.def Info: Images/Partonico/2D-DeltaR_distribution.png  used on input line 540.
+Package pdftex.def Info: Images/Partonico/2D-DeltaR_distribution.png  used on input line 545.
 (pdftex.def)             Requested size: 354.86412pt x 276.00949pt.
-<Images/Modelo/DiagramaFondo.pdf, id=359, 439.03725pt x 207.68793pt>
+[11 <./Images/Modelo/DiagramaSeñal.png (PNG copy)>] [12 <./Images/Reco/cono-tau-trazas.pdf>]
+<Images/Modelo/DiagramaFondo.pdf, id=366, 439.03725pt x 207.68793pt>
 File: Images/Modelo/DiagramaFondo.pdf Graphic file (type pdf)
 <use Images/Modelo/DiagramaFondo.pdf>
-Package pdftex.def Info: Images/Modelo/DiagramaFondo.pdf  used on input line 556.
+Package pdftex.def Info: Images/Modelo/DiagramaFondo.pdf  used on input line 562.
 (pdftex.def)             Requested size: 354.86412pt x 167.87135pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[12 <./Images/Partonico/DeltaR_distribution.png>] [13 <./Images/Partonico/2D-DeltaR_distribution.png> <./Images/Modelo/DiagramaFondo.pdf>]
-<Images/Partonico/Pairs_distribution.png, id=400, 1084.05pt x 433.62pt>
+<Images/Partonico/Pairs_distribution.png, id=370, 1084.05pt x 433.62pt>
 File: Images/Partonico/Pairs_distribution.png Graphic file (type png)
 <use Images/Partonico/Pairs_distribution.png>
-Package pdftex.def Info: Images/Partonico/Pairs_distribution.png  used on input line 592.
+Package pdftex.def Info: Images/Partonico/Pairs_distribution.png  used on input line 598.
 (pdftex.def)             Requested size: 443.57848pt x 177.42805pt.
- [14 <./Images/Partonico/Pairs_distribution.png>]
-<Images/Reco/MET_distribution.png, id=414, 578.16pt x 433.62pt>
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[13 <./Images/Partonico/DeltaR_distribution.png>] [14 <./Images/Partonico/2D-DeltaR_distribution.png> <./Images/Modelo/DiagramaFondo.pdf>]
+<Images/Reco/MET_distribution.png, id=412, 578.16pt x 433.62pt>
 File: Images/Reco/MET_distribution.png Graphic file (type png)
 <use Images/Reco/MET_distribution.png>
-Package pdftex.def Info: Images/Reco/MET_distribution.png  used on input line 606.
+Package pdftex.def Info: Images/Reco/MET_distribution.png  used on input line 615.
 (pdftex.def)             Requested size: 399.21791pt x 299.40985pt.
-<Images/Reco/MET100/pt_distribution.png, id=421, 794.97pt x 361.35pt>
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<Images/Reco/MET100/pt_distribution.png, id=419, 794.97pt x 361.35pt>
 File: Images/Reco/MET100/pt_distribution.png Graphic file (type png)
 <use Images/Reco/MET100/pt_distribution.png>
-Package pdftex.def Info: Images/Reco/MET100/pt_distribution.png  used on input line 638.
+Package pdftex.def Info: Images/Reco/MET100/pt_distribution.png  used on input line 647.
 (pdftex.def)             Requested size: 443.57848pt x 201.63232pt.
-File: Images/Partonico/InvariantMass_and_PT_distribution.png Graphic file (type png)
-<use Images/Partonico/InvariantMass_and_PT_distribution.png>
-Package pdftex.def Info: Images/Partonico/InvariantMass_and_PT_distribution.png  used on input line 647.
-(pdftex.def)             Requested size: 443.57848pt x 177.42805pt.
-
+<Images/Reco/MET100/pT_and_IM_pairs.png, id=423, 794.97pt x 722.7pt>
+File: Images/Reco/MET100/pT_and_IM_pairs.png Graphic file (type png)
+<use Images/Reco/MET100/pT_and_IM_pairs.png>
+Package pdftex.def Info: Images/Reco/MET100/pT_and_IM_pairs.png  used on input line 656.
+(pdftex.def)             Requested size: 443.57848pt x 403.26463pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[15 <./Images/Reco/MET_distribution.png>] [16 <./Images/Reco/MET100/pt_distribution.png>]
-<Images/Reco/MET100/DeltaR_distribution.png, id=448, 1156.32pt x 433.62pt>
+[15 <./Images/Partonico/Pairs_distribution.png>]
+<Images/Reco/MET100/DeltaR_distribution.png, id=443, 1156.32pt x 433.62pt>
 File: Images/Reco/MET100/DeltaR_distribution.png Graphic file (type png)
 <use Images/Reco/MET100/DeltaR_distribution.png>
-Package pdftex.def Info: Images/Reco/MET100/DeltaR_distribution.png  used on input line 656.
+Package pdftex.def Info: Images/Reco/MET100/DeltaR_distribution.png  used on input line 665.
 (pdftex.def)             Requested size: 443.57848pt x 166.3388pt.
-<Images/Reco/MET100/2D-DeltaR_por_muestra.png, id=449, 794.97pt x 433.62pt>
-File: Images/Reco/MET100/2D-DeltaR_por_muestra.png Graphic file (type png)
-<use Images/Reco/MET100/2D-DeltaR_por_muestra.png>
-Package pdftex.def Info: Images/Reco/MET100/2D-DeltaR_por_muestra.png  used on input line 663.
-(pdftex.def)             Requested size: 443.57848pt x 241.95879pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<Images/Reco/MET100/InvariantMass_distribution.png, id=454, 578.16pt x 433.62pt>
+<Images/Reco/MET100/2D-DeltaR_por_muestra.png, id=444, 794.97pt x 433.62pt>
+File: Images/Reco/MET100/2D-DeltaR_por_muestra.png Graphic file (type png)
+<use Images/Reco/MET100/2D-DeltaR_por_muestra.png>
+Package pdftex.def Info: Images/Reco/MET100/2D-DeltaR_por_muestra.png  used on input line 672.
+(pdftex.def)             Requested size: 443.57848pt x 241.95879pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[16 <./Images/Reco/MET_distribution.png>]
+<Images/Reco/MET100/InvariantMass_distribution.png, id=455, 578.16pt x 433.62pt>
 File: Images/Reco/MET100/InvariantMass_distribution.png Graphic file (type png)
 <use Images/Reco/MET100/InvariantMass_distribution.png>
-Package pdftex.def Info: Images/Reco/MET100/InvariantMass_distribution.png  used on input line 672.
+Package pdftex.def Info: Images/Reco/MET100/InvariantMass_distribution.png  used on input line 681.
 (pdftex.def)             Requested size: 443.57848pt x 332.68423pt.
-(./main.bbl [17 <./Images/Reco/MET100/DeltaR_distribution.png>] [18 <./Images/Reco/MET100/2D-DeltaR_por_muestra.png>] [19 <./Images/Reco/MET100/InvariantMass_distribution.png>] [20] [21]) [22] (./main.aux)
+ [17 <./Images/Reco/MET100/pt_distribution.png>] [18 <./Images/Reco/MET100/pT_and_IM_pairs.png>] (./main.bbl [19 <./Images/Reco/MET100/DeltaR_distribution.png> <./Images/Reco/MET100/2D-DeltaR_por_muestra.png>] [20 <./Images/Reco/MET100/InvariantMass_distribution.png>] [21] [22] [23]) [24] (./main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-02>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: AEAF1855853C20AD6929CC675B271CF3;3469.
+(rerunfilecheck)             Checksum: BB50B105F0159480FBBD8588050D52F2;3351.
  ) 
 Here is how much of TeX's memory you used:
- 28120 strings out of 466879
- 558970 string characters out of 5401287
- 1001802 words of memory out of 5000000
- 57031 multiletter control sequences out of 15000+600000
+ 28129 strings out of 466879
+ 559271 string characters out of 5401287
+ 1000803 words of memory out of 5000000
+ 57038 multiletter control sequences out of 15000+600000
  654888 words of font info for 108 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  106i,14n,118p,2912b,1997s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/rsfs/rsfs10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfcc1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on main.pdf (22 pages, 4808923 bytes).
+Output written on main.pdf (24 pages, 5193238 bytes).
 PDF statistics:
- 730 PDF objects out of 1000 (max. 8388607)
- 569 compressed objects within 6 object streams
- 166 named destinations out of 1000 (max. 500000)
- 250 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 740 PDF objects out of 1000 (max. 8388607)
+ 575 compressed objects within 6 object streams
+ 168 named destinations out of 1000 (max. 500000)
+ 255 words of extra memory for PDF output out of 10000 (max. 10000000)
 

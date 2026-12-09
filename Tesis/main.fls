@@ -538,10 +538,11 @@ INPUT ./Images/Reco/MET100/pt_distribution.png
 INPUT ./Images/Reco/MET100/pt_distribution.png
 INPUT ./Images/Reco/MET100/pt_distribution.png
 INPUT ./Images/Reco/MET100/pt_distribution.png
-INPUT ./Images/Partonico/InvariantMass_and_PT_distribution.png
-INPUT ./Images/Partonico/InvariantMass_and_PT_distribution.png
-INPUT ./Images/Partonico/InvariantMass_and_PT_distribution.png
-INPUT ./Images/Partonico/InvariantMass_and_PT_distribution.png
+INPUT ./Images/Reco/MET100/pT_and_IM_pairs.png
+INPUT ./Images/Reco/MET100/pT_and_IM_pairs.png
+INPUT ./Images/Reco/MET100/pT_and_IM_pairs.png
+INPUT ./Images/Reco/MET100/pT_and_IM_pairs.png
+INPUT ./Images/Reco/MET100/pT_and_IM_pairs.png
 INPUT ./Images/Reco/MET100/DeltaR_distribution.png
 INPUT ./Images/Reco/MET100/DeltaR_distribution.png
 INPUT ./Images/Reco/MET100/DeltaR_distribution.png
