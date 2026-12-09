@@ -79,6 +79,6 @@ data:
     - PT
     - Eta
     - Phi
-    # - DZ
-    # - D0
+    - DZ
+    - D0
     # - Charge
