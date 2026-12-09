@@ -28,14 +28,14 @@ Pre_eta_jet = 2.5
 Pre_PT_track = 0      # GeV
 Pre_eta_track = 2.5
 
-Delphes = "Prueba"
-Energy_label = "-"
-BenchMark = "-"
-process = "-"
+Delphes = "HL-LHC"
+Energy_label = "14 TeV"
+BenchMark = "TrainingV07_KGC_XsOrd_METeff"
+process = "KG - WP70"
 
 # --- Archivos de test (entrada de salt test) y salidas del clasificador (salida de salt test)
-TEST_DIR = Path("/mnt/R5/gbarco/TrainingV05_KGC_AllBGs_XsOrdered/")
-CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_xsOrdered_20261201-T231453/ckpts/")
+TEST_DIR = Path("/mnt/R5/gbarco/TrainingV07_KGC_XsOrd_METeff")
+CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_XsOrd_MET_20261209-T175846/ckpts/")
 N_EPOCH = "049"
 
 # --- Corte en el clasificador: D = log(p_tau / p_qcd)
@@ -63,16 +63,16 @@ rutas = {
     "LQ - gg > hhj": dict(
         color="tab:blue",
         archivos=[
-            dict(test=TEST_DIR / "pp_output_all_Signal.h5",
-                 pred=CKPT_DIR / "epoch=049-val_loss=0.00000__all_Signal.h5"),
+            dict(test=TEST_DIR / "pp_output_test_signal.h5",
+                 pred=CKPT_DIR / "epoch=049-val_loss=0.00000__test_signal.h5"),
         ],
     ),
 
     "BG - pp > tthj": dict(
         color="tab:red",
         archivos=[
-            dict(test=TEST_DIR / "pp_output_all_BG.h5",
-                 pred=CKPT_DIR / "epoch=049-val_loss=0.00000__all_BG.h5"),
+            dict(test=TEST_DIR / "pp_output_test_background.h5",
+                 pred=CKPT_DIR / "epoch=049-val_loss=0.00000__test_background.h5"),
         ],
     ),
 }
