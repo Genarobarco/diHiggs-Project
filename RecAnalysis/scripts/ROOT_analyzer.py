@@ -40,27 +40,11 @@ process = "gg-hhj_pp-tthj"
 
 # Cross-sections and Branching Ratios
 
-enhancement = 2.16
-xs_gg_hh_NNLL_sm = 39.59 * 1000 # ab
-xs_gg_hhj_LQs = enhancement * xs_gg_hh_NNLL_sm
+xs_signal = 6646.179    # ab
 
-xs_pp_tthj = 0.4632 * 1000000 # ab
-
-BR_h_tata = 0.067
-BR_h_bb = 0.58
-
-BR_t_Wb = 1
-
-BR_W_qq = 0.67
-BR_W_lvl = 0.22 # Considero e y u
-
-# Calculos
-
-xs_signal = xs_gg_hhj_LQs * (2 * BR_h_tata * BR_h_bb)
-xs_had = xs_pp_tthj * (BR_t_Wb**2 * BR_h_tata * BR_W_qq**2)
-xs_lep = xs_pp_tthj * (BR_t_Wb**2 * BR_h_tata * BR_W_lvl**2)
-xs_semilep = xs_pp_tthj * (BR_t_Wb**2 * BR_h_tata * 2 * BR_W_lvl * BR_W_qq)
-
+xs_had = 17973.669      # ab
+xs_semilep = 11481.687  # ab
+xs_lep = 1833.643       # ab
 
 # Paths
 #
@@ -82,9 +66,8 @@ xs_semilep = xs_pp_tthj * (BR_t_Wb**2 * BR_h_tata * 2 * BR_W_lvl * BR_W_qq)
 
 rutas = {
      "LQ - gg > hhj": {
-         "BP500 1.8M": dict(patron="/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
-                          xs=xs_signal),
-         "BP500 1.2M":   dict(patron="/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root",
+         "BP500 1.8M": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
+                                    "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
                           xs=xs_signal),
      },
  
@@ -275,7 +258,7 @@ for i, (key, MET) in enumerate(MET_data.items()):
 plt.axvline(MET_LowerBond, color="0.3", ls="--", lw=1, alpha=0.7)
 
 plt.xlabel(r"Missing Energy Transverse (MET) [GeV]")
-plt.ylabel("Fracción de eventos")
+plt.ylabel("Fracción de eventos esperados")
 plt.legend(loc = 'center right', fontsize=9)
 plt.grid(alpha=0.3)
 
@@ -1404,7 +1387,7 @@ for key, arr in NTaus.items():
                          color=COLOR_KEY[key], label=f"   {nombre}")
 
 axes[0].set_xlabel(r"Number of Taus per event")
-axes[0].set_ylabel("Fracción de eventos")
+axes[0].set_ylabel("Fracción de eventos esperados")
 axes[0].legend(loc = "center right", fontsize=8)
 axes[0].grid(alpha=0.3)
 
@@ -1528,8 +1511,8 @@ for r, (k_tt, k_bb, (lo, hi), nbins, xlabel, lab_tt, lab_bb) in enumerate(filas)
         if r == 0:
             ax.set_title(fr'{key}')
 
-axes[0, 0].set_ylabel("Fracción de eventos")
-axes[1, 0].set_ylabel("Fracción de eventos")
+axes[0, 0].set_ylabel("Fracción de eventos esperados")
+axes[1, 0].set_ylabel("Fracción de eventos esperados")
 
 axes[0, 0].text(0.98, 0.80, Data_text_ID_jets, transform=axes[0, 0].transAxes, ha="right", va="top",
          fontsize=9, family="DejaVu Serif")
@@ -1576,7 +1559,7 @@ for key, arr in Higgs_mass.items():
                      label=f"   {nombre}", weights=w)
 
 plt.xlabel(r"$M$ [GeV]")
-plt.ylabel("Fracción de eventos")
+plt.ylabel("Fracción de eventos esperados")
 plt.legend()
 plt.grid(alpha=0.3)
 
@@ -1753,7 +1736,7 @@ for key, arr in DR_of_Higgses.items():
                      weights=w, label=f"   {nombre}")
 
 plt.xlabel(r"$\Delta R(h_{\tau \tau}, h_{bb})$")
-plt.ylabel("Fracción de eventos")
+plt.ylabel("Fracción de eventos esperados")
 plt.legend()
 plt.grid(alpha=0.3)
 
