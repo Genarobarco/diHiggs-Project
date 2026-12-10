@@ -36,9 +36,8 @@ Pre_eta_track = 2.5
 
 Delphes = "HL-LHC"
 Energy_label = "14TeV"
-<<<<<<< HEAD:RecAnalysis/scripts/ROOT_Reco.py
 BenchMark = "BM500"
-process = "gg-hh_pp-tth"
+process = "gg-hh_pp-tth_pp-ttbar"
 
 # Cross-sections and Branching Ratios
 
@@ -55,111 +54,46 @@ bg1_xs_lep = 1833.643       # ab (W decays to e u)
 bg2_xs_had = 230177964.000  # ab (W decays to u d s c t b) 
 bg2_xs_lep = 5870589.240    # ab (W decays to ta)
 
-
-# Paths
-#
-# Estructura de dos niveles:
-#
-#   rutas = { "nombre de la muestra": { "subproceso": dict(patron=..., xs=...), ... } }
-#
-# Cada subproceso se lee UNA sola vez. Los subprocesos de una misma key se concatenan
-# en un unico array (asi la key se ve como una muestra sola), y se guarda un indice por
-# evento que dice de que subproceso vino, para poder separarlos en los plots.
-#
-# xs: seccion eficaz matched, en ab, promediada sobre los .out con matched_xs.py.
-#     Es lo que fija la mezcla fisica entre subprocesos. Si se pesara solo por el
-#     numero de eventos, la mezcla quedaria determinada por cuantos eventos se
-#     generaron de cada uno y no por la fisica.
-
-
-=======
-BenchMark = "TracksPesados-Bg1&2"
-process = "gg-hh_pp-tth_pp-ttbar"
-
 # Cross-sections and Branching Ratios                                                                                                                                                                                                                                                                                                                                           
-                                                                                                                                                                                                                                                                                                                                                                                
 xs_signal = 6646.179    # ab                                                                                                                                                                                                                                                                                                                                                    
-                                                                                                                                                                                                                                                                                                                                                                                
 # BG1 = ttbarHj                                                                                                                                                                                                                                                                                                                                                                 
-                                                                                                                                                                                                                                                                                                                                                                                
-bg1_xs_had = 17973.669      # ab (W decays to u d s c t b)                                                                                                                                                                                                                                                                                                                      
-bg1_xs_semilep = 11481.687  # ab (W decays to u d s c)                                                                                                                                                                                                                                                                                                                          
+bg1_xs_had = 17973.669      # ab (W decays to u d s c t b)
+bg1_xs_semilep = 11481.687  # ab (W decays to u d s c)
 bg1_xs_lep = 1833.643       # ab (W decays to e u)                                                                                                                                                                                                                                                                                                                              
-                                                                                                                                                                                                                                                                                                                                                                                
-# BG2 =  ttbar                                                                                                                                                                                                                                                                                                                                                                  
-                                                                                                                                                                                                                                                                                                                                                                                
-bg2_xs_had = 230177964.000  # ab (W decays to u d s c t b)                                                                                                                                                                                                                                                                                                                      
+
+# BG 2 = ttbar
+
+bg2_xs_had = 230177964.000  # ab (W decays to u d s c t b)
 bg2_xs_lep = 5870589.240    # ab (W decays to ta)                                                                                                                                                                                                                                                                                                                               
                                                                                                                                                                                                                                                                                                                                                                                 
-                                                                                                                                                                                                                                                                                                                                                                                
-# Paths                                                                                                                                                                                                                                                                                                                                                                         
-#                                                                                                                                                                                                                                                                                                                                                                               
-# Estructura de dos niveles:                                                                                                                                                                                                                                                                                                                                                    
-#                                                                                                                                                                                                                                                                                                                                                                               
-#   rutas = { "nombre de la muestra": { "subproceso": dict(patron=..., xs=...), ... } }                                                                                                                                                                                                                                                                                         
-#                                                                                                                                                                                                                                                                                                                                                                               
-# Cada subproceso se lee UNA sola vez. Los subprocesos de una misma key se concatenan                                                                                                                                                                                                                                                                                           
-# en un unico array (asi truth y tracks ven la key como una muestra sola), y se guarda                                                                                                                                                                                                                                                                                          
-# un indice por evento que dice de que subproceso vino, para poder separarlos en los                                                                                                                                                                                                                                                                                            
-# plots de Jets.                                                                                                                                                                                                                                                                                                                                                                
-#                                                                                                                                                                                                                                                                                                                                                                               
-# xs: seccion eficaz matched, en ab, promediada sobre los .out con matched_xs.py.                                                                                                                                                                                                                                                                                               
-#     Es lo que fija la mezcla fisica entre subprocesos. Si se pesara solo por el                                                                                                                                                                                                                                                                                               
-#     numero de eventos, la mezcla quedaria determinada por cuantos eventos se                                                                                                                                                                                                                                                                                                  
+# Paths                                                                                                                                                                                                     # Estructura de dos niveles:                                                                                                                                                                            
+#   rutas = { "nombre de la muestra": { "subproceso": dict(patron=..., xs=...), ... } }                                                                                                                     # Cada subproceso se lee UNA sola vez. Los subprocesos de una misma key se concatenan
+# en un unico array (asi truth y tracks ven la key como una muestra sola), y se guarda
+# un indice por evento que dice de que subproceso vino, para poder separarlos en los                        
+# plots de Jets
+
+# xs: seccion eficaz matched, en ab, promediada sobre los .out con matched_xs.py.                               
+#     Es lo que fija la mezcla fisica entre subprocesos. Si se pesara solo por el                                           
+#     numero de eventos, la mezcla quedaria determinada por cuantos eventos se  
 #     generaron de cada uno y no por la fisica.                                                                                                                                                                                                                                                                                                                                 
-                                                                                                                                                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                                                                                                                                                
-rutas = {                                                                                                                                                                                                                                                                                                                                                                       
-     "LQ - gg > hhj": {                                                                                                                                                                                                                                                                                                                                                         
-         "BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                                                                  "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],                                                                                 
-                          xs=xs_signal),                                                                                                                                                                                                                                                                                                                                        
-     },                                                                                                                                                                                                                                                                                                                                                                         
-                                                                                                                                                                                                                                                                                                                                                                                
-     "BG1 - pp > tthj": {                                                                                                                                                                                                                                                                                                                                                       
-         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",                                                                                                                                   xs=bg1_xs_lep),                                                                                                                                                                                                                                                                                                                                      
-         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                                                                  xs=bg1_xs_semilep),                                                                                                                                                                                                                                                                                                                                  
-         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",                                                                                                                                     xs=bg1_xs_had),                                                                                                                                                                                                                                                                                                                                      
-     },                                                                                                                                                                                                                                                                                                                                                                         
-                                                                                                                                                                                                                                                                                                                                                                                
-    "BG2 - pp > ttbar": {                                                                                                                                                                                                                                                                                                                                                       
-        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbarj_OnlyToTau-prueba/ROOTs/output_pp_ttbar-production_160_*_delphes_events.root",                                                                                                xs=bg2_xs_lep),                                                                                                                                                                                                                                                                                                                                       
-#         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                          
-#                           xs=xs_semilep),                                                                                                                                                                                                                                                                                                                                     
-        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbarj-prueba/ROOTs/output_pp_ttbar-production_159_*_delphes_events.root",  
-                          xs=bg2_xs_had),                                                                                                             
-     },                                                                                                                                                                                                                                                                                                                                                                             
-                                                                                                                                                                                                                                                                                                                                                                                
-}   
->>>>>>> 0da72c4 (nada):RecAnalysis/scripts/ROOT_analyzer_trackweights.py
-
 rutas = {
-     "LQ - gg > hhj": {
-         "BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
-                                    "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
-                          xs=xs_signal),
+     "LQ - gg > hhj": {"BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                                                                  "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
+                                     xs=xs_signal),
+                    },
+
+    "BG1 - pp > tthj": {
+        "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",                                                                                                                                   xs=bg1_xs_lep),
+        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                                                                  xs=bg1_xs_semilep),
+        "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",                                                                                                                                     xs=bg1_xs_had),
+                    },
+    "BG2 - pp > ttbar": {
+        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbarj_OnlyToTau-prueba/ROOTs/output_pp_ttbar-production_160_*_delphes_events.root",                                                                                                xs=bg2_xs_lep),
+#       "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
+#                            xs=xs_semilep),
+        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbarj-prueba/ROOTs/output_pp_ttbar-production_159_*_delphes_events.root",
+                            xs=bg2_xs_had),                                                                                                             
      },
-
-     "BG1 - pp > tthj": {
-         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
-                           xs=bg1_xs_lep),
-         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
-                           xs=bg1_xs_semilep), 
-         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
-                           xs=bg1_xs_had),
-     },
-
-#    "BG2 - pp > ttbar": {                                                                                                                                                                                 
-#        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbarj_OnlyToTau-prueba/ROOTs/output_pp_ttbar-production_160_*_delphes_events.root",                                                              
-#                          xs=bg2_xs_lep),                                                                                                                                                                 
-#         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                                      
-#                           xs=xs_semilep),                                                                                                                                                                 
-#        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbarj-prueba/ROOTs/output_pp_ttbar-production_159_*_delphes_events.root",                                                                                                         xs=bg2_xs_had),                                                                                                                                                                     
-#     },  
-
-
-
-}
+}   
 
 # ============================================================================
 # Data Loading
@@ -194,6 +128,7 @@ def _archivos(paths):
 #        y en el instante del ak.concatenate conviven los trozos y el resultado. Por eso
 #        el `del` y el gc.collect(): sin eso la lista de trozos queda viva hasta el final
 #        de la funcion y el pico es el doble del array final.
+
 def load_reco(archivos, step_size="500 MB"):
     """Lee las branches de reco por lotes y las concatena en un unico array."""
     trozos = []
