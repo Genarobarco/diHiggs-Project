@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 from matplotlib.ticker import MultipleLocator, FuncFormatter
 from matplotlib.colors import LogNorm
-import Functions_OG as f
+import RecAnalysis.scripts.OGs.Functions_OG as f
 
 vec.register_awkward()
 

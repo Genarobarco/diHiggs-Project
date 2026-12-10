@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import glob
 import os
+import gc
 from pathlib import Path
 from scipy import stats as st
 from matplotlib.ticker import MultipleLocator, FuncFormatter
@@ -35,16 +36,24 @@ Pre_eta_track = 2.5
 
 Delphes = "HL-LHC"
 Energy_label = "14TeV"
-BenchMark = "TracksPesados-AllBGs"
+BenchMark = "BM500"
 process = "gg-hh_pp-tth"
 
 # Cross-sections and Branching Ratios
 
 xs_signal = 6646.179    # ab
 
-xs_had = 17973.669      # ab
-xs_semilep = 11481.687  # ab
-xs_lep = 1833.643       # ab
+# BG1 = ttbarHj
+   
+bg1_xs_had = 17973.669      # ab (W decays to u d s c t b)
+bg1_xs_semilep = 11481.687  # ab (W decays to u d s c)
+bg1_xs_lep = 1833.643       # ab (W decays to e u)
+
+# BG2 =  ttbar
+
+bg2_xs_had = 230177964.000  # ab (W decays to u d s c t b) 
+bg2_xs_lep = 5870589.240    # ab (W decays to ta)
+
 
 # Paths
 #
@@ -53,9 +62,8 @@ xs_lep = 1833.643       # ab
 #   rutas = { "nombre de la muestra": { "subproceso": dict(patron=..., xs=...), ... } }
 #
 # Cada subproceso se lee UNA sola vez. Los subprocesos de una misma key se concatenan
-# en un unico array (asi truth y tracks ven la key como una muestra sola), y se guarda
-# un indice por evento que dice de que subproceso vino, para poder separarlos en los
-# plots de Jets.
+# en un unico array (asi la key se ve como una muestra sola), y se guarda un indice por
+# evento que dice de que subproceso vino, para poder separarlos en los plots.
 #
 # xs: seccion eficaz matched, en ab, promediada sobre los .out con matched_xs.py.
 #     Es lo que fija la mezcla fisica entre subprocesos. Si se pesara solo por el
@@ -63,24 +71,34 @@ xs_lep = 1833.643       # ab
 #     generaron de cada uno y no por la fisica.
 
 
-rutas = {                                                                                                                                                                                                   
-     "LQ - gg > hhj": {                                                                                                                                                                                     
-         "BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                               
-                                    "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],                                                                                      
-                          xs=xs_signal),                                                                                                                                                                    
-     },                                                                                                                                                                                                     
-                                                                                                                                                                                                            
-     "BG - pp > tthj": {                                                                                                                                                                                    
-         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",                                                                                                        
-                           xs=xs_lep),                                                                                                                                                                      
-         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                                       
-                           xs=xs_semilep),                                                                                                                                                                  
-         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",                                                                                                          
-                           xs=xs_had),                                                                                                                                                                      
-     },                                                                                                                                                                                                     
-                                                                                                                                                                                                            
-} 
 
+rutas = {
+     "LQ - gg > hhj": {
+         "BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
+                                    "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
+                          xs=xs_signal),
+     },
+
+     "BG1 - pp > tthj": {
+         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
+                           xs=bg1_xs_lep),
+         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
+                           xs=bg1_xs_semilep), 
+         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
+                           xs=bg1_xs_had),
+     },
+
+#    "BG2 - pp > ttbar": {                                                                                                                                                                                 
+#        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbarj_OnlyToTau-prueba/ROOTs/output_pp_ttbar-production_160_*_delphes_events.root",                                                              
+#                          xs=bg2_xs_lep),                                                                                                                                                                 
+#         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                                      
+#                           xs=xs_semilep),                                                                                                                                                                 
+#        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbarj-prueba/ROOTs/output_pp_ttbar-production_159_*_delphes_events.root",                                                                                                         xs=bg2_xs_had),                                                                                                                                                                     
+#     },  
+
+
+
+}
 
 # ============================================================================
 # Data Loading
@@ -94,10 +112,6 @@ reco_keys = ["Jet.PT", "Jet.Eta", "Jet.Phi", "Jet.Mass", "Jet.BTag", "Jet.TauTag
              "MissingET.MET",
              "Track.PT", "Track.Eta", "Track.Phi", "Track.DZ", "Track.D0", "Track.Charge"]
 
-truth_keys = ["Particle.PID", "Particle.Status",
-              "Particle.Px", "Particle.Py", "Particle.Pz", "Particle.E",
-              "Particle.X", "Particle.Y", "Particle.Z"]
-
 def _archivos(paths):
     """Expande los patrones a una lista concreta y ordenada de archivos."""
     salida = []
@@ -109,64 +123,66 @@ def _archivos(paths):
     return salida
 
 
-# FIX: step_size estaba en "10000 MB", o sea 10 GB por lote, lo que anula el chunking
-#      y vuelve a cargar la branch Particle entera en memoria.
-def load_truth_taus(archivos, step_size="500 MB"):
-    """Lee Particle por lotes y conserva solo los taus (status 2),
-    con su cuadrivector cartesiano y su vertice."""
+# NUEVO: la lectura de reco pasa de up.concatenate a up.iterate. up.concatenate abria
+#        todos los archivos del subproceso y armaba el array completo de una sola vez,
+#        asi que el pico de memoria era el de todas las branches de todos los archivos
+#        juntas. Con up.iterate el buffer de lectura queda acotado a step_size y los
+#        trozos se liberan en cuanto se concatenan.
+#
+#        Lo que up.iterate NO cambia: el array final sigue siendo el total de eventos,
+#        y en el instante del ak.concatenate conviven los trozos y el resultado. Por eso
+#        el `del` y el gc.collect(): sin eso la lista de trozos queda viva hasta el final
+#        de la funcion y el pico es el doble del array final.
+def load_reco(archivos, step_size="500 MB"):
+    """Lee las branches de reco por lotes y las concatena en un unico array."""
     trozos = []
-    for batch in up.iterate([f"{a}:Delphes" for a in archivos], truth_keys, step_size=step_size):
-        es_tau = (abs(batch["Particle.PID"]) == 15) & (batch["Particle.Status"] == 2)
-        trozos.append(ak.zip({
-            "px":  batch["Particle.Px"][es_tau],
-            "py":  batch["Particle.Py"][es_tau],
-            "pz":  batch["Particle.Pz"][es_tau],
-            "E":   batch["Particle.E"][es_tau],
-            "pid": batch["Particle.PID"][es_tau],
-            "status": batch["Particle.Status"][es_tau],
-            "vx":  batch["Particle.X"][es_tau],
-            "vy":  batch["Particle.Y"][es_tau],
-            "vz":  batch["Particle.Z"][es_tau],
-        }, with_name="Momentum4D"))
-    return ak.concatenate(trozos)
+    for batch in up.iterate([f"{a}:Delphes" for a in archivos], reco_keys,
+                            step_size=step_size):
+        trozos.append(batch)
+    r = ak.concatenate(trozos)
+    del trozos
+    gc.collect()
+    return r
 
 
 def data_loader(rutas):
     """Lee cada subproceso una sola vez y concatena los de una misma key.
 
-    Devuelve, ademas de reco y truth:
+    Devuelve, ademas de reco:
       origen[key]     -> array de enteros, uno por evento, con el indice del subproceso
       subnombres[key] -> lista de nombres de subproceso, en el orden de ese indice
       xs_sub[key]     -> lista de secciones eficaces, en el mismo orden
     """
-    reco, truth, origen, subnombres, xs_sub = {}, {}, {}, {}, {}
+    reco, origen, subnombres, xs_sub = {}, {}, {}, {}
 
     for k, subs in rutas.items():
 
         subnombres[k] = list(subs.keys())
         xs_sub[k]     = np.array([subs[n]["xs"] for n in subnombres[k]], dtype=float)
 
-        partes_reco, partes_truth, etiquetas = [], [], []
+        partes_reco, etiquetas = [], []
 
         for i, nombre in enumerate(subnombres[k]):
             archivos = _archivos(subs[nombre]["patron"])
-            r = up.concatenate([f"{a}:Delphes" for a in archivos], reco_keys)
-            t = load_truth_taus(archivos)
-            assert len(r) == len(t), \
-                f"{k} / {nombre}: reco {len(r)} != truth {len(t)}"
+            r = load_reco(archivos)
             partes_reco.append(r)
-            partes_truth.append(t)
             etiquetas.append(np.full(len(r), i, dtype=np.int16))
             print(f"   {k} / {nombre}: {len(archivos)} archivos, {len(r):,} eventos, xs = {subs[nombre]['xs']:.1f} ab")
 
         reco[k]   = ak.concatenate(partes_reco)
-        truth[k]  = ak.concatenate(partes_truth)
         origen[k] = np.concatenate(etiquetas)
+
+        # NUEVO: libero las partes por subproceso en cuanto la key quedo armada. Antes
+        #        quedaban vivas hasta el final del loop, de modo que el array de la key
+        #        y sus partes ocupaban memoria a la vez.
+        del partes_reco, etiquetas
+        gc.collect()
+
         print(f"{k}: {len(reco[k]):,} eventos en total")
 
-    return reco, truth, origen, subnombres, xs_sub
+    return reco, origen, subnombres, xs_sub
 
-all_data, truth_taus, origen, subnombres, xs_sub = data_loader(rutas)
+all_data, origen, subnombres, xs_sub = data_loader(rutas)
 
 # Peso crudo por subproceso: xs_s / N_s(generados). Es lo que hace que la mezcla entre
 # subprocesos sea la de las secciones eficaces y no la de cuantos eventos se generaron.
@@ -275,7 +291,6 @@ print('Building Jets and Tracks')
 
 SubFolder_Jets = f"{Global_folder_path}/Jets/MET{MET_LowerBond}_PT{Pre_PT_jet}_Eta{Pre_eta_jet}"
 SubFolder_Tracks = f"{Global_folder_path}/Tracks/MET{MET_LowerBond}_PT{Pre_PT_track}_Eta{Pre_eta_track}"
-SubFolder_Truth = f"{Global_folder_path}/Truth/MET{MET_LowerBond}_PT{Pre_PT_track}_Eta{Pre_eta_track}"
 
 Data_text_ID_jets = ("BenchMark: " f"{BenchMark}" "\n"
                 f"Process: {process}" "\n"
@@ -294,45 +309,42 @@ Data_text_ID_tracks = ("BenchMark: " f"{BenchMark}" "\n"
                     rf"$|\eta| < {Pre_eta_track}$")
 
 
-Data_text_ID_truth = ( "TRUTH  Analysis" "\n"
-                    "BenchMark: " f"{BenchMark}" "\n"
-                    f"Process: {process}" "\n"
-                    fr"Delphes: {Delphes}" "\n"
-                    r"$\sqrt{s}$" f" = {Energy_label}" "\n"
-                    fr"MET > {MET_LowerBond} GeV")
-
 os.makedirs(SubFolder_Jets, exist_ok=True)
 os.makedirs(SubFolder_Tracks, exist_ok=True)
-os.makedirs(SubFolder_Truth, exist_ok=True)
 
-def build_objects(data, truth, origen, MET_LowerBond, Pre_PT_jet, Pre_eta_jet,
+def build_objects(data, origen, MET_LowerBond, Pre_PT_jet, Pre_eta_jet,
                   Pre_PT_track, Pre_eta_track):
-    jets, tracks, gen, orig_MET = {}, {}, {}, {}
+    jets, tracks, orig_MET = {}, {}, {}
     for key, d in data.items():
         jets[key], tracks[key], MET_mask = f.Selected_data(
             d, MET_LowerBond, Pre_PT_jet, Pre_eta_jet, Pre_PT_track, Pre_eta_track)
-        gen[key] = truth[key][MET_mask]      # mismo corte que los tracks
         orig_MET[key] = origen[key][MET_mask]   # el indice de subproceso sigue al mismo corte
-    return jets, tracks, gen, orig_MET
+    return jets, tracks, orig_MET
 
-jets, tracks, gen, orig_MET = build_objects(all_data, truth_taus, origen, MET_LowerBond,
-                                            Pre_PT_jet, Pre_eta_jet,
-                                            Pre_PT_track, Pre_eta_track)
+jets, tracks, orig_MET = build_objects(all_data, origen, MET_LowerBond,
+                                       Pre_PT_jet, Pre_eta_jet,
+                                       Pre_PT_track, Pre_eta_track)
+
+
+# En este punto, los Jets y Tracks están formados por información de nivel
+# recontrucción. Todo lo que involucra la branch Particle (taus truth y su
+# matcheo con los tracks) vive en TruthTracks_analyzer.py.
 
 
 # ============================================================================
-# Pesos fisicos despues del corte de MET: a nivel de evento y a nivel de track
+# Pesos de eventos y de tracks
 # ============================================================================
-# El peso crudo por evento es xs_s / N_eventos_s: el N del subproceso se cancela al
-# sumar, asi que cada canal aporta su xs y la mezcla deja de depender de cuanto se genero.
+
+# El peso de un EVENTO es W_SUB[subproceso] = xs_s / N_gen_s: la mezcla entre
+# subprocesos queda fijada por las secciones eficaces y la suma sobre los eventos que
+# sobreviven a un corte da xs_s * eficiencia_s, que es el rinde esperado.
 #
-# A nivel de track se usa EL MISMO peso del evento, repetido en cada uno de sus tracks.
-# Entonces el aporte de cada canal es xs_s * <n_tracks>_s, o sea el numero esperado de
-# tracks, y la diferencia de multiplicidad entre canales se conserva: un evento
-# hadronico produce mas tracks cargados que uno leptonico y eso tiene que verse.
-#
-# (La alternativa seria dividir por N_tracks_s, con lo que cada canal aportaria xs_s
-#  exactamente y la multiplicidad quedaria normalizada fuera. No es lo que queremos.)
+# El peso de un TRACK es el peso de SU EVENTO, repetido en cada uno de sus tracks. Asi
+# la mezcla entre subprocesos a nivel track es xs_s * <n_tracks>_s, o sea que conserva
+# la diferencia de multiplicidad entre canales. La alternativa (xs_s / N_tracks_s)
+# cancelaria la multiplicidad y los canales entrarian solo por su xs, perdiendo
+# justamente que un canal hadronico produce muchos mas tracks por evento que uno
+# leptonico.
 
 def total_tracks_por_subproceso(key, orig_eventos, n_por_evento):
     """Cantidad total de tracks de cada subproceso de una key."""
@@ -340,33 +352,28 @@ def total_tracks_por_subproceso(key, orig_eventos, n_por_evento):
                      for i in range(len(xs_sub[key]))], dtype=float)
 
 
-# peso crudo por subproceso (por evento) y los dos denominadores compartidos
-W_EV_SUB = {}
-NORM_EV, NORM_TRK = {}, {}
+# Denominadores de la key: la suma de los pesos de evento y la suma de los pesos de
+# track, los dos post corte de MET y sobre TODOS los tracks. Se calculan una vez para
+# que cualquier subconjunto (top-50, |d0|<1mm) se dibuje como la fraccion que
+# representa del total y no renormalizado a 1.
+NORM_EV, NORM_TRK, N_TRK_SUB = {}, {}, {}
 
 for key in tracks:
-    n_trk_ev = ak.to_numpy(ak.num(tracks[key], axis=1))      # tracks de cada evento
-    N_trk    = total_tracks_por_subproceso(key, orig_MET[key], n_trk_ev)
-    N_ev     = np.array([np.sum(orig_MET[key] == i) for i in range(len(xs_sub[key]))], dtype=float)
-
-    W_EV_SUB[key] = xs_sub[key] / np.where(N_ev > 0, N_ev, 1.0)
-
-    # denominadores compartidos: los de TODOS los eventos / tracks post-MET de la key
-    NORM_EV[key]  = W_EV_SUB[key][orig_MET[key]].sum()
-    NORM_TRK[key] = W_EV_SUB[key][np.repeat(orig_MET[key], n_trk_ev)].sum()
+    n_trk_ev = ak.to_numpy(ak.num(tracks[key], axis=1))
+    N_TRK_SUB[key] = total_tracks_por_subproceso(key, orig_MET[key], n_trk_ev)
+    NORM_EV[key]   = W_SUB[key][orig_MET[key]].sum()
+    NORM_TRK[key]  = W_SUB[key][np.repeat(orig_MET[key], n_trk_ev)].sum()
 
 
 def peso_ev(key, orig_eventos=None, propio=False):
-    """Pesos por EVENTO.
+    """Pesos por EVENTO, con la mezcla de xs.
 
-    orig_eventos : indice de subproceso de esos eventos (default: todos los post-MET)
-    propio       : True normaliza a 1 sobre los eventos que recibe;
-                   False usa el denominador de todos los eventos post-MET de la key,
-                   para que un subconjunto quede por debajo de la curva total.
+    propio=False -> normaliza con el total de eventos post-MET de la key.
+    propio=True  -> normaliza con su propia suma (equivale a density).
     """
     if orig_eventos is None:
         orig_eventos = orig_MET[key]
-    w = W_EV_SUB[key][orig_eventos]
+    w = W_SUB[key][orig_eventos]
     s = w.sum() if propio else NORM_EV[key]
     return w / s if s else w
 
@@ -374,167 +381,38 @@ def peso_ev(key, orig_eventos=None, propio=False):
 def peso_trk(key, coleccion, orig_eventos=None, propio=False):
     """Pesos por TRACK: el peso del EVENTO, repetido en cada uno de sus tracks.
 
-    coleccion    : array jagged, un elemento por evento
-    orig_eventos : indice de subproceso de los eventos de esa coleccion
-    propio       : igual que en peso_ev, pero con el total de tracks de la key.
+    coleccion: el array jagged que se va a aplanar y plotear. np.repeat usa su
+               multiplicidad por evento, asi que la funcion sirve igual para todos los
+               tracks o para cualquier subconjunto de ellos.
+    orig_eventos: el indice de subproceso de los eventos de `coleccion`. Hay que pasarlo
+               cuando la coleccion no tiene un evento por cada evento post-MET.
+    propio=False -> normaliza con el total de tracks de la key.
+    propio=True  -> normaliza con su propia suma (equivale a density).
     """
     if orig_eventos is None:
         orig_eventos = orig_MET[key]
     n = ak.to_numpy(ak.num(coleccion, axis=1))
-    w = W_EV_SUB[key][np.repeat(orig_eventos, n)]
+    w = W_SUB[key][np.repeat(orig_eventos, n)]
     s = w.sum() if propio else NORM_TRK[key]
     return w / s if s else w
 
 
-def orig_de_ok(key, m):
-    """Indice de subproceso de los eventos que sobrevivieron al 'ok' del matching."""
-    return orig_MET[key][ak.to_numpy(m["ok"])]
-
-
-W_MET = {key: peso_ev(key) for key in orig_MET}      # una entrada por evento post-MET
-W_TRK = {key: peso_trk(key, tracks[key]) for key in tracks}   # una entrada por track
-
 print('')
 print('Tracks totales por subproceso (post corte de MET):')
 for key in tracks:
-    n_trk_ev = ak.to_numpy(ak.num(tracks[key], axis=1))
-    N_trk = total_tracks_por_subproceso(key, orig_MET[key], n_trk_ev)
     print(f'{key}:')
     for i, nombre in enumerate(subnombres[key]):
-        n_ev = int(np.sum(orig_MET[key] == i))
-        aporte = 100 * W_EV_SUB[key][i] * N_trk[i] / NORM_TRK[key]
-        print(f'   {nombre:<15} {int(N_trk[i]):>11,} tracks en {n_ev:>8,} eventos '
-              f'({N_trk[i]/n_ev if n_ev else 0:>5.1f} trk/ev)   aporte {aporte:>6.2f}%')
+        n_ev   = int(np.sum(orig_MET[key] == i))
+        n_trk  = int(N_TRK_SUB[key][i])
+        aporte = 100 * W_SUB[key][i] * N_TRK_SUB[key][i] / NORM_TRK[key] if NORM_TRK[key] else 0.0
+        print(f'   {nombre:<15} {n_trk:>12,} tracks en {n_ev:>9,} eventos '
+              f'({(n_trk/n_ev if n_ev else 0):>6.1f} trk/ev)   aporte {aporte:>6.2f}%')
     print('')
 
 
-# En este punto, los Jets y Tracks están formados por información de nivel
-# recontrucción. Por otro lado, gen está formado solo por la información
-# de eventos con 2 taus-truth (status 2) y que pasaron el mismo corte de MET
-# que los eventos de nivel reconstrucción.
+W_MET = {key: peso_ev(key) for key in orig_MET}    # una entrada por evento post-MET
+W_TRK = {key: peso_trk(key, tracks[key]) for key in tracks}   # una entrada por track
 
-
-# ============================================================================
-# ===                                                                      ===
-# ===                         Truth Analysis                               ===
-# ===                                                                      ===
-# ============================================================================
-
-print(' ')
-print('====================')
-print('   Truth Analysis   ')
-print('====================')
-print(' ')
-
-
-# ============================================================================
-# Decay Vertex Parameters
-# ============================================================================
-
-print('Plotting Vertex Parameters of Taus to decay')
-
-# Selecciono los taus finales que decaen:
-
-taus_gen = {key: gen[key][(abs(gen[key].pid) == 15) & (gen[key].status == 2)] for key in gen}
-TwoTaus_gen = {key: taus_gen[key][(ak.num(taus_gen[key], axis=1) >= 2)] for key in taus_gen}
-
-n_taus_per_event = {key: ak.num(TwoTaus_gen[key], axis=1) for key in TwoTaus_gen}
-n_total = {key: ak.sum(n_taus_per_event[key]) for key in n_taus_per_event}
-
-# Una entrada por tau, para cada variable
-PT_taus_to_decay = {key: ak.to_numpy(ak.flatten(t.pt)) for key, t in TwoTaus_gen.items()}
-E_taus_to_decay  = {key: ak.to_numpy(ak.flatten(t.E))  for key, t in TwoTaus_gen.items()}
-X_vertex = {key: ak.to_numpy(ak.flatten(t.vx)) for key, t in TwoTaus_gen.items()}
-Y_vertex = {key: ak.to_numpy(ak.flatten(t.vy)) for key, t in TwoTaus_gen.items()}
-Z_vertex = {key: ak.to_numpy(ak.flatten(t.vz)) for key, t in TwoTaus_gen.items()}
-RT_vertex = {key: np.sqrt(X_vertex[key]**2 + Y_vertex[key]**2 + Z_vertex[key]**2) for key in X_vertex}
-
-# (datos, etiqueta del eje x, rango, nbins, escala log en y)
-paneles = [
-    (X_vertex,         "x [mm]",       (-10, 10), 200, True),
-    (Y_vertex,         "y [mm]",       (-10, 10), 200, True),
-    (Z_vertex,         "z [mm]",       (-10, 10), 200, True),
-    (PT_taus_to_decay, r"$p_T$ [GeV]", (0, 500),  60, False),
-    (E_taus_to_decay,  r"$E$ [GeV]",   (0, 500),  60, False),
-    (RT_vertex,        r"$r_T$ [mm]",  (0, 15),   200, True),
-]
-
-fig, axes = plt.subplots(2, 3, figsize=(16, 9))
-
-for ax, (datos, xlab, rango, nbins, logy) in zip(axes.flat, paneles):
-    for k, a in datos.items():
-        w = np.full(len(a), 1.0 / n_total[k])
-        ax.hist(a, bins=nbins, range=rango, weights=w,
-                histtype="step", linewidth=2,
-                label=f"{k}  (mediana {np.median(a):.3f})")
-    if logy:
-        ax.set_yscale("log")
-    ax.set_xlabel(xlab)
-    ax.grid(alpha=0.3)
-    ax.legend(fontsize=8)
-
-axes[0, 0].set_ylabel("Normalized Taus")
-axes[1, 0].set_ylabel("Normalized Taus")
-
-fig.text(0.01, 0.99, Data_text_ID_truth, ha="left", va="top",
-         fontsize=9, family="DejaVu Serif")
-
-fig.tight_layout(rect=(0, 0, 1, 0.93))
-plt.savefig(f"{SubFolder_Truth}/Tau_decay_vertex.png", dpi=300)
-plt.close()
-
-
-print('Plotting 2D Vertex Parameters of Taus to decay')
-
-keys = list(TwoTaus_gen.keys())
-ncols = len(keys)
-
-fig, axes = plt.subplots(2, ncols, figsize=(5.5*ncols, 11), squeeze=False)
-
-for c, key in enumerate(keys):
-    taus = TwoTaus_gen[key]
-    X = ak.to_numpy(ak.flatten(taus.vx))
-    Y = ak.to_numpy(ak.flatten(taus.vy))
-    Z = ak.to_numpy(ak.flatten(taus.vz))
-    R = np.sqrt(X**2 + Y**2)
-
-    # --- fila 0: plano transverso x-y ---
-    ax = axes[0, c]
-    h = ax.hist2d(X, Y, bins=40, range=[[-10, 10], [-10, 10]],
-                  cmap="magma", norm=LogNorm(), cmin=1)
-    ax.set_facecolor("black"); ax.grid(False)
-    ax.set_xlabel("x [mm]")
-    ax.set_aspect("equal")
-    ax.set_title(f"Plano transverso", fontsize=11)
-    ax.text(0.03, 0.9, f"N = {len(X)}", transform=ax.transAxes,
-            ha="left", va="top", fontsize=9, color="white")
-    ax.text(0.03, 0.97, f"{key}", transform=ax.transAxes,
-                    ha="left", va="top", fontsize=9, color="white")
-    ax.text(0.97, 0.84, Data_text_ID_truth, ha="right", va="top",
-             fontsize=9, family="DejaVu Serif", color = "white", transform=ax.transAxes)
-    fig.colorbar(h[3], ax=ax, label="Taus", fraction=0.046, pad=0.04)
-
-    # --- fila 1: vista longitudinal z-r ---
-    ax = axes[1, c]
-    h = ax.hist2d(Z, R, bins=40, range=[[-50, 50], [0, 10]],
-                  cmap="magma", norm=LogNorm(), cmin=1)
-    ax.set_facecolor("black"); ax.grid(False)
-    ax.set_xlabel("z [mm]")
-    ax.set_title("Vista longitudinal", fontsize=11)
-    ax.text(0.03, 0.97, f"{key}", transform=ax.transAxes,
-                ha="left", va="top", fontsize=9, color="white")
-    ax.text(0.03, 0.9, f"N = {len(Z)}", transform=ax.transAxes,
-            ha="left", va="top", fontsize=9, color="white")
-    ax.text(0.97, 0.95, Data_text_ID_truth, ha="right", va="top",
-                 fontsize=9, family="DejaVu Serif", color = "white", transform=ax.transAxes)
-    fig.colorbar(h[3], ax=ax, label="Taus", fraction=0.046, pad=0.04)
-
-axes[0, 0].set_ylabel("y [mm]")
-axes[1, 0].set_ylabel("r [mm]")
-
-plt.tight_layout()
-plt.savefig(f"{SubFolder_Truth}/Tau_vertex_2D.png", dpi=300)
-plt.close()
 
 # ============================================================================
 # ===                                                                      ===
@@ -548,84 +426,36 @@ print('   Track Analysis   ')
 print('====================')
 print(' ')
 
+# Todo lo que compara los tracks contra los taus truth (branch Particle) esta en
+# TruthTracks_analyzer.py. Aca quedan solo las series de nivel reconstruccion.
+
 
 # ============================================================================
-# Matching Tracks to Truth Taus
+# 50 Tracks de mayor PT
 # ============================================================================
 
+# NUEVO: el ordenamiento por pT se movio al principio de la seccion porque ahora
+#        casi todos los plots de abajo comparan "todos los tracks" contra el top-50.
 
-# ---- parámetros ----
-DR_TAU   = 0.2    # radio del cono alrededor del tau truth
-PT_TRACK = 1    # umbral mínimo de pT de los tracks [GeV]
+print('Sorting tracks')
 
-print('')
-print(f"Matching Tracks to Truth Taus with:")
-print(f"DR < {DR_TAU} and pT > {PT_TRACK} GeV")
-print('')
+N_MAX = 50
 
-def match_tracks_to_truth_taus(gen_ev, tracks_ev, dr_tau=DR_TAU, pt_track=PT_TRACK):
-    trk = tracks_ev[tracks_ev.pt > pt_track]
+def PT_hierachy_50_tracks(tracks_entry, N_MAX = 50):
+    tracks_ordenados = {}
+    for key, trk in tracks_entry.items():
+        orden = ak.argsort(trk.pt, axis=1, ascending=False)
+        tracks_ordenados[key] = trk[orden][:, :N_MAX]
 
-    t2 = gen_ev[(abs(gen_ev.pid) == 15) & (gen_ev.status == 2)]
-    tm_all, tp_all = t2[t2.pid > 0], t2[t2.pid < 0]
+    return tracks_ordenados
 
-    ok = (ak.num(tm_all, axis=1) >= 1) & (ak.num(tp_all, axis=1) >= 1)
-    tm, tp, trk = tm_all[ok], tp_all[ok], trk[ok]
+tracks_ord = PT_hierachy_50_tracks(tracks)
 
-    # el tau del Higgs es el duro; los extra son secundarios del shower (hadrones B)
-    # FIX: argmax con keepdims devuelve tipo opcional, y despues ak.to_numpy da un
-    #      MaskedArray que rompe np.median con un warning. argsort + [:, 0] da el
-    #      mismo objeto con el tipo limpio.
-    taum = tm[ak.argsort(tm.pt, axis=1, ascending=False)][:, 0]
-    taup = tp[ak.argsort(tp.pt, axis=1, ascending=False)][:, 0]
+# Pesos por track del top-50. Es el mismo peso de evento que W_TRK, repetido tantas
+# veces como tracks sobreviven al recorte, y normalizado por el total de tracks de la
+# key: asi la curva del top-50 se lee como la fraccion que el recorte conserva.
+W_TRK_ORD = {key: peso_trk(key, tracks_ord[key]) for key in tracks_ord}
 
-    en_m = taum.deltaR(trk) < dr_tau
-    en_p = taup.deltaR(trk) < dr_tau
-
-    return {"taum": taum, "taup": taup, "tracks": trk,
-            "en_taum": en_m, "en_taup": en_p,
-            "tracks_taum": trk[en_m], "tracks_taup": trk[en_p],
-            "tracks_taus": trk[en_m | en_p],
-            "n_m": ak.num(trk[en_m], axis=1),
-            "n_p": ak.num(trk[en_p], axis=1),
-            "ok": ok}
-
-Tracks_truthTaus = {key: match_tracks_to_truth_taus(gen[key], tracks[key]) for key in gen}
-
-N_tracks_total = {key: ak.sum(ak.num(tracks[key], axis=1)) for key in tracks} # N total de tracks 
-N_tracks_matched = {key: ak.sum(ak.num(Tracks_truthTaus[key]["tracks_taus"], axis=1)) for key in Tracks_truthTaus} # N total de tracks matched a taus truth
-
-for key, m in Tracks_truthTaus.items():
-    print(f"{key}: ok {ak.sum(m['ok'])}/{len(m['ok'])}  "
-          f"prongs- {np.bincount(ak.to_numpy(m['n_m']), minlength=5)[:5]}  "
-          f"prongs+ {np.bincount(ak.to_numpy(m['n_p']), minlength=5)[:5]}")
-
-bines = np.arange(-0.5, 8.5, 1)
-
-fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), sharey=True)
-
-for ax, campo, lab in [(axes[0], "n_m", r"$\tau^-$ truth"),
-                       (axes[1], "n_p", r"$\tau^+$ truth")]:
-    for key, m in Tracks_truthTaus.items():
-        a = ak.to_numpy(m[campo])
-        w = peso_ev(key, orig_de_ok(key, m), propio=True)   # peso fisico, normalizado a si mismo
-        ax.hist(a, bins=bines, histtype="step", linewidth=2, weights=w,
-                label=f"{key}  (N={len(a)}, 1p {100*(a==1).mean():.0f}%, "
-                      f"3p {100*(a==3).mean():.0f}%)")
-        
-    ax.text(0.97, 0.87, fr"$\Delta R < {DR_TAU}$, $p_T^{{track}} > {PT_TRACK}$ GeV",
-         ha="right", va="top", fontsize=9, family="DejaVu Serif", transform=ax.transAxes)
-    ax.set_title(lab, fontsize=13)
-    ax.set_xlabel("Tracks en el cono")
-    ax.set_xticks(range(0, 8))
-    ax.grid(alpha=0.3)
-
-axes[0].set_ylabel("Fracción de eventos esperados")
-axes[0].legend(fontsize=8, loc="upper right")
-
-plt.tight_layout(rect=(0, 0, 1, 0.93))
-plt.savefig(f"{SubFolder_Tracks}/Prongs_truth_matched.png", dpi=300)
-plt.close()
 
 # ============================================================================
 # Eta, Phi and PT
@@ -637,21 +467,9 @@ pt_data = {key: ak.to_numpy(ak.flatten(tracks[key].pt)) for key in tracks}
 eta_data = {key: ak.to_numpy(ak.flatten(tracks[key].eta)) for key in tracks}
 phi_data = {key: ak.to_numpy(ak.flatten(tracks[key].phi)) for key in tracks}
 
-pt_data_taus = {key: ak.to_numpy(ak.flatten(Tracks_truthTaus[key]["tracks_taus"].pt)) for key in Tracks_truthTaus}
-eta_data_taus = {key: ak.to_numpy(ak.flatten(Tracks_truthTaus[key]["tracks_taus"].eta)) for key in Tracks_truthTaus}
-phi_data_taus = {key: ak.to_numpy(ak.flatten(Tracks_truthTaus[key]["tracks_taus"].phi)) for key in Tracks_truthTaus}
-
-# Calculo de pesos
-
-# Pesos fisicos (xs_s / N_tracks_s). Los de 'todos los tracks' van normalizados a 1;
-# los matcheados a taus se normalizan sobre si mismos, como estaban antes.
-w_pt_data = w_eta_data = w_phi_data = {key: W_TRK[key] for key in tracks}
-
-w_taus = {key: peso_trk(key, Tracks_truthTaus[key]["tracks_taus"],
-                        orig_de_ok(key, Tracks_truthTaus[key]), propio=True)
-          for key in Tracks_truthTaus}
-w_pt_data_taus = w_eta_data_taus = w_phi_data_taus = w_taus
-
+pt_data_ord = {key: ak.to_numpy(ak.flatten(tracks_ord[key].pt)) for key in tracks_ord}
+eta_data_ord = {key: ak.to_numpy(ak.flatten(tracks_ord[key].eta)) for key in tracks_ord}
+phi_data_ord = {key: ak.to_numpy(ak.flatten(tracks_ord[key].phi)) for key in tracks_ord}
 
 # limites
 
@@ -663,27 +481,26 @@ texto_pt = (f"Debajo de {lim_inf_pt} GeV : {p_debajo_pt:.2f}%\n"f"Dentro del ran
 texto_eta = (f"Debajo de {lim_inf_eta}: {p_debajo_eta:.2f}%\n"f"Dentro del rango : {p_dentro_eta:.2f}%\n"f"Encima de {lim_sup_eta}: {p_encima_eta:.2f}%")
 texto_phi = (f"Debajo de {lim_inf_phi}: {p_debajo_phi:.2f}%\n"f"Dentro del rango : {p_dentro_phi:.2f}%\n"f"Encima de {lim_sup_phi}: {p_encima_phi:.2f}%")
 
-labels = [r"LQ - Tracks", r"BG - Tracks", r"SM - Tracks"]
 kw = dict(bins=50, histtype="step", linewidth=2)
 
 fig, axes = plt.subplots(1, 3, figsize=(18,6), sharey=False)
 
 for i, (key, pt) in enumerate(pt_data.items()):
-        axes[0].hist(pt, range=(lim_inf_pt, lim_sup_pt), **kw, label=f"{key}-Tracks", weights=w_pt_data[key])
-        axes[0].hist(pt_data_taus[key], range=(lim_inf_pt, lim_sup_pt), **kw, label=f"{key} Truth-Tau Tracks", weights=w_pt_data_taus[key])
+        axes[0].hist(pt, range=(lim_inf_pt, lim_sup_pt), **kw, label=f"{key}-Tracks", weights=W_TRK[key], color=COLOR_KEY[key])
+        axes[0].hist(pt_data_ord[key], range=(lim_inf_pt, lim_sup_pt), **kw, label=f"{key} Top-{N_MAX} por pT", weights=W_TRK_ORD[key], color=COLOR_KEY[key], linestyle="--")
 
 for j, (key, eta) in enumerate(eta_data.items()):
-        axes[1].hist(eta, range=(lim_inf_eta, lim_sup_eta), **kw, label=f"{key}-Tracks", weights=w_eta_data[key])
-        axes[1].hist(eta_data_taus[key], range=(lim_inf_eta, lim_sup_eta), **kw, label=f"{key} Truth-Tau Tracks", weights=w_eta_data_taus[key])
+        axes[1].hist(eta, range=(lim_inf_eta, lim_sup_eta), **kw, label=f"{key}-Tracks", weights=W_TRK[key], color=COLOR_KEY[key])
+        axes[1].hist(eta_data_ord[key], range=(lim_inf_eta, lim_sup_eta), **kw, label=f"{key} Top-{N_MAX} por pT", weights=W_TRK_ORD[key], color=COLOR_KEY[key], linestyle="--")
 
 for k, (key, phi) in enumerate(phi_data.items()):
-        axes[2].hist(phi, range=(lim_inf_phi, lim_sup_phi), **kw, label=f"{key}-Tracks", weights=w_phi_data[key])
-        axes[2].hist(phi_data_taus[key], range=(lim_inf_phi, lim_sup_phi), **kw, label=f"{key} Truth-Tau Tracks", weights=w_phi_data_taus[key])
-        
+        axes[2].hist(phi, range=(lim_inf_phi, lim_sup_phi), **kw, label=f"{key}-Tracks", weights=W_TRK[key], color=COLOR_KEY[key])
+        axes[2].hist(phi_data_ord[key], range=(lim_inf_phi, lim_sup_phi), **kw, label=f"{key} Top-{N_MAX} por pT", weights=W_TRK_ORD[key], color=COLOR_KEY[key], linestyle="--")
+
 axes[0].text(0.98, 0.97,texto_pt,transform=axes[0].transAxes,ha="right",va="top",bbox=dict(facecolor="white", alpha=0.85))
 axes[0].set_ylabel("Fracción de tracks esperados")
 axes[0].set_xlabel("pT [GeV]")
-axes[0].legend(loc = 'center right')
+axes[0].legend(loc = 'center right', fontsize=9)
 
 axes[1].text(0.98, 0.97,texto_eta,transform=axes[1].transAxes,ha="right",va="top",bbox=dict(facecolor="white", alpha=0.85))
 axes[1].set_xlabel(r"$\eta$")
@@ -713,8 +530,8 @@ print('Plotting 2D Distributions tracks eta and phi')
 list_keys = list(rutas.keys())
 rango = [[-4, 4], [-4, 4]]
 
-filas = [("Todos los tracks", eta_data,      phi_data),
-         ("Matcheados a taus truth", eta_data_taus, phi_data_taus)]
+filas = [("Todos los tracks", eta_data,     phi_data),
+         (f"Top-{N_MAX} por pT", eta_data_ord, phi_data_ord)]
 
 fig, axes = plt.subplots(2, len(list_keys),
                          figsize=(5.5*len(list_keys), 11),
@@ -749,7 +566,7 @@ for r, (titulo_fila, eta_d, phi_d) in enumerate(filas):
     fig.colorbar(h[3], ax=axes[r, :].tolist(), label="Tracks",
                  fraction=0.025, pad=0.02)
 
-plt.savefig(f"{SubFolder_Tracks}/2D-eta_phi_todos_vs_matched.png", dpi=300)
+plt.savefig(f"{SubFolder_Tracks}/2D-eta_phi_todos_vs_top50.png", dpi=300)
 plt.close()
 
 
@@ -762,16 +579,8 @@ print('Plotting Vertex Parameters')
 d0_data = {key: ak.to_numpy(ak.flatten(tracks[key].d0)) for key in tracks}
 dz_data = {key: ak.to_numpy(ak.flatten(tracks[key].dz)) for key in tracks}
 
-d0_truthtau_tracks = {key: ak.to_numpy(ak.flatten(Tracks_truthTaus[key]["tracks_taus"].d0)) for key in Tracks_truthTaus}
-dz_truthtau_tracks = {key: ak.to_numpy(ak.flatten(Tracks_truthTaus[key]["tracks_taus"].dz)) for key in Tracks_truthTaus}
-
-# Denominador compartido: los matcheados quedan por debajo de la curva de todos.
-w_d0 = w_dz = {key: W_TRK[key] for key in tracks}
-
-w_truthtau = {key: peso_trk(key, Tracks_truthTaus[key]["tracks_taus"],
-                            orig_de_ok(key, Tracks_truthTaus[key]))
-              for key in Tracks_truthTaus}
-w_d0_truthtau = w_dz_truthtau = w_truthtau
+d0_data_ord = {key: ak.to_numpy(ak.flatten(tracks_ord[key].d0)) for key in tracks_ord}
+dz_data_ord = {key: ak.to_numpy(ak.flatten(tracks_ord[key].dz)) for key in tracks_ord}
 
 kw = dict(bins=200, histtype="step", linewidth=2)
 
@@ -787,15 +596,15 @@ axes[0].text(0.98, 0.97,texto0,transform=axes[0].transAxes,ha="right",va="top",b
 axes[1].text(0.98, 0.97,texto1,transform=axes[1].transAxes,ha="right",va="top",bbox=dict(facecolor="white", alpha=0.85))
 
 for i, (key, d0) in enumerate(d0_data.items()):
-        axes[0].hist(d0, range=(lim_inf_d0, lim_sup_d0), **kw, label=f"{key}", weights=w_d0[key])
-        axes[0].hist(d0_truthtau_tracks[key], range=(lim_inf_d0, lim_sup_d0), **kw, label=f"{key} Truth-Tau Tracks", weights=w_d0_truthtau[key])
+        axes[0].hist(d0, range=(lim_inf_d0, lim_sup_d0), **kw, label=f"{key}", weights=W_TRK[key], color=COLOR_KEY[key])
+        axes[0].hist(d0_data_ord[key], range=(lim_inf_d0, lim_sup_d0), **kw, label=f"{key} Top-{N_MAX} por pT", weights=W_TRK_ORD[key], color=COLOR_KEY[key], linestyle="--")
 
 for j, (key, dz) in enumerate(dz_data.items()):
-        axes[1].hist(dz, range=(lim_inf_dz, lim_sup_dz), **kw, label=f"{key}", weights=w_dz[key])
-        axes[1].hist(dz_truthtau_tracks[key], range=(lim_inf_dz, lim_sup_dz), **kw, label=f"{key} Truth-Tau Tracks", weights=w_dz_truthtau[key])
+        axes[1].hist(dz, range=(lim_inf_dz, lim_sup_dz), **kw, label=f"{key}", weights=W_TRK[key], color=COLOR_KEY[key])
+        axes[1].hist(dz_data_ord[key], range=(lim_inf_dz, lim_sup_dz), **kw, label=f"{key} Top-{N_MAX} por pT", weights=W_TRK_ORD[key], color=COLOR_KEY[key], linestyle="--")
 
 axes[0].set_xlabel(r"$d_0$ [mm]")
-axes[0].set_ylabel("Normalized Number of Tracks")
+axes[0].set_ylabel("Fracción de tracks esperados")
 axes[0].set_yscale('log')
 axes[0].set_title('Transverse displacement (d0)')
 
@@ -804,7 +613,7 @@ axes[1].set_title('Longitudinal displacement (dz)')
 
 for ax in axes:
     ax.grid(alpha=0.3)
-    ax.legend(loc = 'upper left')
+    ax.legend(loc = 'upper left', fontsize=9)
     ax.text(0.98, 0.8, Data_text_ID_tracks, transform=ax.transAxes,
         ha="right", va="top", fontsize=10, family="DejaVu Serif")
 
@@ -821,10 +630,9 @@ plt.close()
 print('Plotting Number of Tracks per Event')
 
 ntrk_data = {key: ak.to_numpy(ak.num(tracks[key], axis=1)) for key in tracks}
-ntrk_truthtau = {key: ak.to_numpy(ak.num(Tracks_truthTaus[key]["tracks_taus"], axis=1)) for key in Tracks_truthTaus}
+ntrk_ord_data = {key: ak.to_numpy(ak.num(tracks_ord[key], axis=1)) for key in tracks_ord}
 
 lim_inf_ntrk, lim_sup_ntrk, p_debajo_ntrk, p_dentro_ntrk, p_encima_ntrk = f.calculo_rangos(0,250, list(ntrk_data.values()))
-lim_inf_ntrk_truthtau, lim_sup_ntrk_truthtau, p_debajo_ntrk_truthtau, p_dentro_ntrk_truthtau, p_encima_ntrk_truthtau = f.calculo_rangos(0,50, list(ntrk_truthtau.values()))
 
 texto0 = (f"Debajo de {lim_inf_ntrk}: {p_debajo_ntrk:.2f}%\n"f"Dentro del rango : {p_dentro_ntrk:.2f}%\n"f"Encima de {lim_sup_ntrk} : {p_encima_ntrk:.2f}%")
 
@@ -836,133 +644,60 @@ plt.text(0.98, 0.8, Data_text_ID_tracks, transform=plt.gca().transAxes,
 
 # FIX: las dos curvas tenian density=True con rangos y bines distintos (250 bines sobre
 #      0-250 contra 50 sobre 0-50), asi que cada una se normalizaba a su propia integral
-#      y no se podian comparar. Ahora comparten rango y bines, y el peso es 1/N_eventos
-#      de la muestra, el mismo para las dos. Ademas el label de "All Tracks" no llevaba
+#      y no se podian comparar. Ahora comparten rango y bines, y el peso es el de EVENTO
+#      (W_MET), el mismo para las dos. Ademas el label de "All Tracks" no llevaba
 #      la key, con lo que todas las muestras aparecian con la misma entrada en la leyenda.
 
 for i, (key, ntrk) in enumerate(ntrk_data.items()):
-        w_ntrk = W_MET[key]
-        w_ttau = peso_ev(key, orig_de_ok(key, Tracks_truthTaus[key]))
-        plt.hist(ntrk, bins=125, weights=w_ntrk, range=(lim_inf_ntrk, lim_sup_ntrk), histtype="step", linewidth=2, label=f"{key} - All Tracks")
-        plt.hist(ntrk_truthtau[key], bins=125, weights=w_ttau, range=(lim_inf_ntrk, lim_sup_ntrk), histtype="step", linewidth=2, label=f"{key} Truth-Tau Tracks")
+        plt.hist(ntrk, bins=125, weights=W_MET[key], range=(lim_inf_ntrk, lim_sup_ntrk), histtype="step", linewidth=LW_TOTAL, label=f"{key} - All Tracks", color=COLOR_KEY[key])
+        plt.hist(ntrk_ord_data[key], bins=125, weights=W_MET[key], range=(lim_inf_ntrk, lim_sup_ntrk), histtype="step", linewidth=LW_SUB, linestyle="--", label=f"{key} - Top-{N_MAX} por pT", color=COLOR_KEY[key])
+
+        # desglose por subproceso de la multiplicidad total: es la variable que mas
+        # separa un canal hadronico de uno leptonico, y la que hace que el peso de
+        # track sea distinto del peso de evento.
+        if len(subnombres[key]) > 1:
+            for nombre, m, w, ls in por_subproceso(key, orig_MET[key], W_MET[key]):
+                plt.hist(ntrk[m], bins=125, weights=w, range=(lim_inf_ntrk, lim_sup_ntrk),
+                         histtype="step", linewidth=LW_SUB, linestyle=ls,
+                         color=COLOR_KEY[key], label=f"   {nombre}")
 
 plt.xlabel(r"Number of Tracks")
 plt.ylabel("Fracción de eventos esperados")
 plt.grid()
-plt.legend(loc = 'upper left')
+plt.legend(loc = 'upper right', fontsize=9)
 
 plt.tight_layout()
 plt.savefig(f"{SubFolder_Tracks}/Number_of_Tracks.png", dpi=300)
 plt.close()
 
 
-
 # ============================================================================
-# 50 Tracks de mayor PT
+# ===                                                                      ===
+# ===                        CRITERIA ANALYSIS                             ===
+# ===                                                                      ===
 # ============================================================================
 
-print('Sorting tracks')
+print('Selecting Tracks with D0 < 1 mm')
 
-N_MAX = 50
+# construyo los tracks con D0 < 1mm
 
-def PT_hierachy_50_tracks(tracks_entry, N_MAX = 50):
-    tracks_ordenados = {}
-    for key, trk in tracks_entry.items():
-        orden = ak.argsort(trk.pt, axis=1, ascending=False)
-        tracks_ordenados[key] = trk[orden][:, :N_MAX]
+null_D0_tracks = {key: tracks[key][abs(tracks[key].d0) < 1] for key in tracks.keys()}
 
-    return tracks_ordenados
+# los ordeno en pt
+null_tracks_ord = PT_hierachy_50_tracks(null_D0_tracks)
 
-tracks_ord = PT_hierachy_50_tracks(tracks)
-
-ntrk_ord_data = {key: ak.to_numpy(ak.num(tracks_ord[key], axis=1)) for key in tracks_ord}
-
-lim_inf_ntrk_ord, lim_sup_ntrk_ord, p_debajo_ntrk_ord, p_dentro_ntrk_ord, p_encima_ntrk_ord = f.calculo_rangos(0,250, list(ntrk_ord_data.values()))
-
-texto0 = (f"Debajo de {lim_inf_ntrk_ord}: {p_debajo_ntrk_ord:.2f}%\n"f"Dentro del rango : {p_dentro_ntrk_ord:.2f}%\n"f"Encima de {lim_sup_ntrk_ord} : {p_encima_ntrk_ord:.2f}%")
-
-plt.figure(figsize=(8,6))
-
-plt.text(0.98, 0.97,texto0,transform=plt.gca().transAxes,ha="right",va="top",bbox=dict(facecolor="white", alpha=0.85))
-plt.text(0.98, 0.8, Data_text_ID_tracks, transform=plt.gca().transAxes,
-        ha="right", va="top", fontsize=10, family="DejaVu Serif")
-
-for i, (key, ntrk_ord) in enumerate(ntrk_ord_data.items()):
-        plt.hist(ntrk_ord, bins=250, density=False, range=(lim_inf_ntrk_ord, lim_sup_ntrk_ord), histtype="step", linewidth=2, label=f"{key} - Ordered Tracks")
-        
-plt.xlabel(r"Number of Tracks")
-plt.ylabel("Events")
-plt.grid()
-plt.legend(loc = 'upper left')
-
-plt.tight_layout()
-plt.savefig(f"{SubFolder_Tracks}/Number_of_Tracks_Ordered.png", dpi=300)
-plt.close()
-
-print(' ')
-print('====================')
-print('Matching Ordered Tracks to Truth taus')
+# Pesos de las dos colecciones de |d0| < 1 mm. Las dos tienen una entrada por evento
+# post-MET, asi que alcanza el orig_MET por defecto.
+W_TRK_NULL     = {key: peso_trk(key, null_D0_tracks[key])  for key in null_D0_tracks}
+W_TRK_NULL_ORD = {key: peso_trk(key, null_tracks_ord[key]) for key in null_tracks_ord}
 
 
-# Los tracks de mayor Pt están asociados a taus truth?
+print('Kinematic distributions of Null Tracks ordered')
 
-Ordered_tracks_truthTaus = {key: match_tracks_to_truth_taus(gen[key], tracks_ord[key]) for key in gen}
-
-print(' ')
-print('      Diagnose:     ')
-print(' ')
-
-for key in Tracks_truthTaus:
-    n_mat = ak.sum(ak.num(Tracks_truthTaus[key]["tracks_taus"], axis=1))
-    n_ord = ak.sum(ak.num(Ordered_tracks_truthTaus[key]["tracks_taus"], axis=1))
-    print(f"{key}: tau tracks {n_mat}, sobreviven al top-{N_MAX} {n_ord} "
-          f"({100*n_ord/n_mat:.1f}%)")
-
-print(' ')
-
-for key, m in Ordered_tracks_truthTaus.items():
-    print(f"{key}: ok {ak.sum(m['ok'])}/{len(m['ok'])}  "
-          f"prongs- {np.bincount(ak.to_numpy(m['n_m']), minlength=5)[:5]}  "
-          f"prongs+ {np.bincount(ak.to_numpy(m['n_p']), minlength=5)[:5]}")
-
-print(' ')
-print('====================')
-print(' ')
-
-
-print('Plotting sorted tracks kinematic and geometric variable distributions')
-
-bines = np.arange(-0.5, 8.5, 1)
-
-fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), sharey=True)
-
-for ax, campo, lab in [(axes[0], "n_m", r"$\tau^-$ truth"),
-                       (axes[1], "n_p", r"$\tau^+$ truth")]:
-    for key, m in Ordered_tracks_truthTaus.items():
-        a = ak.to_numpy(m[campo])
-        w = peso_ev(key, orig_de_ok(key, m), propio=True)   # peso fisico, en lugar de density
-        ax.hist(a, bins=bines, histtype="step", linewidth=2, weights=w,
-                label=f"{key}  (N={len(a)}, 1p {100*(a==1).mean():.0f}%, "
-                      f"3p {100*(a==3).mean():.0f}%)")
-        
-    ax.text(0.97, 0.87, fr"$\Delta R < {DR_TAU}$, $p_T^{{track}} > {PT_TRACK}$ GeV",
-         ha="right", va="top", fontsize=9, family="DejaVu Serif", transform=ax.transAxes)
-    ax.set_title(lab, fontsize=13)
-    ax.set_xlabel("Tracks en el cono")
-    ax.set_xticks(range(0, 8))
-    ax.grid(alpha=0.3)
-
-axes[0].set_ylabel("Fracción de eventos esperados")
-axes[0].legend(fontsize=8, loc="upper right")
-
-plt.tight_layout(rect=(0, 0, 1, 0.93))
-plt.savefig(f"{SubFolder_Tracks}/Prongs_truth_matched_to_ordered_tracks.png", dpi=300)
-plt.close()
-
-# Que parámetros geométricos y distribuciones cinemáticas tienen estos tracks?
+# Que parametros geometricos y distribuciones cinematicas tienen estos tracks?
 
 def aplanar(diccionario, campo, sub=None):
-    """dict muestra -> array plano. sub: key interna si el valor es un dict (Tracks_truthTaus)."""
+    """dict muestra -> array plano. sub: key interna si el valor es un dict."""
     salida = {}
     for key, valor in diccionario.items():
         arr = valor[sub] if sub is not None else valor
@@ -978,36 +713,35 @@ def porcentajes(a, lo, hi):
             100.0 * np.sum((a >= lo) & (a <= hi)) / n,
             100.0 * np.sum(a > hi) / n)
 
-pt_all, eta_all, phi_all = (aplanar(tracks, c)     for c in ("pt", "eta", "phi"))
-pt_ord, eta_ord, phi_ord = (aplanar(tracks_ord, c) for c in ("pt", "eta", "phi"))
-pt_mat, eta_mat, phi_mat = (aplanar(Tracks_truthTaus, c, sub="tracks_taus") for c in ("pt", "eta", "phi"))
-pt_ord_mat, eta_ord_mat, phi_ord_mat = (aplanar(Ordered_tracks_truthTaus, c, sub="tracks_taus") for c in ("pt", "eta", "phi"))
+pt_null, eta_null, phi_null = (aplanar(null_D0_tracks, c)  for c in ("pt", "eta", "phi"))
+pt_null_ord, eta_null_ord, phi_null_ord = (aplanar(null_tracks_ord, c) for c in ("pt", "eta", "phi"))
 
 
 SERIE_REF = "All tracks"      # define el rango y el cuadro de porcentajes
 
-# Peso fisico de cada serie, normalizado a si misma (reemplaza a density=True).
-# Cada serie es un subconjunto distinto de tracks, con su propio indice de evento.
-W_SERIE = {
-    SERIE_REF: {key: peso_trk(key, tracks[key], propio=True) for key in tracks},
-    "Matched a taus truth": {key: peso_trk(key, Tracks_truthTaus[key]["tracks_taus"],
-                                           orig_de_ok(key, Tracks_truthTaus[key]), propio=True)
-                             for key in Tracks_truthTaus},
-    f"Top-{N_MAX} por pT": {key: peso_trk(key, tracks_ord[key], propio=True) for key in tracks_ord},
-    "Ordered and matched": {key: peso_trk(key, Ordered_tracks_truthTaus[key]["tracks_taus"],
-                                          orig_de_ok(key, Ordered_tracks_truthTaus[key]), propio=True)
-                            for key in Ordered_tracks_truthTaus},
-}
-
+# Cada serie viaja con su diccionario de pesos: el peso de un track es el de su
+# evento, asi que el peso depende de la coleccion (cambia la multiplicidad por
+# evento) y no se puede compartir entre series.
 paneles = [
-    dict(series={SERIE_REF: pt_all,  "Matched a taus truth": pt_mat, f"Top-{N_MAX} por pT": pt_ord, "Ordered and matched" : pt_ord_mat},
+    dict(series={SERIE_REF: (pt_data, W_TRK),
+                 f"Top-{N_MAX} por pT": (pt_data_ord, W_TRK_ORD),
+                 r"$|d_0| < 1$ mm": (pt_null, W_TRK_NULL),
+                 rf"$|d_0| < 1$ mm, top-{N_MAX}": (pt_null_ord, W_TRK_NULL_ORD)},
          xlabel=r"$p_T$ [GeV]", rango=(0, 100),     unidad=" GeV", phi=False, loc="center right"),
-    dict(series={SERIE_REF: eta_all, "Matched a taus truth": eta_mat, f"Top-{N_MAX} por pT": eta_ord, "Ordered and matched" : eta_ord_mat},
+    dict(series={SERIE_REF: (eta_data, W_TRK),
+                 f"Top-{N_MAX} por pT": (eta_data_ord, W_TRK_ORD),
+                 r"$|d_0| < 1$ mm": (eta_null, W_TRK_NULL),
+                 rf"$|d_0| < 1$ mm, top-{N_MAX}": (eta_null_ord, W_TRK_NULL_ORD)},
          xlabel=r"$\eta$",      rango=(-5, 5),      unidad="",     phi=False, loc="upper right"),
-    dict(series={SERIE_REF: phi_all, "Matched a taus truth": phi_mat, f"Top-{N_MAX} por pT": phi_ord, "Ordered and matched" : phi_ord_mat},
+    dict(series={SERIE_REF: (phi_data, W_TRK),
+                 f"Top-{N_MAX} por pT": (phi_data_ord, W_TRK_ORD),
+                 r"$|d_0| < 1$ mm": (phi_null, W_TRK_NULL),
+                 rf"$|d_0| < 1$ mm, top-{N_MAX}": (phi_null_ord, W_TRK_NULL_ORD)},
          xlabel=r"$\phi$",      rango=(-3.2, 3.2),  unidad="",     phi=True,  loc="best"),
 ]
 
+# FIX: kw traia density=True, que renormalizaba cada serie a su propia integral y
+#      anulaba tanto la mezcla de xs como la comparacion entre series.
 kw = dict(bins=50, histtype="step", linewidth=2)
 
 filas = list(rutas.keys())
@@ -1017,7 +751,8 @@ n_filas = len(filas)
 # para que las filas sean comparables entre si.
 limites = []
 for panel in paneles:
-    lim_inf, lim_sup, *_ = f.calculo_rangos(*panel["rango"], list(panel["series"][SERIE_REF].values()))
+    datos_ref = panel["series"][SERIE_REF][0]
+    lim_inf, lim_sup, *_ = f.calculo_rangos(*panel["rango"], list(datos_ref.values()))
     limites.append((lim_inf, lim_sup))
 
 fig, axes = plt.subplots(n_filas, 3, figsize=(18, 5 * n_filas),
@@ -1029,17 +764,16 @@ for i_fila, key in enumerate(filas):
         ax = axes[i_fila][i_col]
         lim_inf, lim_sup = limites[i_col]
 
-        for nombre_serie, datos in panel["series"].items():
+        for nombre_serie, (datos, pesos) in panel["series"].items():
             if key not in datos:
                 continue
-            ax.hist(datos[key], range=(lim_inf, lim_sup),
-                    weights=W_SERIE[nombre_serie][key],
+            ax.hist(datos[key], range=(lim_inf, lim_sup), weights=pesos[key],
                     label=nombre_serie, **kw)
 
         # porcentajes de ESTA muestra, en la primera columna de cada fila
         if i_col == 0:
             p_debajo, p_dentro, p_encima = porcentajes(
-                panel["series"][SERIE_REF][key], lim_inf, lim_sup
+                panel["series"][SERIE_REF][0][key], lim_inf, lim_sup
             )
             u = panel["unidad"]
             texto = (f"[{SERIE_REF}]\n"
@@ -1068,21 +802,27 @@ for i_fila, key in enumerate(filas):
             ax.xaxis.set_major_formatter(FuncFormatter(f.pi_formatter))
 
 plt.tight_layout()
-plt.savefig(f"{SubFolder_Tracks}/Tracks_distributions_ordered_tracks.png", dpi=300)
+plt.savefig(f"{SubFolder_Tracks}/Tracks_distributions_criteria.png", dpi=300)
 plt.close()
 
 
-d0_all,  dz_all        = (aplanar(tracks, c)     for c in ("d0", "dz"))
-d0_ord,  dz_ord        = (aplanar(tracks_ord, c) for c in ("d0", "dz"))
-d0_mat,  dz_mat        = (aplanar(Tracks_truthTaus, c, sub="tracks_taus") for c in ("d0", "dz"))
-d0_ord_mat, dz_ord_mat = (aplanar(Ordered_tracks_truthTaus, c, sub="tracks_taus") for c in ("d0", "dz"))
+print('Vertex distributions of Null Tracks ordered')
+
+d0_null, dz_null         = (aplanar(null_D0_tracks, c)  for c in ("d0", "dz"))
+d0_null_ord, dz_null_ord = (aplanar(null_tracks_ord, c) for c in ("d0", "dz"))
 
 SERIE_REF = "All tracks"      # define el rango y el cuadro de porcentajes
 
 paneles = [
-    dict(series={SERIE_REF: d0_all, "Matched a taus truth": d0_mat, f"Top-{N_MAX} por pT": d0_ord, "Ordered and matched": d0_ord_mat},
+    dict(series={SERIE_REF: (d0_data, W_TRK),
+                 f"Top-{N_MAX} por pT": (d0_data_ord, W_TRK_ORD),
+                 r"$|d_0| < 1$ mm": (d0_null, W_TRK_NULL),
+                 rf"$|d_0| < 1$ mm, top-{N_MAX}": (d0_null_ord, W_TRK_NULL_ORD)},
          xlabel=r"$d_0$ [mm]", titulo="Transverse displacement (d0)",   rango=(-2,2),   unidad=" mm", loc="lower center"),
-    dict(series={SERIE_REF: dz_all, "Matched a taus truth": dz_mat, f"Top-{N_MAX} por pT": dz_ord, "Ordered and matched": dz_ord_mat},
+    dict(series={SERIE_REF: (dz_data, W_TRK),
+                 f"Top-{N_MAX} por pT": (dz_data_ord, W_TRK_ORD),
+                 r"$|d_0| < 1$ mm": (dz_null, W_TRK_NULL),
+                 rf"$|d_0| < 1$ mm, top-{N_MAX}": (dz_null_ord, W_TRK_NULL_ORD)},
          xlabel=r"$d_z$ [mm]", titulo="Longitudinal displacement (dz)", rango=(-5,5), unidad=" mm", loc="lower center"),
 ]
 
@@ -1094,7 +834,8 @@ n_filas = len(filas)
 # Limites una vez por columna, sobre todas las muestras, para que las filas sean comparables.
 limites = []
 for panel in paneles:
-    lim_inf, lim_sup, *_ = f.calculo_rangos(*panel["rango"], list(panel["series"][SERIE_REF].values()))
+    datos_ref = panel["series"][SERIE_REF][0]
+    lim_inf, lim_sup, *_ = f.calculo_rangos(*panel["rango"], list(datos_ref.values()))
     limites.append((lim_inf, lim_sup))
 
 fig, axes = plt.subplots(n_filas, 2, figsize=(14, 5 * n_filas),
@@ -1106,16 +847,15 @@ for i_fila, key in enumerate(filas):
         ax = axes[i_fila][i_col]
         lim_inf, lim_sup = limites[i_col]
 
-        for nombre_serie, datos in panel["series"].items():
+        for nombre_serie, (datos, pesos) in panel["series"].items():
             if key not in datos:
                 continue
-            ax.hist(datos[key], range=(lim_inf, lim_sup),
-                    weights=W_SERIE[nombre_serie][key],
+            ax.hist(datos[key], range=(lim_inf, lim_sup), weights=pesos[key],
                     label=nombre_serie, **kw)
 
         # porcentajes de ESTA muestra, en las dos columnas: las colas son la fisica
         p_debajo, p_dentro, p_encima = porcentajes(
-            panel["series"][SERIE_REF][key], lim_inf, lim_sup
+            panel["series"][SERIE_REF][0][key], lim_inf, lim_sup
         )
         u = panel["unidad"]
         texto = (f"[{SERIE_REF}]\n"
@@ -1126,7 +866,7 @@ for i_fila, key in enumerate(filas):
                 bbox=dict(facecolor="white", alpha=0.85))
 
         if i_col == 0:
-            ax.set_ylabel(f"{key}\nFracción de tracks esperados")
+            ax.set_ylabel(f"{key}\nFracción de tracks esperados [1/mm]")
 
         # titulo, leyenda e ID del dataset una sola vez (fila superior)
         if i_fila == 0:
@@ -1143,7 +883,7 @@ for i_fila, key in enumerate(filas):
         ax.grid(alpha=0.3)
 
 plt.tight_layout()
-plt.savefig(f"{SubFolder_Tracks}/Vertex_displacement_ordered_tracks.png", dpi=300)
+plt.savefig(f"{SubFolder_Tracks}/Vertex_displacement_criteria.png", dpi=300)
 plt.close()
 
 
@@ -1170,7 +910,7 @@ for i_col, key in enumerate(columnas):
         pt_max = pt.max()
 
         nbins = int(pt_max * 1.25)
-       
+
         ax.hist(pt, bins=nbins, histtype="step",
                 linewidth=2, label=f"evento {idx} ({len(pt)} tracks)")
 
@@ -1184,109 +924,6 @@ axes[0][0].set_ylabel("Tracks")
 plt.tight_layout()
 plt.savefig(f"{SubFolder_Tracks}/Tracks_ordered_PT_distribution_per_event.png", dpi=300)
 plt.close()
-
-# ============================================================================
-# ===                                                                      ===
-# ===                        CRITERIA ANALYSIS                             ===
-# ===                                                                      ===
-# ============================================================================
-
-print('Selecting Tracks with D0 < 1 mm')
-
-# construyo los tracks con D0 < 1mm
-
-null_D0_tracks = {key: tracks[key][abs(tracks[key].d0) < 1] for key in tracks.keys()}
-
-# los ordeno en pt
-null_tracks_ord = PT_hierachy_50_tracks(null_D0_tracks)
-
-
-# los matcheo con taus_truth
-DR_TAU   = 0.2    # radio del cono alrededor del tau truth
-PT_TRACK = 1    # umbral mínimo de pT de los tracks [GeV]
-
-# FIX: matcheaba contra null_D0_tracks (sin ordenar) pero los plots de abajo lo
-#      etiquetan como "Null Matched Tracks Ordered". Ahora matchea contra los ordenados,
-#      que es lo que dicen los labels.
-Null_Tracks_truthTaus = {key: match_tracks_to_truth_taus(gen[key], null_tracks_ord[key]) for key in gen}
-
-
-print('Kinematic distributions of Null Tracks ordered')
-
-pt_data = {key: ak.to_numpy(ak.flatten(tracks[key].pt)) for key in tracks}
-eta_data = {key: ak.to_numpy(ak.flatten(tracks[key].eta)) for key in tracks}
-phi_data = {key: ak.to_numpy(ak.flatten(tracks[key].phi)) for key in tracks}
-
-pt_null_ord = {key: ak.to_numpy(ak.flatten(null_tracks_ord[key].pt)) for key in null_tracks_ord}
-eta_null_ord = {key: ak.to_numpy(ak.flatten(null_tracks_ord[key].eta)) for key in null_tracks_ord}
-phi_null_ord = {key: ak.to_numpy(ak.flatten(null_tracks_ord[key].phi)) for key in null_tracks_ord}
-
-pt_null_matched_ord = {key: ak.to_numpy(ak.flatten(Null_Tracks_truthTaus[key]["tracks_taus"].pt)) for key in Null_Tracks_truthTaus}
-eta_null_matched_ord = {key: ak.to_numpy(ak.flatten(Null_Tracks_truthTaus[key]["tracks_taus"].eta)) for key in Null_Tracks_truthTaus}
-phi_null_matched_ord = {key: ak.to_numpy(ak.flatten(Null_Tracks_truthTaus[key]["tracks_taus"].phi)) for key in Null_Tracks_truthTaus}
-
-# FIX: los porcentajes del panel de pT se calculaban sobre MET_data en lugar de pt_data.
-#      Los limites salian bien porque son los que se pasan, pero el cuadro de texto
-#      describia la distribucion de MET, no la de pT de los tracks.
-lim_inf_pt, lim_sup_pt, p_debajo_pt, p_dentro_pt, p_encima_pt = f.calculo_rangos(0, 100, list(pt_data.values()))
-lim_inf_eta, lim_sup_eta, p_debajo_eta, p_dentro_eta, p_encima_eta = f.calculo_rangos(-5,5, list(eta_data.values()))
-lim_inf_phi, lim_sup_phi, p_debajo_phi, p_dentro_phi, p_encima_phi = f.calculo_rangos(-3.2,3.2, list(phi_data.values()))
-
-texto_pt = (f"Debajo de {lim_inf_pt} GeV : {p_debajo_pt:.2f}%\n"f"Dentro del rango : {p_dentro_pt:.2f}%\n"f"Encima de {lim_sup_pt} GeV : {p_encima_pt:.2f}%")
-texto_eta = (f"Debajo de {lim_inf_eta}: {p_debajo_eta:.2f}%\n"f"Dentro del rango : {p_dentro_eta:.2f}%\n"f"Encima de {lim_sup_eta}: {p_encima_eta:.2f}%")
-texto_phi = (f"Debajo de {lim_inf_phi}: {p_debajo_phi:.2f}%\n"f"Dentro del rango : {p_dentro_phi:.2f}%\n"f"Encima de {lim_sup_phi}: {p_encima_phi:.2f}%")
-
-kw = dict(bins=50, histtype="step", linewidth=2)
-
-# peso fisico de cada serie de esta seccion, normalizado a si misma
-w_todos = {key: peso_trk(key, tracks[key], propio=True) for key in tracks}
-w_null  = {key: peso_trk(key, null_tracks_ord[key], propio=True) for key in null_tracks_ord}
-w_nmat  = {key: peso_trk(key, Null_Tracks_truthTaus[key]["tracks_taus"],
-                         orig_de_ok(key, Null_Tracks_truthTaus[key]), propio=True)
-           for key in Null_Tracks_truthTaus}
-
-fig, axes = plt.subplots(1, 3, figsize=(18,6), sharey=True)
-
-for i, (key, pt) in enumerate(pt_data.items()):
-        axes[0].hist(pt, range=(lim_inf_pt, lim_sup_pt), **kw, weights=w_todos[key], label=f"{key}-Tracks")
-        axes[0].hist(pt_null_ord[key], range=(lim_inf_pt, lim_sup_pt), **kw, weights=w_null[key], label=f"{key}-Null Tracks Ordered")
-        axes[0].hist(pt_null_matched_ord[key], range=(lim_inf_pt, lim_sup_pt), **kw, weights=w_nmat[key], label=f"{key}-Null Matched Tracks Ordered")
-
-for j, (key, eta) in enumerate(eta_data.items()):
-        axes[1].hist(eta, range=(lim_inf_eta, lim_sup_eta), **kw, weights=w_todos[key], label=f"{key}-Tracks")
-        axes[1].hist(eta_null_ord[key], range=(lim_inf_eta, lim_sup_eta), **kw, weights=w_null[key], label=f"{key}-Null Tracks Ordered")
-        axes[1].hist(eta_null_matched_ord[key], range=(lim_inf_eta, lim_sup_eta), **kw, weights=w_nmat[key], label=f"{key}-Null Matched Tracks Ordered ")
-
-for k, (key, phi) in enumerate(phi_data.items()):
-        axes[2].hist(phi, range=(lim_inf_phi, lim_sup_phi), **kw, weights=w_todos[key], label=f"{key}-Tracks")
-        axes[2].hist(phi_null_ord[key], range=(lim_inf_phi, lim_sup_phi), **kw, weights=w_null[key], label=f"{key}-Null Tracks Ordered")
-        # FIX: usaba los limites de eta en el panel de phi
-        axes[2].hist(phi_null_matched_ord[key], range=(lim_inf_phi, lim_sup_phi), **kw, weights=w_nmat[key], label=f"{key}-Null Matched Tracks Ordered")
-        
-axes[0].text(0.98, 0.97,texto_pt,transform=axes[0].transAxes,ha="right",va="top",bbox=dict(facecolor="white", alpha=0.85))
-axes[0].set_ylabel("Fracción de tracks esperados")
-axes[0].set_xlabel("pT [GeV]")
-axes[0].legend(loc = 'center right')
-
-
-axes[1].set_xlabel(r"$\eta$")
-
-axes[2].xaxis.set_major_locator(MultipleLocator(np.pi / 2))
-axes[2].xaxis.set_major_formatter(FuncFormatter(f.pi_formatter))
-axes[2].set_xlabel(r"$\phi$")
-
-for ax in axes:
-        ax.grid()
-        ax.text(0.98, 0.82, Data_text_ID_tracks, transform=ax.transAxes,
-        ha="right", va="top", fontsize=10, family="DejaVu Serif")
-
-
-plt.tight_layout()
-plt.savefig(f"{SubFolder_Tracks}/Tracks_distributions_null_tracks.png", dpi=300)
-plt.close()
-
-
-
 
 
 # ============================================================================
@@ -1395,7 +1032,9 @@ def peso(a, N):
 orig_SEL = {key: orig_MET[key][ak.to_numpy(Selection_dictionary[key]["mask"])]
             for key in Selection_dictionary}
 
-# W_MET ya se calculo arriba, junto con los pesos de tracks
+# W_MET ya quedo definido en la seccion de pesos, junto con W_TRK. peso_ev(key) y
+# peso_fisico(key, orig_MET[key]) dan lo mismo: los dos usan W_SUB = xs_s / N_gen_s y
+# normalizan sobre los eventos post-MET de la key.
 W_SEL = {key: peso_fisico(key, orig_SEL[key]) for key in orig_SEL}   # una entrada por evento seleccionado
 
 
@@ -1572,7 +1211,7 @@ for i, (key) in enumerate(Selection_dictionary.keys()):
 
 axes[0].text(0.98, 0.8, Data_text_ID_jets, transform=axes[0].transAxes,
         ha="right", va="top", fontsize=10, family="DejaVu Serif")
-axes[0].set_ylabel("Fracción de tracks esperados")
+axes[0].set_ylabel("Normalized Events")
 
 plt.tight_layout()
 plt.savefig(f"{SubFolder_Jets}/pt_distribution.png", dpi=300)
@@ -1712,7 +1351,7 @@ for key, arr in DeltaR_TT.items():
                      linestyle=ls, color=COLOR_KEY[key], weights=w, label=f"   {nombre}")
 
 ax1.set_xlabel(r"$\Delta R(\tau_{\text{vis}},\tau_{\text{vis}})$", fontsize=14)
-ax1.set_ylabel("Fracción de eventos esperados", fontsize=14)
+ax1.set_ylabel("Fracción de eventos", fontsize=14)
 ax1.grid(alpha=0.3)
 ax1.legend(fontsize=9)
 
