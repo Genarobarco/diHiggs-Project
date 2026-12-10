@@ -36,7 +36,7 @@ Pre_eta_track = 2.5
 Delphes = "HL-LHC"
 Energy_label = "14TeV"
 BenchMark = "BM500"
-process = "gg-hh_pp-tth"
+process = "gg-hh_pp-tth_pp-ttbar"
 
 # Cross-sections and Branching Ratios
 
@@ -88,13 +88,13 @@ rutas = {
                            xs=bg1_xs_had),
      },
 
-#    "BG2 - pp > ttbar": {                                                                                                                                                                                 
-#        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbarj_OnlyToTau-prueba/ROOTs/output_pp_ttbar-production_160_*_delphes_events.root",                                                              
-#                          xs=bg2_xs_lep),                                                                                                                                                                 
+    "BG2 - pp > ttbar": {                                                                                                                                                                                 
+        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbarj_OnlyToTau-prueba/ROOTs/output_pp_ttbar-production_160_*_delphes_events.root",                                                              
+                          xs=bg2_xs_lep),                                                                                                                                                                 
 #         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                                      
 #                           xs=xs_semilep),                                                                                                                                                                 
-#        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbarj-prueba/ROOTs/output_pp_ttbar-production_159_*_delphes_events.root",                                                                                                         xs=bg2_xs_had),                                                                                                                                                                     
-#     },  
+        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbarj-prueba/ROOTs/output_pp_ttbar-production_159_*_delphes_events.root",                                                                                                         xs=bg2_xs_had),                                                                                                                                                                     
+     },  
 
 
 
