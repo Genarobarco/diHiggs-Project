@@ -23,7 +23,7 @@ saving_path = '/home/gbarco/DiHiggsProject/RecAnalysis/'
 
 # MET Selection
 
-MET_LowerBond = 0    # GeV
+MET_LowerBond = 100    # GeV
 
 # Jets preselection cuts
 Pre_PT_jet = 20       # GeV
@@ -42,9 +42,16 @@ process = "-"
 
 xs_signal = 6646.179    # ab
 
-xs_had = 17973.669      # ab
-xs_semilep = 11481.687  # ab
-xs_lep = 1833.643       # ab
+# BG1
+bg1_xs_had = 17973.669      # ab
+bg1_xs_semilep = 11481.687  # ab
+bg1_xs_lep = 1833.643       # ab
+
+
+# BG2
+bg2_xs_had = 
+bg2_xs_lep =
+
 
 # Paths
 #
