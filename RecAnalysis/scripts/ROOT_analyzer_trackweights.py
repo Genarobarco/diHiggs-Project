@@ -65,7 +65,7 @@ xs_lep = 1833.643       # ab
 
 rutas = {                                                                                                                                                                                                   
      "LQ - gg > hhj": {                                                                                                                                                                                     
-         "BP500 1.8M": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                               
+         "BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                               
                                     "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],                                                                                      
                           xs=xs_signal),                                                                                                                                                                    
      },                                                                                                                                                                                                     
