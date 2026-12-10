@@ -35,8 +35,8 @@ Pre_eta_track = 2.5
 
 Delphes = "HL-LHC"
 Energy_label = "14TeV"
-BenchMark = "Had&Lep"
-process = "pp > tthj"
+BenchMark = "TracksPesados-AllBGs"
+process = "gg-hh_pp-tth"
 
 # Cross-sections and Branching Ratios
 
@@ -63,25 +63,23 @@ xs_lep = 1833.643       # ab
 #     generaron de cada uno y no por la fisica.
 
 
-
-rutas = {
-     "LQ - gg > hhj": {
-         "BP500 1.8M": dict(patron="/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
-                          xs=xs_signal),
-         "BP500 1.2M":   dict(patron="/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root",
-                          xs=xs_signal),
-     },
- 
-     "BG - pp > tthj": {
-         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
-                           xs=xs_lep),
-         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
-                           xs=xs_semilep), 
-         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
-                           xs=xs_had),
-     },
-
-}
+rutas = {                                                                                                                                                                                                   
+     "LQ - gg > hhj": {                                                                                                                                                                                     
+         "BP500 1.8M": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                               
+                                    "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],                                                                                      
+                          xs=xs_signal),                                                                                                                                                                    
+     },                                                                                                                                                                                                     
+                                                                                                                                                                                                            
+     "BG - pp > tthj": {                                                                                                                                                                                    
+         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",                                                                                                        
+                           xs=xs_lep),                                                                                                                                                                      
+         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                                       
+                           xs=xs_semilep),                                                                                                                                                                  
+         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",                                                                                                          
+                           xs=xs_had),                                                                                                                                                                      
+     },                                                                                                                                                                                                     
+                                                                                                                                                                                                            
+} 
 
 
 # ============================================================================

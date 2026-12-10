@@ -33,10 +33,10 @@ Pre_eta_jet = 2.5
 Pre_PT_track = 0      # GeV
 Pre_eta_track = 2.5
 
-Delphes = "HL-LHC"
+Delphes = "Pruebas"
 Energy_label = "14TeV"
-BenchMark = "BM500_AllBGs"
-process = "gg-hhj_pp-tthj"
+BenchMark = "NuevosFondos"
+process = "-"
 
 # Cross-sections and Branching Ratios
 
@@ -65,20 +65,30 @@ xs_lep = 1833.643       # ab
 
 
 rutas = {
-     "LQ - gg > hhj": {
-         "BP500 1.8M": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
-                                    "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
-                          xs=xs_signal),
-     },
+#     "LQ - gg > hhj": {
+#         "BP500 1.8M": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
+#                                    "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
+#                          xs=xs_signal),
+#     },
  
-     "BG - pp > tthj": {
-         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
-                           xs=xs_lep),
-         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
-                           xs=xs_semilep), 
-         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
-                           xs=xs_had),
-     },
+#     "BG1 - pp > tthj": {
+#         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
+#                           xs=xs_lep),
+#         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
+#                           xs=xs_semilep), 
+#         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
+#                           xs=xs_had),
+#     },
+
+     "BG2 - pp > ttbar": {                                                                                                                                                                                 
+         "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbarj_OnlyToTau-prueba/ROOTs/output_pp_ttbar-production_160_0_delphes_events.root",                                                              
+                           xs=xs_lep),                                                                                                                                                                     
+#         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                                      
+#                           xs=xs_semilep),                                                                                                                                                                 
+         "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbarj-prueba/ROOTs/output_pp_ttbar-production_159_*_delphes_events.root",                                                                                                         xs=xs_had),                                                                                                                                                                     
+     },  
+
+
 
 }
 
