@@ -1,0 +1,13 @@
+BenchMark: NuevosFondos
+Process: -
+Delphes: Pruebas
+$\sqrt{s}$ = 14TeV
+MET > 100 GeV
+$p_T$ > 20 GeV
+$|\eta| < 2.5$
+
+Muestra             Generados  Pasan MET  Acept. MET  Sel. 2t+2b   Acept.  Acept. tot.  Ev. doble tag  % doble
+----------------------------------------------------------------------------------------------------------------
+  leptonico             50182      13057      26.02%         114    0.87%        0.23%
+  hadronico             49668        718       1.45%           1    0.14%        0.00%
+BG2 - pp > ttbar        99850      13775      13.80%         115    0.83%        0.12%           1226    8.90%

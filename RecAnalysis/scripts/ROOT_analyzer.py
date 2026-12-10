@@ -42,15 +42,16 @@ process = "-"
 
 xs_signal = 6646.179    # ab
 
-# BG1
-bg1_xs_had = 17973.669      # ab
-bg1_xs_semilep = 11481.687  # ab
-bg1_xs_lep = 1833.643       # ab
+# BG1 = ttbarHj
+   
+bg1_xs_had = 17973.669      # ab (W decays to u d s c t b)
+bg1_xs_semilep = 11481.687  # ab (W decays to u d s c)
+bg1_xs_lep = 1833.643       # ab (W decays to e u)
 
+# BG2 =  ttbar
 
-# BG2
-bg2_xs_had = 
-bg2_xs_lep =
+bg2_xs_had = 230177964.000  # ab (W decays to u d s c t b) 
+bg2_xs_lep = 5870589.240    # ab (W decays to ta)
 
 
 # Paths
@@ -88,11 +89,11 @@ rutas = {
 #     },
 
      "BG2 - pp > ttbar": {                                                                                                                                                                                 
-         "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbarj_OnlyToTau-prueba/ROOTs/output_pp_ttbar-production_160_0_delphes_events.root",                                                              
-                           xs=xs_lep),                                                                                                                                                                     
+         "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbarj_OnlyToTau-prueba/ROOTs/output_pp_ttbar-production_160_*_delphes_events.root",                                                              
+                           xs=bg2_xs_lep),                                                                                                                                                                 
 #         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",                                                                                                      
 #                           xs=xs_semilep),                                                                                                                                                                 
-         "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbarj-prueba/ROOTs/output_pp_ttbar-production_159_*_delphes_events.root",                                                                                                         xs=xs_had),                                                                                                                                                                     
+         "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbarj-prueba/ROOTs/output_pp_ttbar-production_159_*_delphes_events.root",                                                                                                         xs=bg2_xs_had),                                                                                                                                                                     
      },  
 
 
