@@ -654,10 +654,20 @@ def _build_vector_table(
             sample_branch = next(iter(resolved.values()))[col_name]
             sample = np.asarray(branch_arrays[sample_branch])
             sample_dtype = np.float32
+            
             if sample.dtype == object and len(sample) > 0:
-                first = _as_1d(sample[0])
-                if first.size > 0:
+                first = next((_as_1d(ev) for ev in sample if len(_as_1d(ev)) > 0), None)
+                if first is not None:
                     sample_dtype = first.dtype
+
+# Busco aquel evento que tenga un jet, no solo el primero del conjunto.
+
+#            if sample.dtype == object and len(sample) > 0:
+#                first = _as_1d(sample[0])
+#                if first.size > 0:
+#                    sample_dtype = first.dtype
+#
+
             elif sample.ndim > 1:
                 sample_dtype = sample.dtype
             field_defs.append((col_name, _column_dtype(col_cfg, np.dtype(sample_dtype))))
