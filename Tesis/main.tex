@@ -29,6 +29,9 @@
 \tikzfeynmanset{compat=1.1.0}
 \usetikzlibrary{calc,decorations.pathreplacing}
 
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
 
 \newcommand{\Rt}{\tilde{R}_2}
 \newcommand{\Sb}{\bar{S}_1}
@@ -58,11 +61,6 @@ En principio la producción doble de Higgs puede ser estudiada en distintos cana
 Este trabajo se centra entonces en el estudio fenomenológico de la producción doble de Higgs, en el contexto del modelo de LQs desarrollado por el grupo de Altas Energías del IFLP. Mediante el uso de herramientas de ML y de un análisis usual de señales, se estudiará el canal de decaimiento $b \bar{b} \tau^+ \tau^-$ de la producción doble de Higgs, determinando el la naturaleza de la teoría y el aumento en significancia que pueden otorgan estás nuevas tecnologías.
 
 
-% =================================================================================================
-% CHAPTER 2
-% =================================================================================================
-
-\newpage
 \section{Marco Teórico}
 
 \subsection{Mecanismo de Higgs y ruptura espontánea de simetría}
@@ -600,9 +598,6 @@ En la figura \ref{fig:Pair distributions} se presentan las distribuciones partó
     \label{fig:Pair distributions}
 \end{figure}
 
-
-
-\newpage
 \subsection{Reconstrucción}
 
 La reconstrucción de los eventos (descriptos a nivel partónico en la sección previa), se realizó considerando las expectativas de rendimiento de los detectores ATLAS y CMS para el HL-LHC mediante \textsc{Delphes3}. La selección de eventos, análisis y ploteo de las distribuciones se realizó mediante la librería \textsc{UpRoot} \cite{uproot_docs} y se puede encontrar en Ref. \cite{Barco:diHiggs}.
@@ -653,7 +648,7 @@ Se presenta en Fig. \ref{fig:reco pairs distributions} las distribuciones de mas
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=\linewidth]{Images/Reco/MET100/pT_and_IM_pairs.png}
+    \includegraphics[width=\linewidth]{Images/Partonico/InvariantMass_and_PT_distribution.png}
     \caption{Distribuciones de masa invariante $M$ y momento transverso $p_T$, a nivel reconstrucción, de los pares $\tau\tau$ y $b\bar{b}$. A izquierda las distribuciones correspondientes al proceso de señal $gg \to hh$ en el marco del modelo de LQs (ver Sec. \ref{Sec: modelo de LQs}), a derecha las distribuciones del proceso de fondo $pp \to t\bar{t}h$.}
     \label{fig:reco pairs distributions}
 \end{figure}
@@ -683,19 +678,69 @@ Por último, se presenta la distribución de masa invariante de los cuatro produ
     \label{fig:Invariant Mass}
 \end{figure}
 
-
-
 \newpage
 
-% =================================================================================================
-% CHAPTER 4
-% =================================================================================================
 
 \section{GNNs}
 \subsection{Que es una red neuronal}
+
+Una red neuronal (NN, \textit{neural network}) es un conjunto de nodos, las neuronas o perceptrones, interconectados entre sí. Los distintos tipos de enlaces determinan la llamada arquitectura de la red. El funcionamiento de cada neurona es sencillo por sí mismo, mientras que la complejidad del sistema (y lo más importante, de sus \textit{outputs}) lo brinda la arquitectura y métodos de aprendizaje.s
+
+El aprendizaje de una neurona consiste en un conjunto de entrada $x_1,x_2, \ldots x_n$, dotado de ciertos pesos $w_1, w_2, \ldots w_n$, y un sesgo o \textit{bias} único de la neurona, todos estos parámetros números reales. Usualmente, se toman los \textit{inputs} y pesos como vectores de $j-$componentes, y se llama $\Sigma = \Vec{w}\cdot\Vec{x}+b$ a la variable de la neurona. El \textit{output} de esta es una función de $\Sigma$, por ejemplo una Heaviside como se muestra en Fig. \ref{fig:perceptron}.
+
+\begin{equation}
+\text{output} = \Theta(\Sigma) = 
+\begin{cases}
+  0 & \text{si } \displaystyle\Vec{w}\cdot\Vec{x}+b \leq 0, \\[6pt]
+  1 & \text{si } \displaystyle\Vec{w}\cdot\Vec{x}+b > 0.
+\end{cases}
+\end{equation}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily,
+  nd/.style={circle,draw=black,line width=0.8pt,fill=white,
+             minimum size=11mm,inner sep=0pt},
+  ar/.style={-{Stealth[length=3.6mm,width=2.4mm]},black,line width=0.7pt},
+  lbl/.style={font=\sffamily\small}]
+
+% --- entradas y pesos (separación vertical 1.62 = 0.9 x 1.8)
+\foreach \i/\y in {1/3.24, 2/1.62, 3/0}{
+  \node[nd]  (w\i) at (0,\y)    {$w_{\i}$};
+  \node[lbl] (x\i) at (-3.4,\y) {$x_{\i}$};
+  \draw[ar] (x\i) -- (w\i);
+}
+
+% --- suma, bias, activación, salida
+\node[nd,minimum size=13mm] (sum) at (3.4,1.62) {$\Sigma$};
+\node[nd]                   (b)   at (3.4,4.40) {$b$};
+\node[draw=black,line width=0.7pt,fill=white,minimum size=14mm,inner sep=0pt]
+                            (act) at (6.3,1.62) {};
+\node[lbl]                  (y)   at (8.8,1.62) {$y$};
+
+\foreach \i in {1,2,3}{\draw[ar] (w\i) -- (sum);}
+\draw[ar] (b)   -- (sum);
+\draw[ar] (sum) -- (act);
+\draw[ar] (act) -- (y);
+
+% --- escalón dentro de la caja de activación
+\begin{scope}[shift={(act.center)}]
+  \draw[black,line width=1.0pt]
+       (-0.48,-0.26) -- (0,-0.26) -- (0,0.26) -- (0.48,0.26);
+\end{scope}
+
+\node[lbl,above=3mm of w1] {Pesos};
+\node[lbl,above=3mm of b]  {Bias};
+\end{tikzpicture}
+\caption{Esquema de una neurona. De izquierda a derecha: Los \textit{inputs} $x_j$, pesos $w_j$ y \textit{bias} $b$. Con estos, la neurona realiza el cálculo $\Sigma = \Vec{w}\cdot\Vec{x}+b$, que se utiliza como variable de la función de salida u \textit{output}, en este caso una función Heaviside, $\Theta(\Sigma)$.}
+\label{fig:perceptron}
+\end{figure}
+
 \subsection{Formalismo}
 \subsection{Generalizacion a Transformers y redes de Grafos}
-\subsection{Entorno de Salt}
+\subsection{GN2 y entorno Salt}
 \subsection{Sets de entrenemiento, variables y distribuciones}
 \subsection{performance de la red - ROC y scores por fondo}
 \subsection{Significancia y estudio estadístico}

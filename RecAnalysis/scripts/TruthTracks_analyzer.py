@@ -54,41 +54,77 @@ process = "gg-hh_pp-tth"
 xs_signal = 6646.179    # ab
 
 # BG1 = ttbarHj
-
+   
 bg1_xs_had = 17973.669      # ab (W decays to u d s c t b)
 bg1_xs_semilep = 11481.687  # ab (W decays to u d s c)
 bg1_xs_lep = 1833.643       # ab (W decays to e u)
 
 # BG2 =  ttbar
 
-bg2_xs_had = 230177964.000  # ab (W decays to u d s c t b)
+bg2_xs_had = 230177964.000  # ab (W decays to u d s c t b) 
 bg2_xs_lep = 5870589.240    # ab (W decays to ta)
 
+# Cross-sections and Branching Ratios                                                                                                                                                                                                                                                                                                                                           
+xs_signal = 6646.179    # ab                                                                                                                                                                                                                                                                                                                                                    
+# BG1 = ttbarHj                                                                                                                                                                                                                                                                                                                                                                 
+bg1_xs_had = 17973.669      # ab (W decays to u d s c t b)
+bg1_xs_semilep = 11481.687  # ab (W decays to u d s c)
+bg1_xs_lep = 1833.643       # ab (W decays to e u)                                                                                                                                                                                                                                                                                                                              
 
-# Paths
-#
-# Misma estructura de dos niveles que en ROOT_analyzer.py:
-#
-#   rutas = { "nombre de la muestra": { "subproceso": dict(patron=..., xs=...), ... } }
+# BG 2 = ttbar
 
+bg2_xs_had = 230.177964 * 1e6        # ab (W decays to u d s c b)
+bg2_xs_sl = 226.4 * 1e6              # ab (W decays to u d s c b and e u ta)
+bg2_xs_lep = 55.76 * 1e6             # ab (W decays to e u ta)
+
+bg3_xs_semilep_NoTau = 150.93 * 1e6  # ab (W decays to u d s c b and  e u)
+bg3_xs_lep_NoTau = 24.78 * 1e6       # ab (W decays to e u)                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                
+# Paths 
+# Estructura de dos niveles:                                                                                                                                                                            
+#   rutas = { "nombre de la muestra": { "subproceso": dict(patron=..., xs=...), ... } } 
+# Cada subproceso se lee UNA sola vez. Los subprocesos de una misma key se concatenan
+# en un unico array (asi truth y tracks ven la key como una muestra sola), y se guarda
+# un indice por evento que dice de que subproceso vino, para poder separarlos en los                        
+# plots de Jets
+
+# xs: seccion eficaz matched, en ab, promediada sobre los .out con matched_xs.py.                               
+#     Es lo que fija la mezcla fisica entre subprocesos. Si se pesara solo por el                                           
+#     numero de eventos, la mezcla quedaria determinada por cuantos eventos se  
+#     generaron de cada uno y no por la fisica.                                                                                                                                                                                                                                                                                                                                 
 rutas = {
-     "LQ - gg > hhj": {
-         "BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",
-                                    "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
-                          xs=xs_signal),
-     },
+     "LQ - gg > hhj": {"BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                                                                  "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
+                                     xs=xs_signal),
+                    },
 
-     "BG1 - pp > tthj": {
-         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
-                           xs=bg1_xs_lep),
-         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",
-                           xs=bg1_xs_semilep),
-         "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
-                           xs=bg1_xs_had),
-     },
+    "BG1 - pp > tthj": {
+        "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",   
+                             xs=bg1_xs_lep),
+        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",    
+                             xs=bg1_xs_semilep),
+        "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",    
+                             xs=bg1_xs_had),
+                    },
 
+    "BG2 - pp > ttbar": {
+        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbar-lep/ROOTs/output_*_delphes_events.root",
+                            xs=bg2_xs_lep),
+        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_ttbar-semilep/ROOTs/output_*_delphes_events.root",
+                            xs=bg2_xs_sl),
+        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbar-had_Matched_4M/ROOTs/output_*_delphes_events.root",
+                            xs=bg2_xs_had),
+                    }, 
+
+
+#    "BG3 - pp > ttbar - NoTau": {
+#        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbar-lep-NoTau/ROOTs/output_*_delphes_events.root", 
+#                             xs=bg3_xs_lep_NoTau),
+#        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_ttbar-semilep-NoTau/ROOTs/output_*_delphes_events.root",
+#                             xs=bg3_xs_semilep_NoTau),
+#        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbar-had_Matched_4M/ROOTs/output_*_delphes_events.root",
+#                             xs=bg2_xs_had),                                                                                                             
+#     },
 }
-
 # ============================================================================
 # Data Loading
 # ============================================================================
@@ -116,84 +152,105 @@ def _archivos(paths):
     return salida
 
 
+STEP_SIZE = "500 MB"     # tamanio del lote de lectura de up.iterate
+
 # FIX: step_size estaba en "10000 MB", o sea 10 GB por lote, lo que anula el chunking
 #      y vuelve a cargar la branch Particle entera en memoria.
-def load_truth_taus(archivos, step_size="500 MB"):
-    """Lee Particle por lotes y conserva solo los taus (status 2),
-    con su cuadrivector cartesiano y su vertice."""
-    trozos = []
-    for batch in up.iterate([f"{a}:Delphes" for a in archivos], truth_keys, step_size=step_size):
-        es_tau = (abs(batch["Particle.PID"]) == 15) & (batch["Particle.Status"] == 2)
-        trozos.append(ak.zip({
-            "px":  batch["Particle.Px"][es_tau],
-            "py":  batch["Particle.Py"][es_tau],
-            "pz":  batch["Particle.Pz"][es_tau],
-            "E":   batch["Particle.E"][es_tau],
-            "pid": batch["Particle.PID"][es_tau],
-            "status": batch["Particle.Status"][es_tau],
-            "vx":  batch["Particle.X"][es_tau],
-            "vy":  batch["Particle.Y"][es_tau],
-            "vz":  batch["Particle.Z"][es_tau],
-        }, with_name="Momentum4D"))
-    t = ak.concatenate(trozos)
-    del trozos
-    gc.collect()
-    return t
+def taus_del_lote(batch):
+    """De un lote, conserva solo los taus (status 2), con su cuadrivector cartesiano
+    y su vertice. Es lo que achica la branch Particle: entra entera en el lote y sale
+    reducida a dos o tres taus por evento."""
+    es_tau = (abs(batch["Particle.PID"]) == 15) & (batch["Particle.Status"] == 2)
+    # ak.to_packed es lo que hace efectiva la reduccion: sin el, el zip queda como una
+    # vista que retiene los buffers de la branch Particle completa del lote, que es
+    # justamente lo que se quiere soltar.
+    return ak.to_packed(ak.zip({
+        "px":  batch["Particle.Px"][es_tau],
+        "py":  batch["Particle.Py"][es_tau],
+        "pz":  batch["Particle.Pz"][es_tau],
+        "E":   batch["Particle.E"][es_tau],
+        "pid": batch["Particle.PID"][es_tau],
+        "status": batch["Particle.Status"][es_tau],
+        "vx":  batch["Particle.X"][es_tau],
+        "vy":  batch["Particle.Y"][es_tau],
+        "vz":  batch["Particle.Z"][es_tau],
+    }, with_name="Momentum4D"))
 
 
-# Las branches de reco tambien por lotes, igual que en ROOT_analyzer.py.
-def load_reco(archivos, step_size="500 MB"):
-    """Lee las branches de reco por lotes y las concatena en un unico array."""
-    trozos = []
-    for batch in up.iterate([f"{a}:Delphes" for a in archivos], reco_keys,
-                            step_size=step_size):
-        trozos.append(batch)
-    r = ak.concatenate(trozos)
-    del trozos
-    gc.collect()
-    return r
+# NUEVO: reco y truth se leen en UNA sola pasada (antes eran dos up.iterate sobre los
+#        mismos archivos), y el corte de MET se aplica DENTRO del loop de lotes.
+#
+#        up.iterate por si solo acota el buffer de lectura, pero no lo que queda
+#        residente: si se concatenan todos los lotes, el array final sigue siendo el
+#        total de eventos generados. Cortando adentro, lo unico que sobrevive al loop
+#        son los eventos que pasan MET.
+#
+#        Leer las dos cosas juntas ademas garantiza que la mascara de MET se aplique
+#        exactamente a los mismos eventos en reco y en truth, sin depender de que los
+#        dos recorridos partan los archivos igual.
+def data_loader(rutas, MET_LowerBond=MET_LowerBond, step_size=STEP_SIZE):
+    """Lee cada subproceso por lotes, corta en MET y concatena los de una misma key.
 
-
-def data_loader(rutas):
-    """Lee cada subproceso una sola vez y concatena los de una misma key.
-
-    Devuelve, ademas de reco y truth:
-      origen[key]     -> array de enteros, uno por evento, con el indice del subproceso
+    Devuelve:
+      reco[key]       -> branches de reco de los eventos que PASAN el corte de MET
+      truth[key]      -> taus truth de esos mismos eventos
+      origen[key]     -> indice de subproceso de todos los eventos generados
+      orig_MET[key]   -> indice de subproceso de los eventos que pasan el corte
       subnombres[key] -> lista de nombres de subproceso, en el orden de ese indice
       xs_sub[key]     -> lista de secciones eficaces, en el mismo orden
     """
-    reco, truth, origen, subnombres, xs_sub = {}, {}, {}, {}, {}
+    reco, truth, origen, orig_MET, subnombres, xs_sub = {}, {}, {}, {}, {}, {}
 
     for k, subs in rutas.items():
 
         subnombres[k] = list(subs.keys())
         xs_sub[k]     = np.array([subs[n]["xs"] for n in subnombres[k]], dtype=float)
 
-        partes_reco, partes_truth, etiquetas = [], [], []
+        partes_reco, partes_truth, etiq_gen, etiq_met = [], [], [], []
 
         for i, nombre in enumerate(subnombres[k]):
             archivos = _archivos(subs[nombre]["patron"])
-            r = load_reco(archivos)
-            t = load_truth_taus(archivos)
-            assert len(r) == len(t), \
-                f"{k} / {nombre}: reco {len(r)} != truth {len(t)}"
-            partes_reco.append(r)
-            partes_truth.append(t)
-            etiquetas.append(np.full(len(r), i, dtype=np.int16))
-            print(f"   {k} / {nombre}: {len(archivos)} archivos, {len(r):,} eventos, xs = {subs[nombre]['xs']:.1f} ab")
+            n_gen_sub, n_met_sub = 0, 0
 
-        reco[k]   = ak.concatenate(partes_reco)
-        truth[k]  = ak.concatenate(partes_truth)
-        origen[k] = np.concatenate(etiquetas)
+            for batch in up.iterate([f"{a}:Delphes" for a in archivos],
+                                    reco_keys + truth_keys, step_size=step_size):
 
-        del partes_reco, partes_truth, etiquetas
+                etiq_gen.append(np.full(len(batch), i, dtype=np.int16))
+                n_gen_sub += len(batch)
+
+                # OJO: ak.to_packed no es opcional. batch[mascara] no copia los datos:
+                # devuelve una vista que se queda con los buffers del lote ENTERO y le
+                # agrega un indice. Sin empaquetar, cada trozo que se guarda arrastra
+                # tambien los eventos descartados y el corte no ahorra casi nada.
+                sel = batch[f.MET_trigger(batch, MET_LowerBond)]
+                partes_reco.append(ak.to_packed(sel[reco_keys]))
+                partes_truth.append(taus_del_lote(sel))
+                etiq_met.append(np.full(len(sel), i, dtype=np.int16))
+                n_met_sub += len(sel)
+
+                del sel
+
+            gc.collect()
+            acc = 100 * n_met_sub / n_gen_sub if n_gen_sub else 0.0
+            print(f"   {k} / {nombre}: {len(archivos)} archivos, {n_gen_sub:,} eventos generados, "
+                  f"{n_met_sub:,} pasan MET ({acc:.2f}%), xs = {subs[nombre]['xs']:.1f} ab")
+
+        reco[k]     = ak.concatenate(partes_reco)
+        truth[k]    = ak.concatenate(partes_truth)
+        origen[k]   = np.concatenate(etiq_gen)
+        orig_MET[k] = np.concatenate(etiq_met)
+
+        assert len(reco[k]) == len(truth[k]), \
+            f"{k}: reco {len(reco[k])} != truth {len(truth[k])}"
+
+        del partes_reco, partes_truth, etiq_gen, etiq_met
         gc.collect()
 
-        print(f"{k}: {len(reco[k]):,} eventos en total")
+        print(f"{k}: {len(origen[k]):,} eventos generados, {len(reco[k]):,} pasan MET")
 
-    return reco, truth, origen, subnombres, xs_sub
+    return reco, truth, origen, orig_MET, subnombres, xs_sub
 
-all_data, truth_taus, origen, subnombres, xs_sub = data_loader(rutas)
+all_data, truth_taus, origen, orig_MET, subnombres, xs_sub = data_loader(rutas)
 
 
 # Peso crudo por subproceso: xs_s / N_s(generados). Es lo que hace que la mezcla entre
@@ -273,17 +330,26 @@ def tracks_seleccionados(data, MET_LB, PT_LB_tracks, Eta_AB_tracks):
     return tracks[f.preselection_cut(tracks, PT_LB_tracks, Eta_AB_tracks)], MET_mask
 
 
-def build_objects(data, truth, origen, MET_LowerBond, Pre_PT_track, Pre_eta_track):
-    tracks, gen, orig_MET = {}, {}, {}
+# NUEVO: el corte de MET ya se aplico en el loader, sobre reco y truth a la vez, asi
+#        que gen y orig_MET salen directo. El corte que vuelve a hacer
+#        tracks_seleccionados es idempotente y por eso su mascara se descarta; el
+#        assert deja constancia de que efectivamente pasan todos.
+def build_objects(data, truth, MET_LowerBond, Pre_PT_track, Pre_eta_track):
+    tracks, gen = {}, {}
     for key, d in data.items():
         tracks[key], MET_mask = tracks_seleccionados(
             d, MET_LowerBond, Pre_PT_track, Pre_eta_track)
-        gen[key] = truth[key][MET_mask]         # mismo corte que los tracks
-        orig_MET[key] = origen[key][MET_mask]   # el indice de subproceso sigue al mismo corte
-    return tracks, gen, orig_MET
+        assert ak.all(MET_mask), f"{key}: el corte de MET del loader no fue idempotente"
+        gen[key] = truth[key]
+    return tracks, gen
 
-tracks, gen, orig_MET = build_objects(all_data, truth_taus, origen, MET_LowerBond,
-                                      Pre_PT_track, Pre_eta_track)
+tracks, gen = build_objects(all_data, truth_taus, MET_LowerBond,
+                            Pre_PT_track, Pre_eta_track)
+
+# NUEVO: las branches crudas y la coleccion de taus sin recortar no se usan mas: de
+#        aca en adelante todo sale de tracks, gen y origen.
+del all_data, truth_taus
+gc.collect()
 
 
 # ============================================================================

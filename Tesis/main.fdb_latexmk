@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex main"] 1796830978.88233 "main.aux" "main.bbl" "main" 1796830987.21832 0
-  "./sample.bib" 1796776835.56577 37339 d440bfe3e05c78368962bc45e6c91462 ""
+["bibtex main"] 1797280800.80292 "main.aux" "main.bbl" "main" 1797280808.53121 0
+  "./sample.bib" 1797280723.10718 37339 d440bfe3e05c78368962bc45e6c91462 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/unsrt.bst" 1292289607 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "main.aux" 1796830986.72157 27955 351647b2e6d01307b965a38af7f1fa24 "pdflatex"
+  "main.aux" 1797280807.94623 28781 26bda3c907d7fed20938b60249d2bb72 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796830979.06078 "/home/usuario/VSCode/diHiggs-Project/Tesis/main.tex" "main.pdf" "main" 1796830987.21856 0
-  "/home/usuario/VSCode/diHiggs-Project/Tesis/main.tex" 1796830970.94079 65376 4aec5338bbc24562c629a20d5668e7b4 ""
+["pdflatex"] 1797280800.99904 "/home/usuario/VSCode/diHiggs-Project/Tesis/main.tex" "main.pdf" "main" 1797280808.53149 0
+  "/home/usuario/VSCode/diHiggs-Project/Tesis/main.tex" 1797280793.0514 67767 5139e1d5e65833d89f5d25f0bd78c9ec ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecbx0500.tfm" 1136768653 3584 0913860e6fa2bdf78ecaf460b391112b ""
@@ -27,6 +27,8 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm1200.tfm" 1136768653 3584 f80ddd985bd00e29e9a6047ebd9d4781 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm1440.tfm" 1136768653 3584 3169d30142b88a27d4ab0e3468e963a2 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm1728.tfm" 1136768653 3584 3c76ccb63eda935a68ba65ba9da29f1a ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecss0900.tfm" 1136768653 3584 a2942197ec66aeb183eee81f827a1d92 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecss1000.tfm" 1136768653 3584 ab55608ad377891510479d34d90acc46 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecti0800.tfm" 1136768653 3072 828ba0ea87cf5b727c4bfd6367195ec2 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecti0900.tfm" 1136768653 3072 a603fa6d934ebc72197ed1c389943d86 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecti1000.tfm" 1136768653 3072 3bce340d4c075dffe6d4ec732b4c32fe ""
@@ -102,6 +104,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb" 1215737283 138258 6525c253f16cededa14c7fd0da7f67b2 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb" 1215737283 136101 f533469f523533d38317ab5729d00c8a ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb" 1215737283 131438 3aa300b3e40e5c8ba7b4e5c6cebc5dd6 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss0900.pfb" 1215737283 94648 b03e7f03878c9582819008e1f17e2327 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti0800.pfb" 1215737283 187625 f02a8c2c788e6490af6fc4f5ed857a0c ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti0900.pfb" 1215737283 183673 6df73819bb3e1246a6315a4913a2d331 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb" 1215737283 186554 e8f0fa8ca05e038f257a06405232745f ""
@@ -275,14 +278,13 @@
   "Images/Reco/MET100/2D-DeltaR_por_muestra.png" 1796709468 190401 d48ffd80389b35e3e071107b6595db04 ""
   "Images/Reco/MET100/DeltaR_distribution.png" 1796709468 299484 464afea0602b86cee5a06f6061c7152e ""
   "Images/Reco/MET100/InvariantMass_distribution.png" 1796709468 217105 96278588891f9d100fe426da0bdd59a7 ""
-  "Images/Reco/MET100/pT_and_IM_pairs.png" 1796709468 406638 83438319b09371a33a07f92416a188e7 ""
   "Images/Reco/MET100/pt_distribution.png" 1796709468 234685 b7c34d7f62e46071d4db60ffa6f47ed5 ""
   "Images/Reco/MET_distribution.png" 1796709468 204688 f2bd0e7857140f4d9815d85610aba182 ""
   "Images/Reco/cono-tau-trazas.pdf" 1796739023.14813 34766 678cbccf79fdadb1c3c3931a4db1d53d ""
-  "main.aux" 1796830986.72157 27955 351647b2e6d01307b965a38af7f1fa24 "pdflatex"
-  "main.bbl" 1796830979.05324 14836 f5fc2e82c0177d5c8c50ee4945b0c3e5 "bibtex main"
-  "main.out" 1796830986.72357 3351 bb50b105f0159480fbbd8588050d52f2 "pdflatex"
-  "main.tex" 1796830970.94079 65376 4aec5338bbc24562c629a20d5668e7b4 ""
+  "main.aux" 1797280807.94623 28781 26bda3c907d7fed20938b60249d2bb72 "pdflatex"
+  "main.bbl" 1797280800.99174 14836 f5fc2e82c0177d5c8c50ee4945b0c3e5 "bibtex main"
+  "main.out" 1797280807.95123 3369 d050e86b3fe99913681bc288785dff8f "pdflatex"
+  "main.tex" 1797280793.0514 67767 5139e1d5e65833d89f5d25f0bd78c9ec ""
   (generated)
   "main.aux"
   "main.fls"

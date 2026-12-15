@@ -37,7 +37,7 @@ Pre_eta_track = 2.5
 Delphes = "HL-LHC"
 Energy_label = "14TeV"
 BenchMark = "BM500"
-process = "gg-hh_pp-tth_pp-ttbar"
+process = "gg-hh_pp-tth"
 
 # Cross-sections and Branching Ratios
 
@@ -114,7 +114,7 @@ rutas = {
 #        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbar-had_Matched_4M/ROOTs/output_*_delphes_events.root",
 #                             xs=bg2_xs_had),                                                                                                             
 #     },
-}   
+}
 
 # ============================================================================
 # Data Loading
@@ -139,67 +139,91 @@ def _archivos(paths):
     return salida
 
 
-# NUEVO: la lectura de reco pasa de up.concatenate a up.iterate. up.concatenate abria
-#        todos los archivos del subproceso y armaba el array completo de una sola vez,
-#        asi que el pico de memoria era el de todas las branches de todos los archivos
-#        juntas. Con up.iterate el buffer de lectura queda acotado a step_size y los
-#        trozos se liberan en cuanto se concatenan.
+STEP_SIZE = "500 MB"     # tamanio del lote de lectura de up.iterate
+
+# NUEVO: la lectura pasa de up.concatenate a up.iterate Y el corte de MET se aplica
+#        DENTRO del loop de lotes.
 #
-#        Lo que up.iterate NO cambia: el array final sigue siendo el total de eventos,
-#        y en el instante del ak.concatenate conviven los trozos y el resultado. Por eso
-#        el `del` y el gc.collect(): sin eso la lista de trozos queda viva hasta el final
-#        de la funcion y el pico es el doble del array final.
+#        up.iterate por si solo acota el buffer de lectura, pero no lo que queda
+#        residente: si se concatenan todos los lotes, el array final sigue siendo el
+#        total de eventos generados. Cortando adentro, lo unico que sobrevive al loop
+#        son los eventos que pasan MET, o sea que el residente baja por el factor
+#        1/eficiencia del corte.
+#
+#        De los eventos generados se guardan solo dos cosas, las dos de un escalar por
+#        evento, que es lo que necesitan el plot de MET y el cutflow:
+#           met_gen[key] -> el MET de TODOS los eventos generados
+#           origen[key]  -> su indice de subproceso
+#        Con eso la columna "Generados" y la distribucion de MET salen igual que antes,
+#        sin tener que retener las branches de Jet y Track de los eventos descartados.
+def data_loader(rutas, MET_LowerBond=MET_LowerBond, step_size=STEP_SIZE):
+    """Lee cada subproceso por lotes, corta en MET y concatena los de una misma key.
 
-def load_reco(archivos, step_size="500 MB"):
-    """Lee las branches de reco por lotes y las concatena en un unico array."""
-    trozos = []
-    for batch in up.iterate([f"{a}:Delphes" for a in archivos], reco_keys,
-                            step_size=step_size):
-        trozos.append(batch)
-    r = ak.concatenate(trozos)
-    del trozos
-    gc.collect()
-    return r
-
-
-def data_loader(rutas):
-    """Lee cada subproceso una sola vez y concatena los de una misma key.
-
-    Devuelve, ademas de reco:
-      origen[key]     -> array de enteros, uno por evento, con el indice del subproceso
+    Devuelve:
+      reco[key]       -> branches de reco de los eventos que PASAN el corte de MET
+      met_gen[key]    -> MET de todos los eventos generados (uno por evento)
+      origen[key]     -> indice de subproceso de todos los eventos generados
+      orig_MET[key]   -> indice de subproceso de los eventos que pasan el corte
       subnombres[key] -> lista de nombres de subproceso, en el orden de ese indice
       xs_sub[key]     -> lista de secciones eficaces, en el mismo orden
     """
-    reco, origen, subnombres, xs_sub = {}, {}, {}, {}
+    reco, met_gen, origen, orig_MET, subnombres, xs_sub = {}, {}, {}, {}, {}, {}
 
     for k, subs in rutas.items():
 
         subnombres[k] = list(subs.keys())
         xs_sub[k]     = np.array([subs[n]["xs"] for n in subnombres[k]], dtype=float)
 
-        partes_reco, etiquetas = [], []
+        partes_reco, partes_met, etiq_gen, etiq_met = [], [], [], []
 
         for i, nombre in enumerate(subnombres[k]):
             archivos = _archivos(subs[nombre]["patron"])
-            r = load_reco(archivos)
-            partes_reco.append(r)
-            etiquetas.append(np.full(len(r), i, dtype=np.int16))
-            print(f"   {k} / {nombre}: {len(archivos)} archivos, {len(r):,} eventos, xs = {subs[nombre]['xs']:.1f} ab")
+            n_gen_sub, n_met_sub = 0, 0
 
-        reco[k]   = ak.concatenate(partes_reco)
-        origen[k] = np.concatenate(etiquetas)
+            for batch in up.iterate([f"{a}:Delphes" for a in archivos], reco_keys,
+                                    step_size=step_size):
+
+                # de los generados, solo el MET y la etiqueta de subproceso
+                partes_met.append(ak.to_packed(batch["MissingET.MET"]))
+                etiq_gen.append(np.full(len(batch), i, dtype=np.int16))
+                n_gen_sub += len(batch)
+
+                # las branches completas, solo de los que pasan el corte
+                #
+                # OJO: ak.to_packed no es opcional. batch[mascara] no copia los datos:
+                # devuelve una vista que se queda con los buffers del lote ENTERO y le
+                # agrega un indice. Sin empaquetar, cada trozo que se guarda arrastra
+                # tambien los eventos descartados y el corte no ahorra casi nada (medido:
+                # 13.0 MB contra 4.0 MB sobre el mismo lote). to_packed compacta los
+                # buffers y suelta lo que ya no se alcanza.
+                sel = ak.to_packed(batch[f.MET_trigger(batch, MET_LowerBond)])
+                partes_reco.append(sel)
+                etiq_met.append(np.full(len(sel), i, dtype=np.int16))
+                n_met_sub += len(sel)
+
+                del sel
+
+            gc.collect()
+            acc = 100 * n_met_sub / n_gen_sub if n_gen_sub else 0.0
+            print(f"   {k} / {nombre}: {len(archivos)} archivos, {n_gen_sub:,} eventos generados, "
+                  f"{n_met_sub:,} pasan MET ({acc:.2f}%), xs = {subs[nombre]['xs']:.1f} ab")
+
+        reco[k]     = ak.concatenate(partes_reco)
+        met_gen[k]  = ak.concatenate(partes_met)
+        origen[k]   = np.concatenate(etiq_gen)
+        orig_MET[k] = np.concatenate(etiq_met)
 
         # NUEVO: libero las partes por subproceso en cuanto la key quedo armada. Antes
         #        quedaban vivas hasta el final del loop, de modo que el array de la key
         #        y sus partes ocupaban memoria a la vez.
-        del partes_reco, etiquetas
+        del partes_reco, partes_met, etiq_gen, etiq_met
         gc.collect()
 
-        print(f"{k}: {len(reco[k]):,} eventos en total")
+        print(f"{k}: {len(origen[k]):,} eventos generados, {len(reco[k]):,} pasan MET")
 
-    return reco, origen, subnombres, xs_sub
+    return reco, met_gen, origen, orig_MET, subnombres, xs_sub
 
-all_data, origen, subnombres, xs_sub = data_loader(rutas)
+all_data, MET_data, origen, orig_MET, subnombres, xs_sub = data_loader(rutas)
 
 # Peso crudo por subproceso: xs_s / N_s(generados). Es lo que hace que la mezcla entre
 # subprocesos sea la de las secciones eficaces y no la de cuantos eventos se generaron.
@@ -258,7 +282,9 @@ os.makedirs(Global_folder_path, exist_ok=True)
 
 print('Plotting MET Distribution')
 
-MET_data = {key: all_data[key]["MissingET.MET"] for key in all_data}
+# NUEVO: MET_data ya viene del loader, con el MET de TODOS los eventos generados.
+#        all_data ahora trae solo los que pasan el corte, asi que sacarlo de ahi
+#        dibujaria la distribucion recortada en 100 GeV.
 
 lim_inf, lim_sup, p_debajo, p_dentro, p_encima = f.calculo_rangos(0,400, list(MET_data.values()))
 
@@ -329,18 +355,28 @@ Data_text_ID_tracks = ("BenchMark: " f"{BenchMark}" "\n"
 os.makedirs(SubFolder_Jets, exist_ok=True)
 os.makedirs(SubFolder_Tracks, exist_ok=True)
 
-def build_objects(data, origen, MET_LowerBond, Pre_PT_jet, Pre_eta_jet,
+# NUEVO: orig_MET ya lo devuelve el loader, porque el corte se aplica alla. El corte
+#        que vuelve a hacer f.Selected_data es idempotente (los eventos que entran ya
+#        tienen MET > MET_LowerBond, asi que pasan todos) y por eso su mascara se
+#        descarta. El assert deja constancia de que eso efectivamente es asi.
+def build_objects(data, MET_LowerBond, Pre_PT_jet, Pre_eta_jet,
                   Pre_PT_track, Pre_eta_track):
-    jets, tracks, orig_MET = {}, {}, {}
+    jets, tracks = {}, {}
     for key, d in data.items():
         jets[key], tracks[key], MET_mask = f.Selected_data(
             d, MET_LowerBond, Pre_PT_jet, Pre_eta_jet, Pre_PT_track, Pre_eta_track)
-        orig_MET[key] = origen[key][MET_mask]   # el indice de subproceso sigue al mismo corte
-    return jets, tracks, orig_MET
+        assert ak.all(MET_mask), f"{key}: el corte de MET del loader no fue idempotente"
+    return jets, tracks
 
-jets, tracks, orig_MET = build_objects(all_data, origen, MET_LowerBond,
-                                       Pre_PT_jet, Pre_eta_jet,
-                                       Pre_PT_track, Pre_eta_track)
+jets, tracks = build_objects(all_data, MET_LowerBond,
+                             Pre_PT_jet, Pre_eta_jet,
+                             Pre_PT_track, Pre_eta_track)
+
+# NUEVO: las branches crudas no se usan mas. De aca en adelante todo sale de jets,
+#        tracks, MET_data y origen, asi que soltarlas libera la copia mas grande del
+#        script (12 branches jagged sobre todos los eventos que pasaron MET).
+del all_data
+gc.collect()
 
 
 # En este punto, los Jets y Tracks están formados por información de nivel
@@ -1083,8 +1119,10 @@ lineas.append(f"{'Muestra':<18} {'Generados':>10} {'Pasan MET':>10} {'Acept. MET
               f"{'Ev. doble tag':>14} {'% doble':>8}")
 lineas.append("-" * 112)
 
-for key in all_data:
-    n_gen = len(all_data[key])
+# NUEVO: n_gen sale de origen, que tiene una entrada por evento GENERADO. Antes salia
+#        de all_data, que ahora trae solo los que pasan MET (y ademas ya se libero).
+for key in origen:
+    n_gen = len(origen[key])
     n_met = len(jets[key])
     n_sel = len(Selection_dictionary[key]["taus"])
 
