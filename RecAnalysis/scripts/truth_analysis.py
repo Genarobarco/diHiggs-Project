@@ -112,15 +112,17 @@ fig, axes = plt.subplots(1, 2, figsize=(14, 6))
 # axes[0].hist(E_d, bins=50, range=(0, 500), histtype="step", linewidth=2)
 axes[0].hist(E_ta, bins=50, range=(0, 500), histtype="step", linewidth=2)
 axes[0].set_xlabel(r"$E$ [GeV]")
+axes[0].set_ylabel(r"$\tau$'s hijos de un Higgs")
 
 axes[1].hist(l, bins=50, range=(0, 15), histtype="step", linewidth=2)
 axes[1].axvline(87.03e-3, color="k", ls="--", lw=1.2, label=r"$c\tau_\tau$")
 axes[1].set_xlabel(r"$L$ [mm]")
+axes[0].set_ylabel(r"Hijas de $\tau$")
 axes[1].legend()
 
 
 for ax in axes:
-    ax.set_ylabel("Hijas por bin")
+    
 #    ax.set_yscale('log')
     ax.grid(alpha=0.3)
 
