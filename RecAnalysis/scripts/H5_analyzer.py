@@ -44,6 +44,17 @@ N_EPOCH = "049"
 GNN_WP = 0.15
 GNN_CUT = None
 
+
+# Cross Sections
+
+xs_LQs_MET100       =    1.9         # fb
+xs_ttbar_MET100     =    57320.54    # fb
+
+xs_ttbar_had_MET100 =    3296.42     # fb
+xs_ttbar_slp_MET100 =    40645.86    # fb
+xs_ttbar_lep_MET100 =    13370.26    # fb 
+
+
 # ----------------------------------------------------------------------------
 # Muestras: cada una es una LISTA de archivos que se concatenan para sumar
 # estadistica. Hacen falta dos h5 por archivo:
@@ -67,7 +78,7 @@ GNN_CUT = None
 rutas = {
     "LQ - gg > hhj": dict(
         color="tab:blue",
-        peso=1.0,
+        peso=xs_LQs_MET100,
         linestyle="-",
         archivos=[
             dict(test=TEST_DIR / "pp_output_test_signal.h5",
@@ -79,7 +90,7 @@ rutas = {
 
     "BG - pp > tthj": dict(
         color="tab:red",
-        peso=1.0,
+        peso=xs_ttbar_MET100,
         linestyle="-",
         archivos=[
             dict(test=TEST_DIR / "pp_output_test_background.h5",
@@ -89,7 +100,7 @@ rutas = {
 
     "had": dict(
         color="tab:red",
-        peso=1.0,
+        peso=xs_ttbar_had_MET100,
         linestyle=(0, (6, 2)),
         archivos=[
             dict(test=TEST_DIR / "pp_output_rest_had.h5",
@@ -99,7 +110,7 @@ rutas = {
 
     "semilep": dict(
         color="tab:red",
-        peso=1.0,
+        peso=xs_ttbar_slp_MET100,
         linestyle=(0, (1, 1.5)),
         archivos=[
             dict(test=TEST_DIR / "pp_output_rest_semilep.h5",
@@ -109,7 +120,7 @@ rutas = {
 
     "lep": dict(
         color="tab:red",
-        peso=1.0,
+        peso=xs_ttbar_lep_MET100,
         linestyle=(0, (5, 1.5, 1, 1.5)),
         archivos=[
             dict(test=TEST_DIR / "pp_output_rest_lep.h5",
