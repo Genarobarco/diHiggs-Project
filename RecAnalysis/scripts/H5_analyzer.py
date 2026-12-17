@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 from matplotlib.ticker import MultipleLocator, FuncFormatter
 from matplotlib.colors import LogNorm
-import RecAnalysis.scripts.OGs.Functions_OG as f
+import Functions as f
 
 vec.register_awkward()
 
@@ -29,13 +29,13 @@ Pre_PT_track = 0      # GeV
 Pre_eta_track = 2.5
 
 Delphes = "HL-LHC"
-Energy_label = "14 TeV"
-BenchMark = "TrainingV08_KGC_XsOrd_METeff"
-process = "KG - WP15"
+Energy_label = "14TeV"
+BenchMark = "TrainingV08_ttbar_KGC_XsOrd_METeff"
+process = "K"
 
 # --- Archivos de test (entrada de salt test) y salidas del clasificador (salida de salt test)
-TEST_DIR = Path("/mnt/R5/gbarco/TrainingV08_KGC_XsOrd_METeff")
-CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_KG_XsOrd_MET_20261209-T175846/ckpts/")
+TEST_DIR = Path("/mnt/R5/gbarco/TrainingV08_ttbar_KGC_XsOrd_METeff")
+CKPT_DIR = Path("/home/gbarco/DiHiggsProject/OutTrainings/GN2Tracks_K_ttbar_MET100_20261217-T090654/ckpts/")
 N_EPOCH = "049"
 
 # --- Corte en el clasificador: D = log(p_tau / p_qcd)
