@@ -57,11 +57,18 @@ GNN_CUT = None
 # El corte del clasificador y la normalizacion se aplican sobre la muestra YA
 # concatenada, asi que las curvas solida y punteada de cada muestra comparten
 # denominador: el total de eventos de esa muestra antes del clasificador.
+#
+# peso      : factor propio de cada proceso. Cada curva se escala SOLO por el suyo;
+#             los procesos NO se suman entre si. Arrancan todos en 1.0.
+# linestyle : el tipo de linea identifica al proceso. Como los subprocesos de fondo
+#             comparten color, la linea es lo unico que los distingue.
 # ----------------------------------------------------------------------------
 
 rutas = {
     "LQ - gg > hhj": dict(
         color="tab:blue",
+        peso=1.0,
+        linestyle="-",
         archivos=[
             dict(test=TEST_DIR / "pp_output_test_signal.h5",
                  pred=CKPT_DIR / "epoch=049-val_loss=0.00000__test_signal.h5"),
@@ -72,6 +79,8 @@ rutas = {
 
     "BG - pp > tthj": dict(
         color="tab:red",
+        peso=1.0,
+        linestyle="-",
         archivos=[
             dict(test=TEST_DIR / "pp_output_test_background.h5",
                  pred=CKPT_DIR / "epoch=049-val_loss=0.00000__test_background.h5"),
@@ -80,6 +89,8 @@ rutas = {
 
     "had": dict(
         color="tab:red",
+        peso=1.0,
+        linestyle=(0, (6, 2)),
         archivos=[
             dict(test=TEST_DIR / "pp_output_rest_had.h5",
                  pred=CKPT_DIR / "epoch=049-val_loss=0.00000__test_had.h5"),
@@ -88,6 +99,8 @@ rutas = {
 
     "semilep": dict(
         color="tab:red",
+        peso=1.0,
+        linestyle=(0, (1, 1.5)),
         archivos=[
             dict(test=TEST_DIR / "pp_output_rest_semilep.h5",
                  pred=CKPT_DIR / "epoch=049-val_loss=0.00000__test_semilep.h5"),
@@ -96,6 +109,8 @@ rutas = {
 
     "lep": dict(
         color="tab:red",
+        peso=1.0,
+        linestyle=(0, (5, 1.5, 1, 1.5)),
         archivos=[
             dict(test=TEST_DIR / "pp_output_rest_lep.h5",
                  pred=CKPT_DIR / "epoch=049-val_loss=0.00000__test_lep.h5"),
@@ -105,6 +120,9 @@ rutas = {
 
 # cual de las entradas es la señal: define el working point
 SIGNAL_KEY = "LQ - gg > hhj"
+
+# el fondo completo, el unico que sale de test_background.h5: es el que va a los 2D
+BKG_TOTAL_KEY = "BG - pp > tthj"
 
 # ============================================================================
 # Data Loading
@@ -207,15 +225,22 @@ GNN_cut = GNN_CUT if GNN_CUT is not None else float(np.quantile(D[SIGNAL_KEY], 1
 print(f"Corte GNN: D > {GNN_cut:.3f}")
 
 # 3) Las 4 muestras a comparar: cada una antes y después del clasificador
-all_data, style, n_test = {}, {}, {}
+all_data, style, n_test, W = {}, {}, {}, {}
 for name, cfg in rutas.items():
     passed = D[name] > GNN_cut
     all_data[name] = test_data[name]
     all_data[f"{name} (GNN)"] = test_data[name][passed]
-    style[name] = dict(color=cfg["color"], linestyle="-")
-    style[f"{name} (GNN)"] = dict(color=cfg["color"], linestyle="--")
+
+    # El tipo de linea ahora identifica al PROCESO, porque los subprocesos de fondo
+    # comparten color y era lo unico que los separaba. El pre/post-GNN pasa a
+    # distinguirse por transparencia: la curva post-GNN es la misma linea, mas tenue.
+    style[name] = dict(color=cfg["color"], linestyle=cfg["linestyle"], alpha=1.0)
+    style[f"{name} (GNN)"] = dict(color=cfg["color"], linestyle=cfg["linestyle"], alpha=0.45)
+
+    W[name] = W[f"{name} (GNN)"] = float(cfg["peso"])
     n_test[name] = n_test[f"{name} (GNN)"] = len(test_data[name])
-    print(f"  {name}: {len(passed):,} eventos de test -> {passed.sum():,} pasan la GNN ({passed.mean():.1%})")
+    print(f"  {name}: {len(passed):,} eventos de test -> {passed.sum():,} pasan la GNN "
+          f"({passed.mean():.1%}), peso {W[name]:g}")
 
 wp_tag = f"GNN_WP{int(round(GNN_WP * 100))}" if GNN_CUT is None else f"GNN_D{GNN_cut:.2f}"
 data_to_analyse = f"{Delphes}_{Energy_label}_{BenchMark}_{process}_{wp_tag}"
@@ -294,9 +319,31 @@ N_tracks_base = {key: int(ak.sum(ak.num(tracks[base_of(key)], axis=1))) for key 
 N_events_base = {key: len(jets[base_of(key)]) for key in jets}
 
 
-def peso(n, denom):
-    """Array de pesos 1/denom, del largo de los datos."""
-    return np.full(n, 1.0 / denom) if denom else np.zeros(n)
+# Los 2D van solo con la señal y el fondo COMPLETO (el de test_background.h5). Los
+# subprocesos quedan afuera: un hist2d por subproceso no se puede comparar contra los
+# otros y llenaria la figura de paneles.
+KEYS_2D = [key for key in all_data if base_of(key) in (SIGNAL_KEY, BKG_TOTAL_KEY)]
+
+
+def peso(n, denom, key):
+    """Array de pesos W[key]/denom, del largo de los datos.
+
+    denom es siempre el de la muestra PRE-GNN, asi que la curva post-GNN cae segun
+    la eficiencia del clasificador en vez de reescalarse a la misma altura. Encima
+    de eso, cada proceso se escala por su propio peso y NADA se suma entre procesos:
+    cada curva vive por separado.
+
+    Con todos los pesos en 1.0 esto da exactamente lo mismo que la version anterior.
+    """
+    if not denom:
+        return np.zeros(n)
+    return np.full(n, W[key] / denom)
+
+
+def etiqueta(key):
+    """Agrega el peso a la leyenda cuando no es 1, para no perder de vista que se aplico."""
+    w = W[key]
+    return key if w == 1.0 else f"{key}  [x{w:g}]"
 
 
 # ============================================================================
@@ -336,19 +383,19 @@ fig, axes = plt.subplots(1, 3, figsize=(18,6), sharey=True)
 
 
 for i, (key, pt) in enumerate(pt_data.items()):
-        axes[0].hist(pt, range=(lim_inf_pt, lim_sup_pt), **kw, **style[key], label=f"{key}-Tracks",
-                     weights=peso(len(pt), N_tracks_base[key]))
+        axes[0].hist(pt, range=(lim_inf_pt, lim_sup_pt), **kw, **style[key], label=f"{etiqueta(key)}-Tracks",
+                     weights=peso(len(pt), N_tracks_base[key], key))
 
 for j, (key, eta) in enumerate(eta_data.items()):
-        axes[1].hist(eta, range=(lim_inf_eta, lim_sup_eta), **kw, **style[key], label=f"{key}-Tracks",
-                     weights=peso(len(eta), N_tracks_base[key]))
+        axes[1].hist(eta, range=(lim_inf_eta, lim_sup_eta), **kw, **style[key], label=f"{etiqueta(key)}-Tracks",
+                     weights=peso(len(eta), N_tracks_base[key], key))
 
 for k, (key, phi) in enumerate(phi_data.items()):
-        axes[2].hist(phi, range=(lim_inf_phi, lim_sup_phi), **kw, **style[key], label=f"{key}-Tracks",
-                     weights=peso(len(phi), N_tracks_base[key]))
+        axes[2].hist(phi, range=(lim_inf_phi, lim_sup_phi), **kw, **style[key], label=f"{etiqueta(key)}-Tracks",
+                     weights=peso(len(phi), N_tracks_base[key], key))
 
 axes[0].text(0.98, 0.97,texto_pt,transform=axes[0].transAxes,ha="right",va="top",bbox=dict(facecolor="white", alpha=0.85))
-axes[0].set_ylabel("Fracción de tracks (pre-GNN)")
+axes[0].set_ylabel("Fracción de tracks (pre-GNN) × peso")
 axes[0].set_xlabel("pT [GeV]")
 axes[0].legend(loc = 'center right')
 
@@ -380,7 +427,8 @@ plt.close()
 print('Plotting 2D Distributions tracks eta and phi')
 
 
-list_keys = list(all_data.keys())
+# solo señal y fondo completo: los subprocesos no van a los 2D
+list_keys = KEYS_2D
 rango = [[-4, 4], [-4, 4]]
 
 fig, axes = plt.subplots(1, len(list_keys), figsize=(5.5*len(list_keys), 6),
@@ -430,15 +478,15 @@ axes[0].text(0.98, 0.97,texto0,transform=axes[0].transAxes,ha="right",va="top",b
 axes[1].text(0.98, 0.97,texto1,transform=axes[1].transAxes,ha="right",va="top",bbox=dict(facecolor="white", alpha=0.85))
 
 for i, (key, d0) in enumerate(d0_data.items()):
-        axes[0].hist(d0, range=(lim_inf_d0, lim_sup_d0), **kw, **style[key], label=f"{key}",
-                     weights=peso(len(d0), N_tracks_base[key]))
+        axes[0].hist(d0, range=(lim_inf_d0, lim_sup_d0), **kw, **style[key], label=etiqueta(key),
+                     weights=peso(len(d0), N_tracks_base[key], key))
 
 for j, (key, dz) in enumerate(dz_data.items()):
-        axes[1].hist(dz, range=(lim_inf_dz, lim_sup_dz), **kw, **style[key], label=f"{key}",
-                     weights=peso(len(dz), N_tracks_base[key]))
+        axes[1].hist(dz, range=(lim_inf_dz, lim_sup_dz), **kw, **style[key], label=etiqueta(key),
+                     weights=peso(len(dz), N_tracks_base[key], key))
 
 axes[0].set_xlabel(r"$d_0$ [mm]")
-axes[0].set_ylabel("Fracción de tracks (pre-GNN)")
+axes[0].set_ylabel("Fracción de tracks (pre-GNN) × peso")
 axes[0].set_yscale('log')
 axes[0].set_title('Transverse displacement (d0)')
 
@@ -478,10 +526,10 @@ plt.text(0.98, 0.8, Data_text_ID_tracks, transform=plt.gca().transAxes,
 # normalizado por los eventos pre-GNN: la curva post-GNN cae segun la eficiencia
 for i, (key, ntrk) in enumerate(ntrk_data.items()):
         plt.hist(ntrk, bins=200, range=(lim_inf_ntrk, lim_sup_ntrk), histtype="step", linewidth=2,
-                 **style[key], label=f"{key}", weights=peso(len(ntrk), N_events_base[key]))
+                 **style[key], label=etiqueta(key), weights=peso(len(ntrk), N_events_base[key], key))
 
 plt.xlabel(r"Number of Tracks")
-plt.ylabel("Fracción de eventos (pre-GNN)")
+plt.ylabel("Fracción de eventos (pre-GNN) × peso")
 plt.grid()
 plt.legend(loc = 'upper left')
 
@@ -623,18 +671,18 @@ axes[0].text(0.98, 0.97, Data_text_ID_jets, transform=axes[0].transAxes,
 
 for key, arr in NTaus.items():
     a = ak.to_numpy(arr)
-    axes[0].hist(a, range=(lim_inf_Ntaus, lim_sup_Ntaus), **kw, **style[key], label=key,
-                 weights=peso(len(a), N_events_base[key]))
+    axes[0].hist(a, range=(lim_inf_Ntaus, lim_sup_Ntaus), **kw, **style[key], label=etiqueta(key),
+                 weights=peso(len(a), N_events_base[key], key))
 
 axes[0].set_xlabel(r"Number of Taus per event")
-axes[0].set_ylabel("Fracción de eventos (pre-GNN)")
+axes[0].set_ylabel("Fracción de eventos (pre-GNN) × peso")
 axes[0].legend(loc = "center right")
 axes[0].grid(alpha=0.3)
 
 for key, arr in NBjets.items():
     a = ak.to_numpy(arr)
-    axes[1].hist(a, range=(lim_inf_Nbjets, lim_sup_Nbjets), **kw, **style[key], label=key,
-                 weights=peso(len(a), N_events_base[key]))
+    axes[1].hist(a, range=(lim_inf_Nbjets, lim_sup_Nbjets), **kw, **style[key], label=etiqueta(key),
+                 weights=peso(len(a), N_events_base[key], key))
 axes[1].set_xlabel(r"Number of b-jets per event")
 axes[1].legend(loc = "center right")
 axes[1].grid(alpha=0.3)
@@ -673,7 +721,7 @@ kw = dict(bins=50, range=(0,500), histtype="step", linewidth=2)
 fig, axes = plt.subplots(1, len(Observables.keys()), figsize=(5.5*ncols,5), sharey=True, squeeze=False)
 axes = axes[0]
 for i, (key) in enumerate(Selection_dictionary.keys()):
-        w = peso(len(tau1_pt_data[key]), N_sel_base[key])
+        w = peso(len(tau1_pt_data[key]), N_sel_base[key], key)
         axes[i].hist(tau1_pt_data[key], **kw, weights=w, label=labels[0])
         axes[i].hist(tau2_pt_data[key], **kw, weights=w, label=labels[1])
         axes[i].hist(bjet1_pt_data[key], **kw, weights=w, label=labels[2])
@@ -687,7 +735,7 @@ for i, (key) in enumerate(Selection_dictionary.keys()):
 
 axes[0].text(0.98, 0.8, Data_text_ID_jets, transform=axes[0].transAxes,
         ha="right", va="top", fontsize=10, family="DejaVu Serif")
-axes[0].set_ylabel("Fracción de eventos (pre-GNN)")
+axes[0].set_ylabel("Fracción de eventos (pre-GNN) × peso")
 
 plt.tight_layout()
 plt.savefig(f"{SubFolder_Jets}/pt_distribution.png", dpi=300)
@@ -716,7 +764,7 @@ for r, (k_tt, k_bb, (lo, hi), nbins, xlabel, lab_tt, lab_bb) in enumerate(filas)
 
         a_tt = ak.to_numpy(Observables[key][k_tt])
         a_bb = ak.to_numpy(Observables[key][k_bb])
-        w = peso(len(a_tt), N_sel_base[key])
+        w = peso(len(a_tt), N_sel_base[key], key)
 
         kw = dict(bins=nbins, range=(li, ls), histtype="step", linewidth=2, weights=w)
         ax.hist(a_tt, label=lab_tt, **kw)
@@ -735,8 +783,8 @@ for r, (k_tt, k_bb, (lo, hi), nbins, xlabel, lab_tt, lab_bb) in enumerate(filas)
         if r == 0:
             ax.set_title(fr'{key}')
 
-axes[0, 0].set_ylabel("Fracción de eventos (pre-GNN)")
-axes[1, 0].set_ylabel("Fracción de eventos (pre-GNN)")
+axes[0, 0].set_ylabel("Fracción de eventos (pre-GNN) × peso")
+axes[1, 0].set_ylabel("Fracción de eventos (pre-GNN) × peso")
 
 axes[0, 0].text(0.98, 0.80, Data_text_ID_jets, transform=axes[0, 0].transAxes, ha="right", va="top",
          fontsize=9, family="DejaVu Serif")
@@ -758,11 +806,11 @@ for ax, (k, xlabel, (lo, hi)) in zip(axes, [
         ("m_bb", r"$M(b\bar{b})$ [GeV]", (15, 500))]):
     for key in Observables:
         a = ak.to_numpy(Observables[key][k])
-        ax.hist(a, bins=30, range=(lo, hi), weights=peso(len(a), N_sel_base[key]),
+        ax.hist(a, bins=30, range=(lo, hi), weights=peso(len(a), N_sel_base[key], key),
                 histtype="step", linewidth=2, **style[key],
-                label=f"{key} (N = {len(a)})")
+                label=f"{etiqueta(key)} (N = {len(a)})")
     ax.set_xlabel(xlabel)
-    ax.set_ylabel("Fracción de eventos (pre-GNN)")
+    ax.set_ylabel("Fracción de eventos (pre-GNN) × peso")
     ax.grid(alpha=0.3)
     ax.legend(fontsize=9)
 axes[1].text(0.98, 0.70, Data_text_ID_jets, transform=axes[1].transAxes,
@@ -796,10 +844,10 @@ plt.text(0.98, 0.98,texto_Higgs,transform=plt.gca().transAxes,ha="right",va="top
 for key, arr in Higgs_mass.items():
     a = ak.to_numpy(arr)
     plt.hist(a, bins=40, range=(lim_inf_mhh, lim_sup_mhh), histtype="step", linewidth=2,
-             **style[key], label=fr'{key}', weights=peso(len(a), N_sel_base[key]))
+             **style[key], label=etiqueta(key), weights=peso(len(a), N_sel_base[key], key))
 
 plt.xlabel(r"$M$ [GeV]")
-plt.ylabel("Fracción de eventos (pre-GNN)")
+plt.ylabel("Fracción de eventos (pre-GNN) × peso")
 plt.legend()
 plt.grid(alpha=0.3)
 
@@ -828,17 +876,17 @@ ax2.text(0.98, 0.80, Data_text_ID_jets, transform=ax2.transAxes,
 kw = dict(bins=50,range=(0,6),histtype="step", linewidth=2)
 
 for key, arr in DeltaR_TT.items():
-    ax1.hist(arr, **kw, **style[key], label=fr"{key}",
-             weights=peso(len(arr), N_sel_base[key]))
+    ax1.hist(arr, **kw, **style[key], label=etiqueta(key),
+             weights=peso(len(arr), N_sel_base[key], key))
 
 ax1.set_xlabel(r"$\Delta R(\tau_{\text{vis}},\tau_{\text{vis}})$", fontsize=14)
-ax1.set_ylabel("Fracción de eventos (pre-GNN)", fontsize=14)
+ax1.set_ylabel("Fracción de eventos (pre-GNN) × peso", fontsize=14)
 ax1.grid(alpha=0.3)
 ax1.legend(fontsize=10)
 
 for key, arr in DeltaR_BB.items():
-    ax2.hist(arr, **kw, **style[key], label=fr"{key}",
-             weights=peso(len(arr), N_sel_base[key]))
+    ax2.hist(arr, **kw, **style[key], label=etiqueta(key),
+             weights=peso(len(arr), N_sel_base[key], key))
 
 ax2.set_xlabel(r"$\Delta R(b,\bar{b})$", fontsize=14)
 ax2.grid(alpha=0.3)
@@ -853,7 +901,8 @@ plt.close()
 # 2D Analysis tau-tau and b-b
 # ============================================================================
 
-list_keys = list(DeltaR_TT.keys())
+# solo señal y fondo completo: los subprocesos no van a los 2D
+list_keys = [k for k in KEYS_2D if k in DeltaR_TT]
 rango = [[0, 6], [0, 6]]
 norm  = LogNorm(vmin=1, vmax=50)
 
@@ -955,10 +1004,10 @@ plt.text(0.98, 0.98,texto_Higgs,transform=plt.gca().transAxes,ha="right",va="top
 for key, arr in DR_of_Higgses.items():
     a = ak.to_numpy(arr)
     plt.hist(a, bins=40, range=(lim_inf_dRhh, lim_sup_dRhh), histtype="step", linewidth=2,
-             **style[key], label=fr'{key}', weights=peso(len(a), N_sel_base[key]))
+             **style[key], label=etiqueta(key), weights=peso(len(a), N_sel_base[key], key))
 
 plt.xlabel(r"$\Delta R(h_{\tau \tau}, h_{bb})$")
-plt.ylabel("Fracción de eventos (pre-GNN)")
+plt.ylabel("Fracción de eventos (pre-GNN) × peso")
 plt.legend()
 plt.grid(alpha=0.3)
 
