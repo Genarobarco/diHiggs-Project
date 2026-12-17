@@ -24,12 +24,22 @@ rutas = {
 
 truth_keys = ["Particle.PID", "Particle.Status", "Particle.D1", "Particle.D2", "Particle.M1", "Particle.M2",
               "Particle.Px", "Particle.Py", "Particle.Pz", "Particle.E",
-              "Particle.X", "Particle.Y", "Particle.Z"]
+              "Particle.X", "Particle.Y", "Particle.Z", 'GenMissingET.MET']
 
-def load_truth_taus(path, step_size="500 MB"):
-    trozos = []
+MET_cut = 100      # GeV
+
+def load_truth(path, MET_cut, step_size="500 MB"):
+    """Devuelve las particulas truth y el MET de generacion de los eventos
+    que superan MET_cut."""
+    trozos, mets = [], []
+
     for batch in up.iterate(f"{path}:Delphes", truth_keys, step_size=step_size):
-        trozos.append(ak.zip({
+
+        met = ak.flatten(batch['GenMissingET.MET'])    # 1 entrada por evento
+        m   = met > MET_cut
+        batch, met = batch[m], met[m]
+
+        trozos.append(ak.to_packed(ak.zip({
             "px":  batch["Particle.Px"],
             "py":  batch["Particle.Py"],
             "pz":  batch["Particle.Pz"],
@@ -43,10 +53,28 @@ def load_truth_taus(path, step_size="500 MB"):
             "vx":  batch["Particle.X"],
             "vy":  batch["Particle.Y"],
             "vz":  batch["Particle.Z"],
-        }, with_name="Momentum4D"))
-    return ak.concatenate(trozos)
+        }, with_name="Momentum4D")))
+        mets.append(ak.to_packed(met))
 
-signal_truth = load_truth_taus(rutas['signal'], step_size="500 MB")
+    return ak.concatenate(trozos), ak.concatenate(mets)
+
+
+signal_truth, met_gen = load_truth(rutas['signal'], MET_cut)
+
+# Plot de MET de Generación
+
+met = ak.to_numpy(met_gen)
+
+plt.figure(figsize=(8, 6))
+plt.hist(met, bins=100, range=(MET_cut, 500), histtype="step", linewidth=2)
+plt.axvline(MET_cut, color="k", ls="--", lw=1.2, label=f"corte {MET_cut} GeV")
+plt.xlabel(r"$E_T^{miss}$ (generación) [GeV]")
+plt.ylabel("Eventos por bin")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.tight_layout()
+plt.savefig(f'{carpeta_truth}/GenerationMET.png', dpi = 300)
+plt.close()
 
 # Tomo las partículas hijas de un tau, que no son taus ni fotones:
 
@@ -81,14 +109,15 @@ l = np.sqrt(vx**2 + vy**2 + vz**2)
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 6))
 
-axes[0].hist(l, bins=50, range=(0, 5), histtype="step", linewidth=2)
-axes[0].axvline(87.03e-3, color="k", ls="--", lw=1.2, label=r"$c\tau_\tau$")
-axes[0].set_xlabel(r"$L$ [mm]")
-axes[0].legend()
+# axes[0].hist(E_d, bins=50, range=(0, 500), histtype="step", linewidth=2)
+axes[0].hist(E_ta, bins=50, range=(0, 500), histtype="step", linewidth=2)
+axes[0].set_xlabel(r"$E$ [GeV]")
 
-# axes[1].hist(E_d, bins=50, range=(0, 500), histtype="step", linewidth=2)
-axes[1].hist(E_ta, bins=50, range=(0, 500), histtype="step", linewidth=2)
-axes[1].set_xlabel(r"$E$ [GeV]")
+axes[1].hist(l, bins=50, range=(0, 5), histtype="step", linewidth=2)
+axes[1].axvline(87.03e-3, color="k", ls="--", lw=1.2, label=r"$c\tau_\tau$")
+axes[1].set_xlabel(r"$L$ [mm]")
+axes[1].legend()
+
 
 for ax in axes:
     ax.set_ylabel("Hijas por bin")
@@ -96,5 +125,5 @@ for ax in axes:
     ax.grid(alpha=0.3)
 
 plt.tight_layout()
-plt.savefig('vuelo_tau.png', dpi = 300)
+plt.savefig(f'{carpeta_truth}/TauFlight.png', dpi = 300)
 plt.close()
