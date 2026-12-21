@@ -68,8 +68,10 @@ bg2_xs_sl = 226.4 * 1e6              # ab (W decays to u d s c b and e u ta)
 bg2_xs_lep = 55.76 * 1e6             # ab (W decays to e u ta)
 
 bg3_xs_semilep_NoTau = 150.93 * 1e6  # ab (W decays to u d s c b and  e u)
-bg3_xs_lep_NoTau = 24.78 * 1e6       # ab (W decays to e u)                                                                                                                                                                                                                                                                                                                               
-                                                                                                                                                                                                                                                                                                                                                                                
+bg3_xs_lep_NoTau = 24.78 * 1e6       # ab (W decays to e u) 
+
+
+                               
 # Paths 
 # Estructura de dos niveles:                                                                                                                                                                            
 #   rutas = { "nombre de la muestra": { "subproceso": dict(patron=..., xs=...), ... } } 
