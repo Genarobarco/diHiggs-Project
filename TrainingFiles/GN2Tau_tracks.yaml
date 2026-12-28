@@ -97,16 +97,22 @@ data:
     - Phi
     - DZ
     - D0
-    # - Charge
+    - Charge
     
     Electron:
     - PT
     - Eta
     - Phi
+    - D0
+    - DZ
+    - Charge
     - IsolationVar
 
     Muon:
     - PT
     - Eta
     - Phi
+    - D0
+    - DZ
+    - Charge
     - IsolationVar
