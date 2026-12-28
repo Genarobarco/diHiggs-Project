@@ -1,22 +1,35 @@
 #!/usr/bin/env python3
 """
-make_salt_h5.py  (versión unificada: varias rutas de señal + varios fondos)
+h5_spliter.py  (varias rutas de señal + varios fondos, con TODAS las tablas del dumper)
 
-Toma los .h5 de señal y de fondo generados por h5_dumper.py (cada uno con los
-datasets de Tracks y de Jets) y arma:
+Toma los .h5 de señal y de fondo generados por h5_dumper.py y arma los archivos
+para Salt. Se guardan TODAS las tablas que haya en los .h5 de entrada (tracks,
+leptones, Jets de Delphes, ...), en todos los archivos de salida:
 
-  pp_output_train.h5            -> tracks + label          (sin Jets)
-  pp_output_val.h5              -> tracks + label          (sin Jets)
-  pp_output_test_signal.h5      -> tracks + label + Jets + process
-  pp_output_test_background.h5  -> tracks + label + Jets + process
-  norm_dict.yaml, class_dict.yaml  (calculados solo con train)
-  pp_output_rest_signal.h5      -> eventos de señal que NO se usaron (mismo formato que test)
+  pp_output_train.h5            -> label + todas las tablas
+  pp_output_val.h5              -> label + todas las tablas
+  pp_output_test_signal.h5      -> label + todas las tablas + process
+  pp_output_test_background.h5  -> label + todas las tablas + process
+  pp_output_rest_signal.h5      -> eventos de señal que NO se usaron (formato de test)
   pp_output_rest_bkgN.h5        -> eventos del fondo N que NO se usaron (uno por fondo)
-  split_summary.yaml            -> eventos por proceso, fracciones y eventos
-                                   de cada proceso en train / val / test / resto
+  norm_dict.yaml                -> media y desvío de cada variable de cada tabla (solo train)
+  class_dict.yaml               -> pesos de clase (solo train)
+  split_summary.yaml            -> eventos por proceso en train / val / test / rest
+
+Nombres de las tablas en la salida:
+  - se mantiene el nombre que les dio el dumper (p.ej. 'tracks', 'electrons', 'muons')
+  - excepción: 'Jets' se guarda como 'delphes_jets', para no chocar con el dataset
+    'jets' que usa Salt para el label (ver RENAME abajo)
+
+Cada tabla vectorial (n_eventos, n_lugares) se prepara igual que los tracks:
+  - se agrega el campo 'valid' (True = objeto real, False = relleno)
+  - los NaN del relleno pasan a 0
+  - los objetos de cada evento se ordenan por PT, de mayor a menor
+Así cualquier tabla se puede usar como input de Salt agregándola en el .yaml
+(input_map, variables y num_inputs). Las que no se pongan ahí, Salt las ignora.
 
 Uso:
-  python make_salt_h5.py \
+  python h5_spliter.py \
       --signal 'sig_carpetaA/*.h5' 'sig_carpetaB/*.h5' \
       --background 'ttH/*.h5' \
       --background 'ttZ/*.h5' \
@@ -26,26 +39,20 @@ Uso:
 
   --signal       : una o más rutas/patrones. TODAS se juntan como una única señal.
   --background   : se repite una vez por proceso de fondo. Cada aparición es un
-                   proceso distinto y puede llevar una o más rutas/patrones
-                   (todas las rutas de una misma aparición son el mismo proceso).
+                   proceso distinto y puede llevar una o más rutas/patrones.
   --n-signal     : cuántos eventos de señal usar (-1 = todos).
-  --n-background : cuántos eventos usar de cada fondo, en el mismo orden que los
-                   --background (-1 = todos los de ese fondo).
-
-  Una ruta puede ser un patrón entre comillas ('carpeta/*.h5'), un archivo o una
-  carpeta (en ese caso se toman todos los .h5 de la carpeta).
+  --n-background : cuántos eventos usar de cada fondo, en el orden de los --background
+                   (-1 = todos los de ese fondo).
 
 Cuántos eventos se usan de cada proceso (se elige UNO de estos modos):
   - manual (--n-signal y --n-background): las cantidades que se pasan.
   - balance (por defecto): n_keep = eventos del fondo más chico; se toman n_keep
-    de cada fondo y (cantidad de fondos) x n_keep de señal. Si la señal no
-    alcanza, se baja n_keep.
+    de cada fondo y (cantidad de fondos) x n_keep de señal.
   - --no-balance: todos los eventos de cada proceso.
 
-Cada proceso se separa POR SEPARADO en train / val / test con las fracciones
-pedidas, así cada archivo mantiene la proporción entre procesos. Los eventos no
-usados de cada proceso van a su archivo 'rest'. En test y rest se agrega el
-dataset 'process' (0 = señal, 1, 2, 3... = cada fondo, en el orden de los --background).
+Cada proceso se separa POR SEPARADO en train / val / test, así cada archivo mantiene
+la proporción entre procesos. En test y rest se agrega 'process'
+(0 = señal, 1, 2, 3... = cada fondo, en el orden de los --background).
 """
 
 import argparse
@@ -59,13 +66,9 @@ import yaml
 # ---------------------------------------------------------------------------
 # NOMBRES DE LOS DATASETS
 # ---------------------------------------------------------------------------
-TRACKS_IN = "tracks"        # nombre del dataset de tracks en la salida de h5_dumper
-JETS_IN = "Jets"            # nombre del dataset de Jets de Delphes en la salida de h5_dumper
-
-TRACKS_OUT = "tracks"       # así lo lee Salt (input_map: tracks: tracks)
+TRACKS = "tracks"           # tabla obligatoria (es el input principal de Salt)
 LABEL_OUT = "jets"          # así lo lee Salt (global_object: jets, labels: jets: flavour_label)
-JETS_OUT = "delphes_jets"   # los Jets de Delphes se guardan con otro nombre para no
-                            # chocar con el dataset 'jets' que usa Salt para el label
+RENAME = {"Jets": "delphes_jets"}   # tablas que cambian de nombre en la salida
 
 SIGNAL_LABEL = 0            # índice 0 de class_names -> señal
 BACKGROUND_LABEL = 1        # índice 1 de class_names -> fondo
@@ -98,35 +101,114 @@ def find_files(patterns):
 
 
 # ---------------------------------------------------------------------------
-# PASO 1: leer todos los archivos de un proceso y juntarlos en un solo array
+# PASO 1a: preparar UNA tabla
+#   - tabla vectorial (n_eventos, n_lugares): agrega 'valid', NaN -> 0 y ordena por PT
+#   - tabla global (n_eventos,): solo NaN -> 0
+# ---------------------------------------------------------------------------
+def prepare_table(table):
+    names = table.dtype.names
+
+    # tabla global: una fila por evento
+    if table.ndim == 1:
+        out = table.copy()
+        for field in names:
+            column = out[field]
+            if np.issubdtype(column.dtype, np.floating):
+                column[~np.isfinite(column)] = 0
+        return out
+
+    # 1a-1. nuevo array con los mismos campos + 'valid' (si no lo tiene ya)
+    if "valid" in names:
+        out = table.copy()
+    else:
+        out = np.zeros(table.shape, dtype=table.dtype.descr + [("valid", "?")])
+        for field in names:
+            out[field] = table[field]
+
+        # 1a-2. el dumper rellena con NaN los lugares vacíos: un objeto es real si su
+        #       PT es finito (si la tabla no tiene PT, se usa el primer campo float)
+        ref = "PT" if "PT" in names else next(
+            (n for n in names if np.issubdtype(table.dtype[n], np.floating)), None)
+        if ref is None:
+            raise ValueError(f"La tabla con campos {names} no tiene ningún campo float para definir 'valid'")
+        out["valid"] = np.isfinite(table[ref])
+
+    # 1a-3. NaN -> 0 en todas las variables float
+    for field in out.dtype.names:
+        column = out[field]
+        if np.issubdtype(column.dtype, np.floating):
+            column[~np.isfinite(column)] = 0
+
+    # 1a-4. ordenar por PT descendente (el relleno queda al final)
+    if "PT" in out.dtype.names:
+        pt_for_sorting = np.where(out["valid"], out["PT"], -np.inf)
+        order = np.argsort(-pt_for_sorting, axis=1, kind="stable")
+        out = np.take_along_axis(out, order, axis=1)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# PASO 1b: llevar varias versiones de una misma tabla a un dtype común
+#   Si un campo es int en un archivo y float en otro (p.ej. BTag, según si el
+#   primer evento tenía jets), se usa el tipo que contiene a ambos.
+#   Si cambian los NOMBRES de los campos o la cantidad de lugares, es un error.
+# ---------------------------------------------------------------------------
+def harmonize(arrays, table_name, sources):
+    ref = arrays[0]
+    for arr, src in zip(arrays, sources):
+        if arr.dtype.names != ref.dtype.names:
+            raise ValueError(f"Tabla '{table_name}': {src} tiene los campos {arr.dtype.names}, "
+                             f"pero {sources[0]} tiene {ref.dtype.names}. Usá el mismo config del dumper.")
+        if arr.shape[1:] != ref.shape[1:]:
+            raise ValueError(f"Tabla '{table_name}': {src} tiene forma {arr.shape[1:]} por evento, "
+                             f"pero {sources[0]} tiene {ref.shape[1:]} (n_rows distinto en el config del dumper).")
+
+    common = np.dtype([
+        (name, np.result_type(*[arr.dtype[name] for arr in arrays]))
+        for name in ref.dtype.names
+    ])
+    out = []
+    for arr, src in zip(arrays, sources):
+        if arr.dtype != common:
+            print(f"  AVISO: tabla '{table_name}' de {src}: se convierte {arr.dtype} -> {common}")
+            arr = arr.astype(common)
+        out.append(arr)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# PASO 1c: leer todos los archivos de un proceso
+#   Devuelve un dict {nombre_de_tabla_en_la_salida: array} con todas las tablas,
+#   ya preparadas y concatenadas.
 # ---------------------------------------------------------------------------
 def read_process(patterns):
     files = find_files(patterns)
 
-    tracks_list = []
-    jets_list = []
+    per_file = []                                 # una entrada por archivo: {tabla: array}
     for name in files:
         with h5py.File(name, "r") as f:
-            tracks_list.append(f[TRACKS_IN][:])
-            jets_list.append(f[JETS_IN][:])
-        print(f"  leído {name}: {len(tracks_list[-1]):,} eventos")
+            tables = {RENAME.get(k, k): prepare_table(f[k][:]) for k in f.keys()}
+        if TRACKS not in tables:
+            raise KeyError(f"{name} no tiene la tabla '{TRACKS}'")
+        per_file.append(tables)
+        print(f"  leído {name}: {len(tables[TRACKS]):,} eventos  | tablas: {', '.join(tables)}")
 
-    # todos los archivos tienen que tener la misma estructura para poder juntarlos
-    for name, t, j in zip(files, tracks_list, jets_list):
-        if t.dtype != tracks_list[0].dtype or t.shape[1:] != tracks_list[0].shape[1:]:
-            raise ValueError(f"{name}: los tracks no tienen la misma estructura que {files[0]}")
-        if j.dtype != jets_list[0].dtype or j.shape[1:] != jets_list[0].shape[1:]:
-            raise ValueError(f"{name}: los Jets no tienen la misma estructura que {files[0]}")
+    # todos los archivos tienen que tener las mismas tablas
+    ref_names = set(per_file[0])
+    for name, tables in zip(files, per_file):
+        if set(tables) != ref_names:
+            raise ValueError(f"{name} tiene las tablas {sorted(tables)}, pero {files[0]} tiene "
+                             f"{sorted(ref_names)}. Usá el mismo config del dumper.")
 
-    tracks = np.concatenate(tracks_list)
-    jets = np.concatenate(jets_list)
-    return tracks, jets
+    out = {}
+    for table_name in per_file[0]:
+        arrays = harmonize([t[table_name] for t in per_file], table_name, files)
+        out[table_name] = np.concatenate(arrays)
+    return out
 
 
 # ---------------------------------------------------------------------------
 # PASO 2: decidir cuántos eventos usar de cada proceso
-#   n_avail = [señal, fondo1, fondo2, ...] eventos disponibles
-#   devuelve n_use (misma forma) y el nombre del modo
 # ---------------------------------------------------------------------------
 def choose_counts(n_avail, args):
     n_proc = len(n_avail) - 1                     # cantidad de fondos
@@ -163,7 +245,6 @@ def choose_counts(n_avail, args):
 # ---------------------------------------------------------------------------
 # PASO 3: elegir al azar los eventos a usar de UN proceso y separarlos en
 #         train / val / test; los que sobran van a 'rest'
-#   (los índices de test y rest se ordenan para seguir el orden del dumper)
 # ---------------------------------------------------------------------------
 def pick_events(n_avail, n_use, frac_train, frac_val, rng):
     shuffled = rng.permutation(n_avail)          # índices 0..N-1 en orden aleatorio
@@ -179,35 +260,7 @@ def pick_events(n_avail, n_use, frac_train, frac_val, rng):
 
 
 # ---------------------------------------------------------------------------
-# PASO 4: preparar los tracks para Salt
-#   - agregar el campo 'valid' (True = track real, False = relleno)
-#   - reemplazar los NaN del relleno por 0
-#   - ordenar los tracks de cada evento por PT, de mayor a menor
-# ---------------------------------------------------------------------------
-def prepare_tracks(tracks):
-    # 4a. nuevo array con los mismos campos + 'valid'
-    new_dtype = tracks.dtype.descr + [("valid", "?")]
-    out = np.zeros(tracks.shape, dtype=new_dtype)
-    for field in tracks.dtype.names:
-        out[field] = tracks[field]
-
-    # 4b. el dumper rellena con NaN los lugares sin track
-    out["valid"] = np.isfinite(tracks["PT"])
-
-    # 4c. NaN -> 0 en todas las variables
-    for field in tracks.dtype.names:
-        column = out[field]
-        column[~np.isfinite(column)] = 0
-
-    # 4d. ordenar por PT descendente (el relleno queda al final)
-    pt_for_sorting = np.where(out["valid"], out["PT"], -np.inf)
-    order = np.argsort(-pt_for_sorting, axis=1)
-    out = np.take_along_axis(out, order, axis=1)
-    return out
-
-
-# ---------------------------------------------------------------------------
-# PASO 5: crear el label de cada evento (un número por evento)
+# PASO 4: crear el label de cada evento (un número por evento)
 # ---------------------------------------------------------------------------
 def make_labels(n_events, label_value):
     labels = np.zeros(n_events, dtype=[("flavour_label", "i4")])
@@ -216,59 +269,75 @@ def make_labels(n_events, label_value):
 
 
 # ---------------------------------------------------------------------------
-# PASO 6: juntar una parte (train, val, test o rest) de varios procesos
+# PASO 5: juntar una parte (train, val, test o rest) de varios procesos
+#   devuelve {"labels": ..., "process": ..., "tables": {nombre: array}}
 # ---------------------------------------------------------------------------
 def gather(procs, split):
-    parts = {"tracks": [], "labels": [], "jets": [], "process": []}
+    labels, process = [], []
+    tables = {name: [] for name in procs[0]["tables"]}
     for p in procs:
         idx = p["idx"][split]
-        parts["tracks"].append(p["tracks"][idx])
-        parts["labels"].append(p["labels"][idx])
-        parts["jets"].append(p["jets"][idx])
-        parts["process"].append(p["process"][idx])
-    return {k: np.concatenate(v) for k, v in parts.items()}
+        labels.append(p["labels"][idx])
+        process.append(p["process"][idx])
+        for name in tables:
+            tables[name].append(p["tables"][name][idx])
+    return {
+        "labels": np.concatenate(labels),
+        "process": np.concatenate(process),
+        "tables": {name: np.concatenate(arrs) for name, arrs in tables.items()},
+    }
 
 
 def shuffle(data, rng):
     order = rng.permutation(len(data["labels"]))  # MISMO orden para todos los arrays
-    return {k: v[order] for k, v in data.items()}
+    return {
+        "labels": data["labels"][order],
+        "process": data["process"][order],
+        "tables": {name: arr[order] for name, arr in data["tables"].items()},
+    }
 
 
 # ---------------------------------------------------------------------------
-# PASO 7: escribir un archivo .h5
+# PASO 6: escribir un archivo .h5
 # ---------------------------------------------------------------------------
-def write_h5(path, datasets):
+def write_h5(path, data, with_process):
+    datasets = {LABEL_OUT: data["labels"], **data["tables"]}
+    if with_process:
+        datasets["process"] = data["process"]
     with h5py.File(path, "w") as f:
         for name, array in datasets.items():
             f.create_dataset(name, data=array, compression="lzf")
     print(f"  escrito {path}: " + ", ".join(f"{k} {v.shape}" for k, v in datasets.items()))
 
 
-def write_eval_h5(path, data):
-    """Formato de test/rest: label + tracks + Jets de Delphes + proceso."""
-    write_h5(path, {LABEL_OUT: data["labels"], TRACKS_OUT: data["tracks"],
-                    JETS_OUT: data["jets"], "process": data["process"]})
-
-
 # ---------------------------------------------------------------------------
-# PASO 8: norm_dict (media y desvío de cada variable, solo tracks válidos de train)
+# PASO 7: norm_dict (media y desvío de cada variable de cada tabla vectorial,
+#         solo con los objetos válidos de train)
 # ---------------------------------------------------------------------------
-def make_norm_dict(tracks_train):
-    valid = tracks_train["valid"]
-    norm = {}
-    for field in tracks_train.dtype.names:
-        if field == "valid":
+def make_norm_dict(tables_train):
+    norm_all = {}
+    for table_name, table in tables_train.items():
+        if table.ndim != 2:                       # tablas globales: no son inputs de Salt aquí
             continue
-        values = tracks_train[field][valid].astype(np.float64)
-        std = float(values.std())
-        if std == 0:
-            std = 1.0  # Salt no acepta std = 0
-        norm[field] = {"mean": float(values.mean()), "std": std}
-    return {TRACKS_OUT: norm}
+        valid = table["valid"]
+        norm = {}
+        for field in table.dtype.names:
+            if field == "valid":
+                continue
+            values = table[field][valid].astype(np.float64)
+            if values.size == 0:                  # ningún objeto real en train
+                mean, std = 0.0, 1.0
+            else:
+                mean, std = float(values.mean()), float(values.std())
+            if std == 0:
+                std = 1.0                         # Salt no acepta std = 0
+            norm[field] = {"mean": mean, "std": std}
+        norm_all[table_name] = norm
+    return norm_all
 
 
 # ---------------------------------------------------------------------------
-# PASO 9: class_dict (pesos de clase, solo con train)
+# PASO 8: class_dict (pesos de clase, solo con train)
 # ---------------------------------------------------------------------------
 def make_class_dict(labels_train):
     n_sig = int(np.sum(labels_train["flavour_label"] == SIGNAL_LABEL))
@@ -279,7 +348,7 @@ def make_class_dict(labels_train):
 
 
 # ---------------------------------------------------------------------------
-# PASO 10: resumen de la separación (split_summary.yaml en la carpeta de salida)
+# PASO 9: resumen de la separación (split_summary.yaml en la carpeta de salida)
 # ---------------------------------------------------------------------------
 def write_summary(path, args, modo, procs):
     summary = {
@@ -290,6 +359,7 @@ def write_summary(path, args, modo, procs):
             "val": args.frac_val,
             "test": round(1 - args.frac_train - args.frac_val, 10),
         },
+        "tablas": {name: list(arr.dtype.names) for name, arr in procs[0]["tables"].items()},
         "procesos": {},
         "totales": {},
     }
@@ -297,7 +367,7 @@ def write_summary(path, args, modo, procs):
     for p in procs:
         entry = {
             "rutas": list(p["rutas"]),
-            "eventos_leidos": int(len(p["tracks"])),
+            "eventos_leidos": int(p["n"]),
             "eventos_usados": int(sum(len(p["idx"][s]) for s in ("train", "val", "test"))),
         }
         for split in ("train", "val", "test", "rest"):
@@ -364,59 +434,67 @@ def main():
     # PASO 1: leer señal (proceso 0) y cada fondo (procesos 1, 2, ...)
     procs = []
     print(f"Leyendo señal: {' '.join(args.signal)}")
-    tracks, jets = read_process(args.signal)
     procs.append({"numero": 0, "nombre": "senal", "rutas": args.signal, "label": SIGNAL_LABEL,
-                  "tracks": tracks, "jets": jets, "rest_file": "pp_output_rest_signal.h5"})
+                  "tables": read_process(args.signal), "rest_file": "pp_output_rest_signal.h5"})
     for number, patterns in enumerate(args.background, start=1):
         print(f"Leyendo fondo {number}: {' '.join(patterns)}")
-        tracks, jets = read_process(patterns)
         procs.append({"numero": number, "nombre": "fondo", "rutas": patterns, "label": BACKGROUND_LABEL,
-                      "tracks": tracks, "jets": jets, "rest_file": f"pp_output_rest_bkg{number}.h5"})
+                      "tables": read_process(patterns), "rest_file": f"pp_output_rest_bkg{number}.h5"})
 
-    # todos los procesos tienen que tener los mismos campos de tracks
-    ref = procs[0]["tracks"]
+    # todos los procesos tienen que tener las mismas tablas, con la misma estructura
+    ref_names = set(procs[0]["tables"])
     for p in procs[1:]:
-        if p["tracks"].dtype != ref.dtype or p["tracks"].shape[1:] != ref.shape[1:]:
-            raise ValueError(f"Los tracks del fondo {p['numero']} no tienen la misma estructura que la señal")
+        if set(p["tables"]) != ref_names:
+            raise ValueError(f"El fondo {p['numero']} tiene las tablas {sorted(p['tables'])}, pero la señal "
+                             f"tiene {sorted(ref_names)}. Usá el mismo config del dumper.")
+    sources = [f"proceso {p['numero']}" for p in procs]
+    for table_name in procs[0]["tables"]:
+        arrays = harmonize([p["tables"][table_name] for p in procs], table_name, sources)
+        for p, arr in zip(procs, arrays):
+            p["tables"][table_name] = arr
+
+    print("\nTablas que se guardan en todos los archivos:")
+    for name, arr in procs[0]["tables"].items():
+        print(f"  {name:<15} forma por evento {arr.shape[1:]}  campos: {', '.join(arr.dtype.names)}")
 
     # PASO 2: cuántos eventos usar de cada proceso
-    n_avail = [len(p["tracks"]) for p in procs]
+    n_avail = [len(p["tables"][TRACKS]) for p in procs]
     n_use, modo = choose_counts(n_avail, args)
     print(f"\nModo: {modo}")
     for p, a, u in zip(procs, n_avail, n_use):
         print(f"  proceso {p['numero']} ({p['nombre']}): {u:,} de {a:,} eventos")
 
-    # PASOS 3, 4 y 5: separar, preparar tracks y crear labels de cada proceso
+    # PASOS 3 y 4: separar y crear labels de cada proceso
     for p, u in zip(procs, n_use):
-        n = len(p["tracks"])
+        n = len(p["tables"][TRACKS])
+        p["n"] = n
         p["idx"] = pick_events(n, u, args.frac_train, args.frac_val, rng)
-        p["tracks"] = prepare_tracks(p["tracks"])
         p["labels"] = make_labels(n, p["label"])
         p["process"] = np.full(n, p["numero"], dtype="i4")
 
-    # PASO 6: juntar procesos (train y val mezclados; test y rest en orden)
+    # PASO 5: juntar procesos (train y val mezclados; test y rest en orden)
     train = shuffle(gather(procs, "train"), rng)
     val = shuffle(gather(procs, "val"), rng)
     test_sig = gather(procs[:1], "test")
     test_bkg = gather(procs[1:], "test")
 
-    # PASO 7: escribir
+    # PASO 6: escribir
     print("\nEscribiendo archivos...")
-    write_h5(outdir / "pp_output_train.h5", {LABEL_OUT: train["labels"], TRACKS_OUT: train["tracks"]})
-    write_h5(outdir / "pp_output_val.h5", {LABEL_OUT: val["labels"], TRACKS_OUT: val["tracks"]})
-    write_eval_h5(outdir / "pp_output_test_signal.h5", test_sig)
-    write_eval_h5(outdir / "pp_output_test_background.h5", test_bkg)
+    write_h5(outdir / "pp_output_train.h5", train, with_process=False)
+    write_h5(outdir / "pp_output_val.h5", val, with_process=False)
+    write_h5(outdir / "pp_output_test_signal.h5", test_sig, with_process=True)
+    write_h5(outdir / "pp_output_test_background.h5", test_bkg, with_process=True)
     for p in procs:                               # un archivo 'rest' por proceso (si sobran eventos)
         if len(p["idx"]["rest"]) > 0:
-            write_eval_h5(outdir / p["rest_file"], gather([p], "rest"))
+            write_h5(outdir / p["rest_file"], gather([p], "rest"), with_process=True)
 
-    # PASOS 8 y 9
+    # PASOS 7 y 8
     with open(outdir / "norm_dict.yaml", "w") as f:
-        yaml.safe_dump(make_norm_dict(train["tracks"]), f, sort_keys=False)
+        yaml.safe_dump(make_norm_dict(train["tables"]), f, sort_keys=False)
     with open(outdir / "class_dict.yaml", "w") as f:
         yaml.safe_dump(make_class_dict(train["labels"]), f)
 
-    # PASO 10
+    # PASO 9
     write_summary(outdir / "split_summary.yaml", args, modo, procs)
 
     # Resumen en pantalla
