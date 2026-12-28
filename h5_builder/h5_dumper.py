@@ -602,6 +602,20 @@ def _evaluate_custom_value(
     raise ValueError(f"Unsupported custom column mode: {mode}")
 
 
+def _branch_dtype(tree: uproot.behaviors.TTree.TTree, branch_name: str) -> np.dtype | None:
+    """Tipo del contenido de un branch, leído de su definición en el ROOT (no de los datos).
+
+    Funciona aunque el branch esté vacío en todo el archivo (p.ej. sin electrones).
+    """
+    try:
+        interpretation = tree[branch_name].interpretation
+    except Exception:
+        return None
+    content = getattr(interpretation, "content", interpretation)
+    to_dtype = getattr(content, "to_dtype", None)
+    return np.dtype(to_dtype) if to_dtype is not None else None
+
+
 def _build_vector_table(
     tree: uproot.behaviors.TTree.TTree,
     table_cfg: dict,
@@ -652,24 +666,22 @@ def _build_vector_table(
     for col_name, col_cfg in parsed_columns:
         if isinstance(col_cfg, str):
             sample_branch = next(iter(resolved.values()))[col_name]
-            sample = np.asarray(branch_arrays[sample_branch])
-            sample_dtype = np.float32
-            
-            if sample.dtype == object and len(sample) > 0:
-                first = next((_as_1d(ev) for ev in sample if len(_as_1d(ev)) > 0), None)
-                if first is not None:
-                    sample_dtype = first.dtype
 
-# Busco aquel evento que tenga un jet, no solo el primero del conjunto.
+            # El tipo se lee de la definición del branch en el ROOT: no depende de que
+            # haya objetos (sirve aunque un archivo no tenga ningún electrón/jet).
+            sample_dtype = _branch_dtype(tree, sample_branch)
 
-#            if sample.dtype == object and len(sample) > 0:
-#                first = _as_1d(sample[0])
-#                if first.size > 0:
-#                    sample_dtype = first.dtype
-#
-
-            elif sample.ndim > 1:
-                sample_dtype = sample.dtype
+            # Respaldo: si no se pudo leer del branch, busco el primer evento que tenga
+            # objetos (no solo el primero del conjunto).
+            if sample_dtype is None:
+                sample = np.asarray(branch_arrays[sample_branch])
+                sample_dtype = np.float32
+                if sample.dtype == object and len(sample) > 0:
+                    first = next((_as_1d(ev) for ev in sample if len(_as_1d(ev)) > 0), None)
+                    if first is not None:
+                        sample_dtype = first.dtype
+                elif sample.ndim > 1:
+                    sample_dtype = sample.dtype
             field_defs.append((col_name, _column_dtype(col_cfg, np.dtype(sample_dtype))))
         else:
             field_defs.append((col_name, _column_dtype(col_cfg, np.float32)))
