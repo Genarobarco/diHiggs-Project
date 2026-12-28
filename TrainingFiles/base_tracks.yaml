@@ -40,12 +40,12 @@ trainer:
 
 
 data:
-  train_file: /mnt/R5/gbarco/TrainingV08_ttbar_KGC_XsOrd_METeff/pp_output_train.h5
-  val_file:   /mnt/R5/gbarco/TrainingV08_ttbar_KGC_XsOrd_METeff/pp_output_val.h5
-  test_file:  /mnt/R5/gbarco/TrainingV08_ttbar_KGC_XsOrd_METeff/pp_output_test.h5
-  class_dict: /mnt/R5/gbarco/TrainingV08_ttbar_KGC_XsOrd_METeff/class_dict.yaml
-  norm_dict:  /mnt/R5/gbarco/TrainingV08_ttbar_KGC_XsOrd_METeff/norm_dict.yaml
-  batch_size: 10000 #3500
+  train_file: /mnt/R5/gbarco/TrainingV09_ttbar_MET100_KGC_euPT100/pp_output_train.h5
+  val_file:   /mnt/R5/gbarco/TrainingV09_ttbar_MET100_KGC_euPT100/pp_output_val.h5
+  test_file:  /mnt/R5/gbarco/TrainingV09_ttbar_MET100_KGC_euPT100/pp_output_test.h5
+  class_dict: /mnt/R5/gbarco/TrainingV09_ttbar_MET100_KGC_euPT100/class_dict.yaml
+  norm_dict:  /mnt/R5/gbarco/TrainingV09_ttbar_MET100_KGC_euPT100/norm_dict.yaml
+  batch_size: 3500 #3500
   num_workers: 12
   num_train: -1
   num_val: -1
@@ -59,7 +59,11 @@ data:
   input_map:
     jets: jets
     tracks: tracks
+    Electron: Electron
+    Muon: Muon
   num_inputs:
-    tracks: 50  # <= n_rows del dumper (250); tracks ya ordenados por PT
+    tracks: 50
+    Electron: 5      # <= n_rows de esa tabla en el dumper
+    Muon: 5
   non_finite_to_num: false
   global_object: jets

@@ -15,6 +15,23 @@ model:
           - 32
           activation: &activation SiLU
 
+# Añado una red init para cada entrada de entrenamiento
+
+      - input_name: Electron
+        attach_global: false
+        dense_config:
+          output_size: *embed_dim
+          hidden_layers: [16, 32]
+          activation: *activation
+
+      - input_name: Muon
+        attach_global: false
+        dense_config:
+          output_size: *embed_dim
+          hidden_layers: [16, 32]
+          activation: *activation
+
+
       encoder:
         class_path: salt.models.Transformer
         init_args:
