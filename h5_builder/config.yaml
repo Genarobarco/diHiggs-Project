@@ -44,3 +44,32 @@ tables:
       - BTag
       - TauTag
 
+
+  - name: 'Electron'
+    n_rows: 5
+    prefixes: 'Electron'
+    separator: '.'
+    cuts:
+      - 'PT > 100'
+    columns:
+      - PT
+      - Eta
+      - Phi
+      - IsolationVar
+
+  - name: 'Muon'
+    n_rows: 5
+    prefixes: 'Muon'
+    separator: '.'
+    cuts:
+      - 'PT > 100'
+    columns:
+      - PT
+      - Eta
+      - Phi
+      - IsolationVar
+
+
+
+
+
