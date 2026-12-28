@@ -1,0 +1,47 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Resumen}{1}{Doc-Start}%
+\contentsline {section}{\numberline {1}Introducci\'on y motivaci\'on cient\'ifica}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}El problema}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}El \emph {trigger} como factor limitante}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Relevancia y encuadre del trabajo}{3}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Objetivos e hip\'otesis}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Hip\'otesis de trabajo}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Objetivo general}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Objetivos espec\'ificos}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Grado de cumplimiento}{5}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Metodolog\'ia y t\'ecnicas empleadas}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}El detector ATLAS: subsistemas relevantes}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Principio de funcionamiento del \emph {trigger} de ATLAS}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}La cadena de \emph {trigger} de $\tau $ y el punto de intervenci\'on}{8}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Arquitectura del clasificador}{8}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Muestras simuladas y preprocesamiento}{9}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Recursos de c\'omputo}{11}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Desarrollo del c\'odigo de an\'alisis}{11}{subsection.3.7}%
+\contentsline {section}{\numberline {4}Labor desarrollada y resultados obtenidos}{12}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Cronolog\'ia de actividades}{12}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Definici\'on del punto de trabajo y m\'etricas}{12}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Elecci\'on del tama\~no de la red}{12}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Sesgo de la muestra de fondo: entrenamiento \texttt {perf} vs.\ \texttt {idperf}}{15}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Resultado principal: \emph {clusters} frente a variables \emph {baseline}}{15}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Fracciones de energ\'ia por capa}{15}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Configuraci\'on \'optima: variables de alto nivel}{17}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.8}Robustez frente al tipo de muestra y al modo de decaimiento}{17}{subsection.4.8}%
+\contentsline {paragraph}{Dependencia con la muestra.}{17}{paragraph*.16}%
+\contentsline {paragraph}{Separaci\'on 1P / 3P.}{19}{paragraph*.17}%
+\contentsline {subsection}{\numberline {4.9}Producci\'on de datos con \emph {hits} de silicio}{19}{subsection.4.9}%
+\contentsline {section}{\numberline {5}Discusi\'on y an\'alisis}{20}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Contraste con la hip\'otesis inicial}{20}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Interpretaci\'on f\'isica de los resultados}{20}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Dificultades encontradas}{20}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Antecedentes}{21}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Formaci\'on acad\'emica y actividades complementarias}{22}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Presentaci\'on en el grupo de \emph {Tau Trigger} de ATLAS}{22}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Actividades formativas en el IFLP}{22}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Lecturas y estudio bibliogr\'afico}{22}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Competencias t\'ecnicas adquiridas}{23}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Conclusiones y pr\'oximos pasos}{24}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Conclusiones}{24}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Pr\'oximos pasos inmediatos}{24}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Articulaci\'on con el Trabajo de Diploma}{24}{subsection.7.3}%
+\contentsline {section}{Referencias}{26}{subsection.7.3}%
+\contentsline {section}{Avales y firmas}{28}{subsection.7.3}%

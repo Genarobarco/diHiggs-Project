@@ -1,0 +1,163 @@
+\begin{thebibliography}{10}
+
+\bibitem{ATLAS:bbtautau}
+{ATLAS Collaboration}.
+\newblock Search for resonant and non-resonant {Higgs} boson pair production in the $b\bar{b}\tau^{+}\tau^{-}$ decay channel using 13 {TeV} $pp$ collision data from the {ATLAS} detector.
+\newblock {\em JHEP}, 07:040, 2023.
+
+\bibitem{CMS:bbtautau_resonant}
+{CMS Collaboration}.
+\newblock Search for heavy resonances decaying into two {Higgs} bosons in the $b\bar{b}\tau^{+}\tau^{-}$ final state in proton-proton collisions at $\sqrt{s}=13$ {TeV}.
+\newblock {\em Submitted to Eur. Phys. J. C}, 2026.
+
+\bibitem{HLLHC:projections}
+{ATLAS and CMS Collaborations}.
+\newblock Highlights of the {HL-LHC} physics projections by {ATLAS} and {CMS}.
+\newblock {\em ATL-PHYS-PUB-2025-018, CMS-HIG-25-002}, 2025.
+
+\bibitem{salt}
+{ATLAS Flavour Tagging Group}.
+\newblock {SALT}: a framework for training jet-tagging and other {HEP} transformer models, 2025.
+\newblock \url{https://ftag-salt.docs.cern.ch}.
+
+\bibitem{tdd}
+{ATLAS Flavour Tagging Group}.
+\newblock {Training Dataset Dumper} ({TDD}) documentation, 2025.
+\newblock \url{https://training-dataset-dumper.docs.cern.ch}.
+
+\bibitem{ATLAS:2012discovery}
+{ATLAS Collaboration}.
+\newblock Observation of a new particle in the search for the standard model higgs boson with the {ATLAS} detector at the {LHC}.
+\newblock {\em Phys. Lett. B}, 716:1, 2012.
+
+\bibitem{CMS:2012discovery}
+{CMS Collaboration}.
+\newblock Observation of a new boson at a mass of 125 {GeV} with the {CMS} experiment at the {LHC}.
+\newblock {\em Phys. Lett. B}, 716:30, 2012.
+
+\bibitem{Plehn:1996}
+Tilman Plehn, Michael Spira, and Peter~M. Zerwas.
+\newblock Pair production of neutral {Higgs} particles in gluon-gluon collisions.
+\newblock {\em Nucl. Phys. B}, 479:46, 1996.
+
+\bibitem{ATLAS:TDAQTDR}
+{ATLAS Collaboration}.
+\newblock Technical design report for the {Phase-II} upgrade of the {ATLAS} {TDAQ} system.
+\newblock Technical Report CERN-LHCC-2017-020, ATLAS-TDR-029, CERN, 2017.
+
+\bibitem{DaRold:2021}
+Leandro Da~Rold, Manuel Epele, Anibal Medina, Nicol{\'a}s~I. Mileo, and Alejandro Szynkman.
+\newblock Enhancement of the double {Higgs} production via leptoquarks at the {LHC}.
+\newblock {\em JHEP}, 08:100, 2021.
+
+\bibitem{DaRold:2024}
+Leandro Da~Rold, Manuel Epele, Anibal~D. Medina, Nicol{\'a}s~I. Mileo, and Alejandro Szynkman.
+\newblock Double {Higgs} production at the {HL-LHC}: probing a loop-enhanced model with kinematical distributions.
+\newblock {\em JHEP}, 05:072, 2024.
+
+\bibitem{DaRold:2025}
+Leandro Da~Rold, Manuel Epele, Anibal~D. Medina, Nicol{\'a}s~I. Mileo, and Alejandro Szynkman.
+\newblock Exploring enhanced non-resonant di-{Higgs} production at the {HL-LHC} with neural networks.
+\newblock {\em arXiv preprint}, 2025.
+
+\bibitem{Dorsner:2016}
+Ilja Dor{\v s}ner, Svjetlana Fajfer, Admir Greljo, Jernej~F. Kamenik, and Nejc Ko{\v s}nik.
+\newblock Physics of leptoquarks in precision experiments and at particle colliders.
+\newblock {\em Phys. Rep.}, 641:1--68, 2016.
+
+\bibitem{ATLAS:detector}
+{ATLAS Collaboration}.
+\newblock The {ATLAS} experiment at the {CERN} large hadron collider.
+\newblock {\em JINST}, 3:S08003, 2008.
+
+\bibitem{ATLAS:ITkTDR}
+{ATLAS Collaboration}.
+\newblock Technical design report for the {ATLAS} inner tracker strip detector.
+\newblock Technical Report CERN-LHCC-2017-005, ATLAS-TDR-025, CERN, 2017.
+
+\bibitem{ATLAS:topoclustering}
+{ATLAS Collaboration}.
+\newblock Topological cell clustering in the {ATLAS} calorimeters and its performance in {LHC} {Run 1}.
+\newblock {\em Eur. Phys. J. C}, 77:490, 2017.
+
+\bibitem{antikt}
+Matteo Cacciari, Gavin~P. Salam, and Gregory Soyez.
+\newblock The anti-$k_t$ jet clustering algorithm.
+\newblock {\em JHEP}, 04:063, 2008.
+
+\bibitem{ATLAS:tau_reco}
+{ATLAS Collaboration}.
+\newblock Reconstruction, {Energy} {Calibration} and {Identification} of {Hadronically} {Decaying} {Tau} {Leptons} in the {ATLAS} {Experiment} for {Run 2} of the {LHC}.
+\newblock {\em ATL-PHYS-PUB-2015-045}, 2015.
+
+\bibitem{ATLAS:trigger_run3}
+{ATLAS Collaboration}.
+\newblock The {ATLAS} trigger system for {LHC} {Run 3} and trigger performance in 2022.
+\newblock {\em JINST}, 19:P06029, 2024.
+
+\bibitem{athena}
+{ATLAS Collaboration}.
+\newblock The {ATLAS} {Collaboration} {Software} and {Firmware}.
+\newblock {\em ATL-SOFT-PUB-2021-001}, 2021.
+
+\bibitem{gn2}
+{ATLAS Collaboration}.
+\newblock Transformer {Neural} {Networks} for {Identifying} {Boosted} {Higgs} {Bosons} decaying into $b\bar{b}$ and $c\bar{c}$ in {ATLAS}.
+\newblock {\em ATL-PHYS-PUB-2023-021}, 2023.
+
+\bibitem{gnn_intro}
+Benjamin S{\'a}nchez-Lengeling, Emily Reif, Adam Pearce, and Alexander~B. Wiltschko.
+\newblock A {Gentle} {Introduction} to {Graph} {Neural} {Networks}.
+\newblock {\em Distill}, 2021.
+
+\bibitem{particlenet}
+Huilin Qu and Loukas Gouskos.
+\newblock Jet tagging via particle clouds.
+\newblock {\em Phys. Rev. D}, 101:056019, 2020.
+
+\bibitem{attention}
+Ashish Vaswani et~al.
+\newblock Attention {Is} {All} {You} {Need}.
+\newblock {\em Advances in Neural Information Processing Systems}, 30, 2017.
+
+\bibitem{pythia8}
+Torbj{\"o}rn Sj{\"o}strand et~al.
+\newblock An introduction to {PYTHIA} 8.2.
+\newblock {\em Comput. Phys. Commun.}, 191:159--177, 2015.
+
+\bibitem{root}
+Rene Brun and Fons Rademakers.
+\newblock {ROOT}: An object oriented data analysis framework.
+\newblock {\em Nucl. Instrum. Meth. A}, 389:81--86, 1997.
+
+\bibitem{umami}
+{ATLAS Flavour Tagging Group}.
+\newblock {Umami} preprocessing framework documentation, 2025.
+\newblock \url{https://umami-docs.web.cern.ch}.
+
+\bibitem{pytorch}
+Adam Paszke et~al.
+\newblock {PyTorch}: An {Imperative} {Style}, {High}-{Performance} {Deep} {Learning} {Library}.
+\newblock {\em Advances in Neural Information Processing Systems}, 32:8024--8035, 2019.
+
+\bibitem{deeptau}
+{CMS Collaboration}.
+\newblock Identification of hadronic tau lepton decays using a deep neural network.
+\newblock {\em JINST}, 17:P07023, 2022.
+
+\bibitem{ATLAS:tau_trigger_run2}
+{ATLAS Collaboration}.
+\newblock Performance of the {ATLAS} tau-lepton trigger at the {LHC} in {Run 2}.
+\newblock {\em ATL-DAQ-PUB-2022-001}, 2022.
+
+\bibitem{ATLAS:egamma_tau_triggers}
+{ATLAS Collaboration}.
+\newblock Performance of the {ATLAS} electron, photon and hadronic tau triggers in {Run 2} and prospects for {Run 3}.
+\newblock {\em ATL-PHYS-PUB (Conference Note)}, 2022.
+
+\bibitem{mehta_ml_physicists}
+Pankaj Mehta, Marin Bukov, Ching-Hao Wang, Alexandre G.~R. Day, Clint Richardson, Charles~K. Fisher, and David~J. Schwab.
+\newblock A high-bias, low-variance introduction to {Machine} {Learning} for physicists.
+\newblock {\em Phys. Rep.}, 810:1--124, 2019.
+
+\end{thebibliography}

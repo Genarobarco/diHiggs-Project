@@ -1,0 +1,1705 @@
+% =====================================================================
+%  Informe Final -- Beca Formativa 2025
+%  Facultad de Ciencias Exactas, Universidad Nacional de La Plata
+%
+%  Estilo: reporte tecnico tipo CERN (CERN Yellow Report / ATLAS PUB note).
+%  El preambulo es autocontenido: si mas adelante se adopta una clase
+%  oficial (p.ej. cern.cls o la plantilla de ATLAS), solo hay que
+%  reemplazar el bloque PREAMBULO y conservar el cuerpo del documento.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------ PREAMBULO ----------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% --- Idioma y silabacion ---------------------------------------------
+% babel con los patrones de silabacion del espanol. Requiere que esten
+% instalados los patrones (paquete texlive-lang-spanish en Debian/Ubuntu;
+% en Overleaf y en una TeX Live completa ya vienen incluidos).
+%   es-tabla       -> rotula las tablas como "Tabla" y no como "Cuadro"
+%   es-noshorthands-> desactiva los atajos activos de babel-spanish, que
+%                     interfieren con ", ~ y < > en modo matematico
+\IfFileExists{spanish.ldf}%
+  {\usepackage[spanish,es-tabla,es-noshorthands]{babel}}%
+  {\usepackage[english]{babel}%
+   % Sin patrones del espanol los rotulos se fijan a mano. ATENCION: en
+   % este caso la silabacion sera la inglesa y cortara mal las palabras.
+   \AtBeginDocument{%
+     \renewcommand{\figurename}{Figura}%
+     \renewcommand{\tablename}{Tabla}%
+     \renewcommand{\contentsname}{\'Indice}%
+     \renewcommand{\refname}{Referencias}%
+   }%
+  }
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+% microtype: ajuste fino de espaciado y protrusion. Reduce de por si la
+% cantidad de cortes de palabra necesarios y mejora el gris del parrafo.
+% (la expansion de fuentes solo se activa si hay fuentes escalables)
+\IfFileExists{microtype.sty}{%
+  \IfFileExists{lmodern.sty}%
+    {\usepackage[protrusion=true,expansion=true]{microtype}}%
+    {\usepackage[protrusion=true,expansion=false]{microtype}}%
+}{}
+
+% Terminos tecnicos en ingles: se declaran sin puntos de corte para que la
+% silabacion espanola no los parta de forma incorrecta.
+\hyphenation{%
+  trigger triggers tracking cluster clusters mistag framework baseline
+  score scores hits space points dumper flattening prong jets jet
+  tagging offline online fork forks merge request requests endcap barrel
+  shower showers item items menu bins bin}
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.6cm,right=2.6cm]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\IfFileExists{tocloft.sty}{\usepackage{tocloft}}{}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\usepackage{url}
+
+\graphicspath{{figs/}}
+
+% --- Colores tipo CERN/ATLAS
+\definecolor{cernblue}{RGB}{0,51,102}
+\definecolor{cerngrey}{RGB}{90,90,90}
+\definecolor{boxgrey}{RGB}{242,242,242}
+
+% --- Jerarquia de titulos -------------------------------------------
+% Seccion: rotulo gris pequeno + titulo grande + regla horizontal.
+% Subseccion: notablemente menor, sin regla. El contraste de tamano y
+% el filete hacen inmediata la distincion entre ambos niveles.
+\titleformat{\section}[display]
+  {\normalfont\LARGE\bfseries\color{cernblue}\raggedright}
+  {\normalfont\footnotesize\bfseries\color{cerngrey}%
+   \MakeUppercase{Secci\'on\ \thesection}}
+  {0.3ex}
+  {}
+  [{\vspace{0.3ex}\color{cernblue}\titlerule[1pt]}]
+\titlespacing*{\section}{0pt}{0pt}{2.6ex plus .4ex}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{cernblue}}{\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{2.8ex plus 1ex minus .2ex}{0.9ex plus .2ex}
+
+% --- Indice compacto (una sola pagina)
+\makeatletter
+\@ifpackageloaded{tocloft}{%
+  \setlength{\cftbeforesecskip}{0.45ex}%
+  \setlength{\cftbeforesubsecskip}{0.1ex}%
+  \renewcommand{\cftsecfont}{\bfseries}%
+  \renewcommand{\cftsecpagefont}{\bfseries}%
+  \renewcommand{\cftsubsecfont}{\small}%
+  \renewcommand{\cftsubsecpagefont}{\small}%
+  % El titulo del indice reproduce el estilo de los titulos de seccion
+  \renewcommand{\cfttoctitlefont}{\normalfont\LARGE\bfseries\color{cernblue}}%
+  \renewcommand{\cftaftertoctitle}{%
+    \par\vspace{0.6ex}{\color{cernblue}\hrule height 1pt}\vspace{1.5ex}}%
+}{}
+\makeatother
+
+% --- Parametros de flotantes: mas margen para ubicar figuras y tablas
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% --- Encabezado / pie
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{cerngrey}Informe Final -- Beca Formativa 2025}
+\fancyhead[R]{\footnotesize\color{cerngrey}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Macros de datos administrativos (EDITAR AQUI) -------------------
+\newcommand{\Titulo}{Implementaci\'on de t\'ecnicas de \emph{Machine Learning}
+  en etapas tempranas del \emph{Tau Trigger} de ATLAS:
+  una preselecci\'on calorim\'etrica basada en redes neuronales de grafos}
+\newcommand{\Becario}{Genaro Barco}
+\newcommand{\Director}{Dr.\ Fernando Monticelli}
+\newcommand{\Codirector}{Dr.\ Hern\'an Wahlberg}
+\newcommand{\Colaborador}{Jean Yves Beaucamp}
+\newcommand{\LugarTrabajo}{Instituto de F\'isica La Plata (IFLP),
+  CONICET--UNLP. Grupo experimental de Altas Energ\'ias (ATLAS)}
+\newcommand{\Institucion}{Facultad de Ciencias Exactas,
+  Universidad Nacional de La Plata (UNLP)}
+\newcommand{\Periodo}{1 de marzo de 2025 -- 31 de diciembre de 2025}
+\newcommand{\NroReporte}{IFLP--BF--2025/01}
+% ---------------------------------------------------------------------
+
+% --- Abreviaturas fisicas
+\newcommand{\pt}{p_{\mathrm{T}}}
+\newcommand{\etamiss}{E_{\mathrm{T}}^{\mathrm{miss}}}
+\newcommand{\tauh}{\tau_{\mathrm{had}}}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\TeV}{\,\mathrm{TeV}}
+\newcommand{\epssig}{\varepsilon_{\mathrm{sig}}}
+\newcommand{\epsbkg}{\varepsilon_{\mathrm{bkg}}}
+
+\begin{document}
+
+% =====================================================================
+% 1. PORTADA Y DATOS GENERALES
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{flushright}
+  {\footnotesize\color{cerngrey}\NroReporte\\[2pt]
+   \today}
+\end{flushright}
+
+\vspace{0.4cm}
+\begin{center}
+  {\large\scshape \Institucion}\\[4pt]
+  {\normalsize\scshape Instituto de F\'isica La Plata (IFLP), CONICET--UNLP}\\[2pt]
+  {\footnotesize Colaboraci\'on ATLAS --- CERN}
+
+  \vspace{1.2cm}
+  \rule{\textwidth}{0.8pt}
+  \vspace{0.5cm}
+
+  {\Large\bfseries\color{cernblue} Informe Final\\[6pt]
+   Beca Formativa 2025}
+
+  \vspace{0.6cm}
+  {\large\bfseries \Titulo}
+
+  \vspace{0.4cm}
+  \rule{\textwidth}{0.8pt}
+\end{center}
+
+\vspace{1.0cm}
+
+\noindent
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\bfseries}p{4.6cm} p{10.2cm}@{}}
+\toprule
+Becario & \Becario \\
+Director de beca & \Director \\
+Co-director & \Codirector \\
+Colaborador & \Colaborador \\
+Lugar de trabajo & \LugarTrabajo \\
+Instituci\'on financiadora & \Institucion \\
+Per\'iodo que abarca el informe & \Periodo \\
+L\'inea de investigaci\'on & F\'isica de altas energ\'ias experimental:
+  \emph{trigger} de leptones $\tau$ y aprendizaje autom\'atico \\
+Carrera & Licenciatura en F\'isica (UNLP) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vfill
+\noindent\fcolorbox{cerngrey}{boxgrey}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule}
+\footnotesize
+\textbf{Nota sobre el material gr\'afico.} Las figuras de las
+Secciones~\ref{sec:resultados} y~\ref{sec:discusion} corresponden a estudios de
+simulaci\'on realizados en el marco del grupo de \emph{Tau Trigger} de ATLAS y
+est\'an rotuladas como \textsf{ATLAS Simulation Internal}: son resultados
+preliminares, de circulaci\'on interna a la Colaboraci\'on, no aprobados para
+difusi\'on p\'ublica. Se incluyen aqu\'i \'unicamente a los fines de la
+evaluaci\'on acad\'emica de la beca.
+\end{minipage}}
+\vspace{0.5cm}
+\end{titlepage}
+
+% =====================================================================
+% 2. RESUMEN
+% =====================================================================
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+La medici\'on de la producci\'on de pares de bosones de Higgs ($HH$) es uno de
+los objetivos centrales del programa de f\'isica del LHC de alta luminosidad
+(HL-LHC), y el canal $HH\to b\bar{b}\,\tau^{+}\tau^{-}$ es uno de los dos m\'as
+sensibles~\cite{ATLAS:bbtautau,CMS:bbtautau_resonant,HLLHC:projections}. La
+viabilidad de estos an\'alisis depende cr\'iticamente de la capacidad del
+sistema de selecci\'on en tiempo real (\emph{trigger}) de ATLAS para
+identificar leptones $\tau$ hadr\'onicos con umbrales de momento transverso
+bajos. En el \emph{Run~4} se espera un \emph{pile-up} de
+$\mu\sim 140\text{--}200$ y tasas de $\tau$ en el primer nivel de disparo (L0)
+del orden de $3\text{--}200\,$kHz seg\'un el \emph{item}, lo que implica hasta
+$\sim 1\,$MHz de reconstrucciones de $\tau$ basadas en regiones de inter\'es
+(RoI, \textit{Regions of Interest}). El factor limitante es el costo computacional de la reconstrucci\'on r\'apida de trazas (\emph{Fast Track Finder}, FTF), que se ejecuta una vez por RoI.
+
+Durante esta beca se desarroll\'o e implement\'o una \textbf{preselecci\'on
+temprana de $\tauh$ basada exclusivamente en informaci\'on calorim\'etrica} (\textit{Calo-only}),
+ubicada inmediatamente despu\'es del paso \texttt{CaloMVA} del \emph{High Level
+Trigger} (HLT) y por lo tanto \emph{antes} de cualquier reconstrucci\'on de
+trazas. El clasificador es una red neuronal de grafos con mecanismos de
+atenci\'on (arquitectura tipo GN2/GN3, entrenada con el \emph{framework}
+SALT~\cite{salt}), que toma como entrada los \emph{topo-clusters} asociados a
+la RoI y un conjunto de variables de alto nivel del \emph{TauJet}
+calorim\'etrico. Se produjeron conjuntos de datos dedicados en formato HDF5 con
+el \emph{Training Dataset Dumper} (TDD)~\cite{tdd}, con $18\times10^{6}$
+$\tau$ de se\~nal ($\gamma^{*}\to\tau\tau$) y $60\times10^{6}$ $\tau$ falsos de
+fondo (\emph{di-jet}), y se entrenaron y compararon sistem\'aticamente
+arquitecturas y conjuntos de variables de entrada en el \emph{cluster} de
+c\'omputo del IFLP.
+
+El resultado principal es que una preselecci\'on \emph{calo-only} alcanza un
+\textbf{rechazo de fondo de $30$--$70\%$ manteniendo una eficiencia de
+se\~nal $\gtrsim 97{,}5\%$} (punto de trabajo nominal $\epssig=98\%$), con
+un desempe\~no estable frente a reducciones sustanciales del tama\~no de la
+red --- condici\'on indispensable para su ejecuci\'on en el HLT --- y
+consistente entre muestras de se\~nal de distinto origen ($\gamma^{*}\to\tau\tau$,
+$t\bar{t}$, $Z\to\tau\tau$) y entre $\tau$ de 1 y 3 trazas. Estos resultados
+fueron presentados en una reuni\'on del grupo de \emph{Tau Trigger} de ATLAS en
+el CERN (Ginebra), en modalidad remota. El \'unico objetivo del plan original
+que no pudo completarse dentro del per\'iodo fue la incorporaci\'on de los
+\emph{hits} de los detectores de p\'ixeles y SCT como entrada adicional, cuya
+infraestructura de datos qued\'o, no obstante, lista para ser utilizada.
+
+% =====================================================================
+%  INDICE
+% =====================================================================
+\clearpage
+{\hypersetup{linkcolor=black}
+ \renewcommand{\contentsname}{\'Indice}
+ \tableofcontents}
+\thispagestyle{fancy}
+
+% =====================================================================
+% 3. INTRODUCCION
+% =====================================================================
+\clearpage
+\section{Introducci\'on y motivaci\'on cient\'ifica}
+\label{sec:intro}
+
+\subsection{El problema}
+
+El Modelo Est\'andar (ME) describe con alt\'isima precisi\'on las interacciones
+electromagn\'etica, d\'ebil y fuerte, y su espectro de part\'iculas parece
+haberse completado con el descubrimiento del bos\'on de Higgs por ATLAS y CMS
+en 2012~\cite{ATLAS:2012discovery,CMS:2012discovery}. Sin embargo, el potencial
+de Higgs --- pieza central del mecanismo de ruptura espont\'anea de la
+simetr\'ia electrod\'ebil --- todav\'ia no ha sido determinado
+experimentalmente. Los procesos de producci\'on doble de Higgs son sensibles al
+auto-acoplamiento tri-lineal $\lambda$ y constituyen la v\'ia directa de acceso
+a ese potencial~\cite{Plehn:1996}, pero en el ME sufren una cancelaci\'on
+parcial entre los diagramas de tipo tri\'angulo y caja, lo que deja secciones
+eficaces del orden de las decenas de femtobarn y hace de su observaci\'on uno
+de los desaf\'ios centrales del HL-LHC~\cite{HLLHC:projections}.
+
+Entre los canales de decaimiento accesibles, $HH\to b\bar{b}\gamma\gamma$ y
+$HH\to b\bar{b}\,\tau^{+}\tau^{-}$ son los m\'as
+prometedores~\cite{ATLAS:bbtautau,CMS:bbtautau_resonant}. El segundo combina una
+fracci\'on de decaimiento relativamente alta ($\sim7{,}3\%$) con un fondo
+irreducible que involucra interacciones d\'ebiles y no solo QCD, lo que mejora
+la relaci\'on se\~nal-fondo respecto de $b\bar{b}b\bar{b}$. Su limitaci\'on
+hist\'orica ha sido la eficiencia de reconstrucci\'on e identificaci\'on del par
+de $\tau$, que entra \emph{cuadr\'aticamente} en el n\'umero de eventos de
+se\~nal esperados. Los avances recientes basados en redes neuronales de grafos
+(GNN) y mecanismos de atenci\'on han mejorado sustancialmente esa eficiencia,
+al punto de que las proyecciones para el HL-LHC asignan hoy al canal con dos
+$\tau$ una significancia estad\'istica comparable o superior a la del canal con
+dos fotones~\cite{HLLHC:projections}.
+
+\subsection{El \emph{trigger} como factor limitante}
+
+Toda esa ganancia de sensibilidad puede perderse en la etapa previa de
+selecci\'on en tiempo real: si el \emph{trigger} no registra el evento, ning\'un
+an\'alisis \emph{offline} posterior puede recuperarlo. En el \emph{Run~4} del LHC se esperan entre $2$ y $3$ veces m\'as
+luminosidad instant\'anea que en el \emph{Run~3}, con
+$\mu\sim140\text{--}200$ interacciones simult\'aneas por cruce de haces. El
+men\'u preliminar del \emph{Technical Design Report} del sistema de
+\emph{trigger} y adquisici\'on~\cite{ATLAS:TDAQTDR} anticipa tasas de
+$\sim3\,$kHz para \emph{items} de un solo $\tau$ y $\gtrsim200\,$kHz para
+\emph{items} de dos $\tau$, es decir, del orden de $0{,}4$--$1\,$MHz de
+reconstrucciones de $\tau$ basadas en RoI a la entrada del HLT.
+
+El costo dominante de esa reconstrucci\'on no est\'a en el calor\'imetro sino en
+la b\'usqueda r\'apida de trazas (FTF), que se ejecuta sobre RoIs amplias
+(\emph{TauIso}: $\Delta\eta/2\times\Delta\phi/2 = 0{,}4\times0{,}4$, con una
+ventana longitudinal inicial de $\Delta z/2 = 180\,$mm). Reducir el n\'umero de
+RoIs que llegan al FTF constituye, por lo tanto, la v\'ia m\'as efectiva tanto para
+controlar el consumo de CPU como para \emph{bajar los umbrales de $\pt$} de los
+\emph{triggers} de $\tau$, lo que beneficia directamente a los an\'alisis
+$HH\to b\bar{b}\tau\tau$ y $H\to\tau\tau$.
+
+La Figura~\ref{fig:rate_time} resume esta l\'ogica. Cada paso de
+reconstrucci\'on (en azul) consume tiempo de procesamiento y va seguido de una
+selecci\'on (en verde) que reduce la tasa de eventos que contin\'uan en la
+cadena. El objetivo de este trabajo es introducir un rechazo adicional en el
+paso \emph{Calo$+$Hits}, el \'ultimo que precede al \emph{Fast Tracking}: cuanto
+antes se descarte un candidato, menor es el costo total de procesamiento del
+men\'u.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{chain_rate_time.png}
+\caption{Tasa de eventos en funci\'on del tiempo de procesamiento a lo largo de
+la cadena de reconstrucci\'on de $\tau$ del \emph{Event Filter} para el
+\emph{Run~4}. Los tramos horizontales en azul corresponden a los pasos de
+reconstrucci\'on y los tramos descendentes en verde a las hip\'otesis que
+aplican un corte. El paso \emph{Calo$+$Hits}, donde se inserta la
+preselecci\'on desarrollada en esta beca, es el \'ultimo anterior al
+\emph{Fast Tracking}, que domina el consumo de CPU. Se indican tambi\'en las
+RoIs \emph{TauCore} y \emph{TauIso} empleadas en el paso de \emph{tracking}
+r\'apido.}
+\label{fig:rate_time}
+\end{figure}
+
+\subsection{Relevancia y encuadre del trabajo}
+
+En ese contexto, este proyecto aborda una pregunta concreta y de inter\'es
+inmediato para la Colaboraci\'on: \textbf{determinar qu\'e fracci\'on del fondo
+puede rechazarse, sin p\'erdida apreciable de se\~nal, utilizando \'unicamente la
+informaci\'on disponible antes de reconstruir trazas}. La respuesta no es
+evidente a priori: el paso \texttt{CaloMVA}
+provee \emph{topo-clusters} y variables de forma de cascada, pero carece de los
+observables de traza (multiplicidad, aislamiento, v\'ertice) sobre las que se
+apoya la identificaci\'on de $\tau$ tradicional.
+
+El trabajo se inscribe adem\'as en la estrategia m\'as amplia del grupo
+experimental del IFLP dentro de ATLAS, y se articula con la l\'inea
+fenomenol\'ogica del mismo instituto, que estudia el incremento de la
+producci\'on doble de Higgs mediada por \emph{leptoquarks} y su extracci\'on
+mediante herramientas de aprendizaje
+autom\'atico~\cite{DaRold:2021,DaRold:2024,DaRold:2025,Dorsner:2016}. Esta
+retroalimentaci\'on entre teor\'ia y experimento es precisamente el marco en el
+que se desarrollar\'a el Trabajo de Diploma del becario
+(Secci\'on~\ref{sec:conclusiones}).
+
+% =====================================================================
+% 4. OBJETIVOS
+% =====================================================================
+\clearpage
+\section{Objetivos e hip\'otesis}
+\label{sec:objetivos}
+
+\subsection{Hip\'otesis de trabajo}
+
+La informaci\'on calorim\'etrica disponible en el paso \texttt{CaloMVA} del HLT
+--- \emph{topo-clusters} y variables de alto nivel del \emph{TauJet}
+calorim\'etrico --- contiene poder discriminante suficiente para rechazar una
+fracci\'on significativa de \emph{jets} de QCD conservando una eficiencia de
+se\~nal muy alta ($\epssig \gtrsim 98\%$), y ese poder puede explotarse con
+una versi\'on reducida de las arquitecturas tipo GN2 ya empleadas en el paso de
+precisi\'on, con un costo de inferencia compatible con las restricciones
+temporales del HLT.
+
+\subsection{Objetivo general}
+
+Optimizar la identificaci\'on de leptones $\tau$ en el \emph{trigger} de ATLAS
+mediante t\'ecnicas de aprendizaje autom\'atico aplicadas en \emph{etapas
+tempranas} del HLT, con el fin de habilitar un rechazo de fondo previo a la
+reconstrucci\'on de trazas.
+
+\subsection{Objetivos espec\'ificos}
+
+\begin{enumerate}[label=\textbf{OE\arabic*.},leftmargin=*,itemsep=3pt]
+  \item Comprender la arquitectura del \emph{trigger} de ATLAS, en particular
+        la cadena de reconstrucci\'on de $\tau$ (L1/L0 $\to$ \texttt{CaloMVA}
+        $\to$ FTF $\to$ \emph{Precision Tracking} $\to$ \emph{Precision Reco}) y
+        las variables disponibles en cada paso.
+  \item Producir muestras de entrenamiento dedicadas (formato HDF5) con la
+        informaci\'on del contenedor de \emph{TauJets} calorim\'etricos,
+        incluyendo las variables necesarias para el estudio.
+  \item Implementar el preprocesamiento de datos (selecci\'on, ``aplanado'' de
+        los espectros de $\pt$ y $\eta$, particiones de entrenamiento,
+        validaci\'on y prueba).
+  \item Entrenar clasificadores GNN con atenci\'on (SALT) para separar $\tauh$
+        de \emph{jets} de QCD a partir de informaci\'on calorim\'etrica.
+  \item Explorar sistem\'aticamente el espacio de configuraciones: tama\~no de
+        la red y conjuntos de variables de entrada.
+  \item Cuantificar el desempe\~no en funci\'on de $\pt$ y $\eta$, y evaluar la
+        robustez frente al tipo de muestra y al modo de decaimiento (1P/3P).
+  \item Incorporar como entrada adicional los \emph{hits} de los detectores de
+        p\'ixeles y SCT contenidos en la RoI.
+  \item Comunicar los resultados al grupo de \emph{Tau Trigger} de ATLAS.
+\end{enumerate}
+
+\subsection{Grado de cumplimiento}
+
+La Tabla~\ref{tab:cumplimiento} resume el estado de cada objetivo al cierre del
+per\'iodo. \textbf{Se cumplieron todos los objetivos espec\'ificos con la
+excepci\'on de OE7} (incorporaci\'on de \emph{hits}), que qued\'o en curso por
+las razones t\'ecnicas que se detallan en la
+Secci\'on~\ref{sec:discusion}: las muestras con \emph{hits} de p\'ixeles y SCT
+fueron efectivamente producidas y validadas, pero con estad\'istica limitada y
+con una composici\'on de se\~nal y fondo distinta a la usada para el estudio
+principal, por lo que se opt\'o --- de com\'un acuerdo con el grupo --- por
+consolidar primero el estudio \emph{calo-only} de alta estad\'istica.
+
+\begin{table}[htbp]
+\centering
+\caption{Estado de cumplimiento de los objetivos espec\'ificos del plan de
+trabajo original.}
+\label{tab:cumplimiento}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}clp{5.6cm}@{}}
+\toprule
+\textbf{Obj.} & \textbf{Estado} & \textbf{Observaciones} \\
+\midrule
+OE1 & Cumplido            & Formaci\'on te\'orica y t\'ecnica completa. \\
+OE2 & Cumplido            & Producci\'on propia de HDF5 con TDD (contenedor \texttt{HLT\_TrigTauRecMerged\_CaloMVA}). \\
+OE3 & Cumplido            & Preprocesamiento con Umami; aplanado en $\pt$ y $\eta$. \\
+OE4 & Cumplido            & Entrenamientos GN2/GN3 con SALT. \\
+OE5 & Cumplido            & 10 tama\~nos de red y 8 conjuntos de variables evaluados. \\
+OE6 & Cumplido            & Curvas de eficiencia y \emph{mistag} vs.\ $\pt$ y $\eta$; 1P vs.\ 3P; 4 muestras. \\
+OE7 & \textbf{En curso}   & HDF5 con \emph{hits} de p\'ixeles+SCT producidos y listos; entrenamiento pendiente por estad\'istica limitada. \\
+OE8 & Cumplido            & Presentaci\'on en reuni\'on del grupo de \emph{Tau Trigger} (CERN, modalidad remota). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+% 5. METODOLOGIA
+% =====================================================================
+\clearpage
+\section{Metodolog\'ia y t\'ecnicas empleadas}
+\label{sec:metodologia}
+
+\subsection{El detector ATLAS: subsistemas relevantes}
+
+ATLAS~\cite{ATLAS:detector} es un detector de prop\'osito general con
+simetr\'ia cil\'indrica en torno al punto de interacci\'on, compuesto por tres
+grandes bloques:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Detector interno de trazas} (\emph{Inner Detector}), inmerso en
+        un campo solenoidal de $2\,$T: detector de p\'ixeles (incluida la capa
+        IBL), detector de microbandas de silicio (SCT) y detector de radiaci\'on
+        de transici\'on (TRT). Provee la medici\'on de trazas cargadas y de
+        v\'ertices en $|\eta|<2{,}5$. Para el \emph{Run~4} ser\'a reemplazado
+        \'integramente por el ITk, de silicio en su
+        totalidad~\cite{ATLAS:ITkTDR}.
+  \item \textbf{Calor\'imetros}: calor\'imetro electromagn\'etico de arg\'on
+        l\'iquido (LAr) con geometr\'ia de acorde\'on, segmentado
+        longitudinalmente en \emph{presampler} (PS) y tres capas (EM1, EM2,
+        EM3); y calor\'imetro hadr\'onico de tejas centelladoras (Tile) en la
+        regi\'on central, complementado por calor\'imetros de LAr en las tapas y
+        la regi\'on \emph{forward}. Esta segmentaci\'on longitudinal es la que
+        permite construir variables de forma de cascada (\emph{shower shapes})
+        capaces de distinguir la cascada estrecha de un $\tauh$ de un
+        \emph{jet} de QCD.
+  \item \textbf{Espectr\'ometro de muones}: c\'amaras de deriva y de disparo
+        embebidas en el sistema de imanes toroidales.
+\end{itemize}
+
+La reconstrucci\'on calorim\'etrica se basa en \emph{topo-clusters}: agrupamientos
+de celdas topol\'ogicamente conectadas con alta relaci\'on
+se\~nal-ruido~\cite{ATLAS:topoclustering}. Estos objetos, calibrados con el
+esquema de pesos locales (LCW), son la semilla de los \emph{jets} anti-$k_{T}$
+con $R=0{,}4$~\cite{antikt} sobre los que se reconstruyen los candidatos a
+$\tau$~\cite{ATLAS:tau_reco}, y son la entrada principal del clasificador
+desarrollado en este trabajo.
+
+\subsection{Principio de funcionamiento del \emph{trigger} de ATLAS}
+
+Con un cruce de haces cada $25\,$ns (tasa nominal de $40\,$MHz) y una capacidad
+de guardado de eventos a disco de unos pocos kHz, ATLAS debe descartar en tiempo real
+m\'as del $99{,}99\%$ de los eventos. Esto se logra con un sistema de dos
+niveles~\cite{ATLAS:trigger_run3}:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Nivel 1 (L1)}, implementado en \emph{hardware} dedicado
+        (FPGAs), con una latencia de $\mathcal{O}(\mu\mathrm{s})$ y una tasa de
+        salida de $\sim100\,$kHz. Trabaja con informaci\'on de granularidad
+        reducida: \emph{trigger towers} y \emph{supercells}. Los candidatos a
+        $\tau$ se construyen en dos procesadores: el \textbf{eFEX}
+        (granularidad $0{,}1\times0{,}025$ en $\eta$--$\phi$, ventana
+        $0{,}3\times0{,}3$, estimaci\'on precisa de $E_{\mathrm{T}}$ y un
+        \emph{Boosted Decision Tree} para discriminar se\~nal de fondo) y el
+        \textbf{jFEX} (granularidad $0{,}1\times0{,}1$, ventana
+        $0{,}7\times0{,}7$ con anillo de aislamiento). En L1Topo ambos se
+        combinan en objetos \emph{cTAU}, sobre los que se aplican condiciones de
+        aislamiento y selecciones topol\'ogicas ($\Delta R$ entre patas,
+        presencia de \emph{jets}, etc.).
+  \item \textbf{High Level Trigger (HLT)}, implementado en \emph{software}
+        (\emph{framework} Athena~\cite{athena}) sobre una granja de CPUs, con un
+        tiempo de procesamiento de $\mathcal{O}(0{,}5\,\mathrm{s})$ por evento.
+        Reconstruye los eventos aceptados por L1 dentro de las RoIs definidas
+        por \'este, de manera incremental: cada paso (\emph{step}) es seguido por
+        una hip\'otesis que aplica un corte, de modo que los eventos se
+        descartan lo antes posible.
+\end{itemize}
+
+\subsection{La cadena de \emph{trigger} de $\tau$ y el punto de intervenci\'on}
+
+La Figura~\ref{fig:cadena} detalla la cadena de reconstrucci\'on y ubica el
+aporte de este trabajo. Cada paso (banda azul) va seguido de una hip\'otesis
+(banda verde) que aplica un corte y descarta los candidatos que no lo superan;
+bajo cada bloque se indica la regi\'on de inter\'es sobre la que opera.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  paso/.style={draw=cernblue!70,fill=cernblue!8,rounded corners=1.5pt,
+               align=center,text width=40mm,minimum height=15mm,inner sep=2.5pt},
+  l0/.style={paso,draw=cerngrey,fill=boxgrey},
+  nuevo/.style={paso,draw=red!70!black,fill=red!8,line width=0.9pt},
+  hipo/.style={draw=green!45!black,fill=green!10,rounded corners=1.5pt,
+               align=center,text width=40mm,minimum height=6.5mm,
+               font=\scriptsize\itshape,inner sep=2pt},
+  hiponuevo/.style={hipo,draw=red!70!black,fill=red!12,line width=0.9pt},
+  roi/.style={align=center,text width=42mm,font=\scriptsize\itshape,
+              color=cerngrey},
+  arr/.style={-{Stealth[length=2.2mm]},draw=cerngrey,thick}
+]
+% ---------------- fila superior
+\node[l0]                        (s1) at (0,0)   {\textbf{Nivel 0/1}\\
+  eFEX $+$ jFEX\\ eTAU / cTAU};
+\node[paso]                      (s2) at (5.2,0) {\textbf{Calo-Only}\\
+  \emph{TopoClustering} $+$ reco.\\ del \emph{jet} semilla $+$ reco.\\
+  de $\tau$ $+$ TES};
+\node[nuevo]                     (s3) at (10.4,0){\textbf{Calo$+$Hits}\\
+  formaci\'on de \emph{space points}\\ $+$ HitZ $+$
+  \textbf{preselecci\'on}};
+
+\node[hipo,below=1.2mm of s1]    (h1) {$E_{\mathrm{T}}$, BDT, aislamiento};
+\node[hipo,below=1.2mm of s2]    (h2) {$\pt$ del \emph{calo-jet}};
+\node[hiponuevo,below=1.2mm of s3](h3){\textbf{\emph{score} de presel. C$+$H}};
+
+\node[roi,below=1.0mm of h1] {RoI inicial del L0};
+\node[roi,below=1.0mm of h2] {RoI \emph{EFSeed}};
+\node[roi,below=1.0mm of h3] {RoI \emph{TauHits}\\ (cu\~na en $\Delta\phi$)};
+
+\node[font=\scriptsize\bfseries,color=red!70!black,align=center,
+      text width=42mm,above=1.5mm of s3]
+  {Preselecci\'on GNN --- \emph{este trabajo}};
+\node[font=\scriptsize\itshape,color=cerngrey,above=1.5mm of s1] {$\sim25\,$ns};
+
+% ---------------- fila inferior
+\node[paso]                      (s4) at (0,-4.6) {\textbf{Fast Tracking}\\
+  FTF sobre las RoIs\\ \emph{TauCore} y \emph{TauIso}};
+\node[paso]                      (s5) at (5.2,-4.6){\textbf{Precision Tracking}\\
+  reajuste con \emph{hits} del TRT,\\ resoluci\'on de ambig\"uedades};
+\node[paso]                      (s6) at (10.4,-4.6){\textbf{Reconstrucci\'on}\\
+  \textbf{completa del TauJet}\\ asociaci\'on de trazas,\\
+  recalibraci\'on TES, ID};
+
+\node[hipo,below=1.2mm of s4]    (h4) {(futuro) \emph{score} de presel.\ FTF};
+\node[hipo,below=1.2mm of s6]    (h6) {$N_{\mathrm{trk}}$,
+  $N_{\mathrm{trk}}^{\mathrm{iso}}$, \emph{score} GNTau};
+
+\node[roi,below=1.0mm of h4] {$0{,}1\!\times\!0{,}1$ y
+  $0{,}4\!\times\!0{,}4$;\\ $\Delta z/2 = 180\,$mm};
+\node[roi,below=6.5mm of s5] {RoI \emph{TauIso}};
+\node[roi,below=1.0mm of h6] {salida: evento aceptado\\ ($\sim0{,}5\,$s)};
+
+% ---------------- conexiones
+\draw[arr] (h1.east) -- ++(0.35,0) |- (s2.west);
+\draw[arr] (h2.east) -- ++(0.35,0) |- (s3.west);
+\draw[arr] (h3.east) -- ++(0.4,0) |- (12.8,-3.4) -- (-2.9,-3.4)
+           -- (-2.9,-4.6) -- (s4.west);
+\draw[arr] (s4.east) -- (s5.west);
+\draw[arr] (s5.east) -- (s6.west);
+\end{tikzpicture}
+\caption{Cadena de reconstrucci\'on de $\tau$ del \emph{Event Filter} y
+ubicaci\'on de la preselecci\'on desarrollada en esta beca. En azul los pasos de
+reconstrucci\'on, en verde las hip\'otesis que aplican un corte y en gris la
+regi\'on de inter\'es sobre la que opera cada paso. El paso \emph{Calo$+$Hits}
+es el \'ultimo que antecede al \emph{Fast Tracking}: un candidato rechazado
+all\'i no llega a pagar el costo del FTF ni de los pasos posteriores. La
+identificaci\'on final (\emph{GNTau}) ya emplea redes de grafos, pero se
+ejecuta reci\'en al cierre de la cadena.}
+\label{fig:cadena}
+\end{figure}
+
+El paso \emph{Calo-Only} reconstruye \emph{TauJets} usando solo el
+calor\'imetro: \emph{jets} anti-$k_{T}$ LCTopo construidos a partir de
+\emph{topo-clusters}, eje del $\tau$ calculado desde los baricentros de los
+\emph{clusters}, calibraci\'on de energ\'ia mediante la \emph{Tau Energy Scale}
+(TES) con un \emph{Boosted Regression Tree}, y finalmente un corte en el $\pt$
+calibrado. El paso siguiente, \emph{Calo$+$Hits}, a\~nade la formaci\'on de
+\emph{space points} en los detectores de silicio y la estimaci\'on \emph{HitZ}
+de la coordenada longitudinal del v\'ertice, sin ejecutar a\'un ning\'un
+algoritmo de reconstrucci\'on de trazas. \textbf{Es en este punto donde se
+inserta el clasificador desarrollado}: es la \'ultima etapa en la que todav\'ia
+no se ha pagado el costo del FTF. En la nomenclatura del \emph{Run~3} el paso
+\emph{Calo-Only} corresponde a \texttt{CaloMVA}, que es el contenedor del que
+se volcaron las variables de entrenamiento (Secci\'on~\ref{sec:muestras}).
+
+\subsection{Arquitectura del clasificador}
+
+Se emple\'o una red \emph{standalone} basada en la arquitectura GN2/GN3 de
+ATLAS~\cite{gn2}, conceptualmente una red neuronal de
+grafos~\cite{gnn_intro,particlenet} con capas \emph{transformer} de
+atenci\'on~\cite{attention}:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Redes inicializadoras} (\emph{initializer networks})
+        independientes, que embeben cada constituyente del evento. En la
+        configuraci\'on \emph{calo-only} hay una \'unica red de este tipo, que
+        procesa los \emph{topo-clusters}; la extensi\'on prevista agrega una
+        segunda red para los \emph{hits} de silicio.
+  \item \textbf{Capas de atenci\'on} compartidas, que permiten que cada
+        \emph{cluster} ``vea'' a los dem\'as, capturando la topolog\'ia de la
+        cascada sin imponer un orden.
+  \item \textbf{Variables globales} del \emph{TauJet} ($f_{\tau}$), concatenadas
+        a cada constituyente antes de la etapa de embebido.
+  \item \textbf{Agregaci\'on por atenci\'on global} (\emph{global attention
+        pooling}), que reduce la representaci\'on condicional de los
+        $n_{\mathrm{cls}}+n_{\mathrm{hit}}$ constituyentes a un \'unico vector
+        de evento.
+  \item \textbf{Tarea de salida} de clasificaci\'on con \textbf{dos clases:
+        $\tau$ hadr\'onicos (\emph{hadronic taus}) y \emph{jets} de QCD}. La
+        red devuelve la probabilidad de pertenencia a cada una, y el corte de
+        preselecci\'on se aplica sobre ese puntaje.
+\end{itemize}
+
+La Figura~\ref{fig:arquitectura} esquematiza la arquitectura completa, con las
+dos ramas de entrada, el bloque \emph{transformer} de atenci\'on y la salida de
+dos clases.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{gnn_architecture.png}
+\caption{Arquitectura del clasificador. Cada \emph{topo-cluster}
+($f_{\mathrm{cls}}$) y, en la extensi\'on prevista, cada \emph{hit} de silicio
+($f_{\mathrm{hit}}$) se concatena con las variables globales del \emph{TauJet}
+($f_{\tau}$) y se embebe mediante una red inicializadora propia
+(\emph{Cluster Initializer} y \emph{Hit Initializer}). Los vectores resultantes
+alimentan un \emph{Graph Transformer} con atenci\'on por producto escalar
+(dos bloques de \emph{multi-head attention}), que produce una representaci\'on
+condicional de los $n_{\mathrm{cls}}+n_{\mathrm{hit}}$ constituyentes. Una
+etapa de \emph{global attention pooling} la reduce a un \'unico vector de
+evento, del que se obtiene la salida: la probabilidad de que el candidato
+corresponda a un $\tau$ hadr\'onico o a un \emph{jet} de QCD, las dos clases
+del clasificador. En los resultados de este informe la rama de \emph{hits} no
+est\'a activa (configuraci\'on \emph{calo-only}).}
+\label{fig:arquitectura}
+\end{figure}
+
+Se utilizaron los $N_{\mathrm{eff}}$ \emph{clusters} m\'as energ\'eticos
+(\emph{effective clusters}) de cada RoI.
+
+El punto de partida de todos los entrenamientos es el conjunto
+\emph{\textbf{Baseline Variables}} (\textbf{BV}): el mismo que utiliza la
+identificaci\'on \emph{GNTau} del HLT, trasladado sin modificaciones al paso
+calorim\'etrico. Todas las dem\'as combinaciones ensayadas se definen por
+agregado respecto de ese conjunto, de modo que BV act\'ua como referencia
+com\'un en todas las comparaciones de la Secci\'on~\ref{sec:resultados}.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Variables de entrada del clasificador,
+organizadas por conjunto. Las columnas distinguen el nivel al que se aplica
+cada variable: globales del \emph{TauJet} o por \emph{topo-cluster}. El
+conjunto \emph{Baseline Variables} (BV) es el heredado de la identificaci\'on
+\emph{GNTau} del HLT; los bloques siguientes son los agregados evaluados en
+este trabajo.}
+\label{tab:vars_unif}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.85cm}
+                   >{\raggedright\arraybackslash}p{2.95cm}
+                   >{\raggedright\arraybackslash}p{3.15cm}
+                   >{\raggedright\arraybackslash}p{2.95cm}
+                   >{\raggedright\arraybackslash}p{3.00cm}@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{TauJet Variables}}
+ & \multicolumn{2}{c}{\textbf{TopoCluster Variables}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Conjunto} & \textbf{Variables} & \textbf{Descripci\'on}
+ & \textbf{Variables} & \textbf{Descripci\'on} \\
+\midrule
+\textbf{Baseline Variables (BV)}
+ & $\pt$ \newline \texttt{centFrac} \newline \texttt{ptRatioEflowApprox}
+   \newline \texttt{mEFlowApprox}
+ & Momento transverso calibrado; fracci\'on central de energ\'ia; sistema
+   EFlow de los 2 \emph{clusters} l\'ideres
+ & $E_{\mathrm{T}}$, $\Delta\eta$, $\Delta\phi$ \newline \texttt{CENTER\_MAG}
+   \newline \texttt{CENTER\_LAMBDA} \newline \texttt{SECOND\_LAMBDA} \newline
+   \texttt{SECOND\_R} \newline \texttt{FIRST\_ENG\_DENS} \newline
+   \texttt{EM\_PROBABILITY}
+ & Momento relativo al eje del $\tau$; centroide de energ\'ia; centroide en
+   profundidad; segundos momentos longitudinal y radial; densidad de
+   energ\'ia; probabilidad de origen EM \\
+\midrule
+\textbf{Cinem\'atica}
+ & $\eta$ (adicional)
+ & Pseudorapidez; define las configuraciones ``$+\eta$''
+ & --- & --- \\
+\addlinespace[3pt]
+\textbf{Cluster-Based (TCLV)}
+ & \texttt{numTopoClusters} \newline \texttt{topoInvMass} \newline
+   \texttt{effTopoInvMass} \newline \texttt{topoMeanDeltaR} \newline
+   \texttt{effTopoMeanDeltaR}
+ & Multiplicidad, masa invariante y apertura angular media del sistema de
+   \emph{clusters}
+ & --- & --- \\
+\addlinespace[3pt]
+\textbf{Cell-Based (TCEV)}
+ & \texttt{numCells} \newline \texttt{cellBasedEnergy-} \newline \texttt{Ring1--7}
+ & Multiplicidad de celdas; energ\'ia en 7 anillos conc\'entricos, de
+   $\Delta R<0{,}05$ a $\Delta R<0{,}4$
+ & --- & --- \\
+\addlinespace[3pt]
+\textbf{Layer (CLyr)}
+ & --- & ---
+ & \texttt{E\_FRAC\_EM0/1/2/3} \newline \texttt{E\_FRAC\_HAD}
+ & Fracciones de energ\'ia por capa calorim\'etrica, calculadas en el TDD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A partir de los conjuntos de la Tabla~\ref{tab:vars_unif} se definen las siete
+configuraciones comparadas en la Secci\'on~\ref{sec:resultados}, que se resumen en la
+Tabla~\ref{tab:configs}. La nomenclatura es acumulativa: el nombre indica qu\'e
+variables globales se usan y qu\'e agregados se activan, mientras que los
+\emph{topo-clusters} est\'an presentes en todas.
+
+\begin{table}[htbp]
+\centering
+\caption{Configuraciones de variables de entrada evaluadas. ``BV'' denota el
+conjunto \emph{baseline} definido en la Tabla~\ref{tab:vars_unif}.
+Todas las configuraciones reciben adem\'as los
+\emph{topo-clusters} como constituyentes de la red inicializadora.}
+\label{tab:configs}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Configuraci\'on} & \textbf{Variables globales del \emph{TauJet}}
+  & \textbf{Variables por \emph{cluster}} \\
+\midrule
+\texttt{BV}                        & BV ($\pt$, \texttt{centFrac}, EFlow)
+  & BV \\
+\texttt{BV+eta}                    & BV $+\ \eta$          & BV \\
+\texttt{pT-Only}                   & solo $\pt$            & BV \\
+\texttt{pT+eta}                    & $\pt$, $\eta$         & BV \\
+\texttt{BV+TCLV+CLyr}              & BV $+$ TCLV           & BV $+$ CLyr \\
+\texttt{BV+TCLV+TCEV+CLyr}         & BV $+$ TCLV $+$ TCEV  & BV $+$ CLyr \\
+\texttt{pT+TCEV+CLyr}              & $\pt$ $+$ TCEV        & BV $+$ CLyr \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Muestras simuladas y preprocesamiento}
+\label{sec:muestras}
+
+Las muestras de entrenamiento se generaron a partir de simulaci\'on completa de
+Monte Carlo de la campa\~na \texttt{mc23c}, con
+\textsc{Pythia}\,8~\cite{pythia8}:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Se\~nal}: $\gamma^{*}\to\tau\tau$ (con \emph{mass weighting}
+        para poblar todo el espectro de $\pt$), $18\times10^{6}$ $\tau$.
+  \item \textbf{Fondo}: \emph{di-jet} inclusivo en cuatro cortes de
+        \emph{slice} (JZ1--JZ4), $60\times10^{6}$ $\tau$ falsos.
+  \item \textbf{Muestras de validaci\'on cruzada}: $t\bar{t}$,
+        $Z\to\tau\tau$ (\textsc{Powheg+Pythia}\,8) y $Z\to\tau\tau$
+        (\textsc{Sherpa}\,2.2.14), para controlar sesgos de generador.
+\end{itemize}
+
+Sobre los AOD se aplic\'o la preselecci\'on
+$\pt > 20\GeV$, $|\eta| < 2{,}5$, exigiendo la correspondencia con la cadena
+\texttt{HLT\_tau20\_idperf\_tracktwoMVA\_L1eTAU12}. La elecci\'on de una cadena
+\texttt{idperf} (como aquella selecci\'o que no utiliza trazas del candidato) en lugar de 
+\texttt{perf} ($N_{\mathrm{trk}}\le3$, $N_{\mathrm{trk}}^{\mathrm{iso}}\le1$) fue una 
+decisi\'on metodol\'ogica deliberada: una preselecci\'on que se ejecuta \emph{antes} del
+\emph{tracking} no puede entrenarse sobre un fondo ya filtrado por variables de
+traza, porque eso introduce un sesgo optimista.
+
+La cadena de procesamiento de datos fue:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Producci\'on de HDF5 con el TDD}~\cite{tdd}. Se parti\'o de
+        muestras existentes con las variables \emph{baseline} y se migr\'o a una
+        producci\'on propia (\emph{fork} del TDD, con un parche menor a Athena)
+        para cambiar el contenedor de \emph{TauJets} a
+        \texttt{HLT\_TrigTauRecMerged\_CaloMVA} e incorporar las variables
+        adicionales de la Tabla~\ref{tab:vars_unif}.
+  \item \textbf{Inspecci\'on y validaci\'on con ROOT}~\cite{root}: verificaci\'on
+        de contenedores en los AOD (\textit{Atlas Object Data Format}), control de distribuciones de las variables
+        volcadas y comparaci\'on con la reconstrucci\'on est\'andar.
+  \item \textbf{Preprocesamiento con Umami}~\cite{umami}: mezcla de muestras,
+        ``aplanado'' (\emph{flattening}) de los espectros de $\pt$ y $\eta$ para
+        evitar que la red aprenda la forma del espectro en lugar de la
+        estructura de la cascada, normalizaci\'on de variables y construcci\'on
+        de las particiones de entrenamiento, validaci\'on y prueba.
+  \item \textbf{Entrenamiento con SALT}~\cite{salt}, implementado sobre
+        \textsc{PyTorch}~\cite{pytorch}, partiendo de la configuraci\'on del
+        \emph{GNTau} del HLT y adapt\'andola a las entradas del paso
+        \texttt{CaloMVA}.
+  \item \textbf{Evaluaci\'on}: curvas ROC (rechazo de fondo frente a eficiencia
+        de $\tau$), y eficiencias de se\~nal y tasas de \emph{mistag}
+        diferenciales en $\pt$ y $\eta$ a punto de trabajo fijo.
+\end{enumerate}
+
+\subsection{Recursos de c\'omputo}
+
+Los entrenamientos se realizaron sobre una unidad de procesamiento gr\'afico
+(GPU) integrada al \emph{cluster} de c\'omputo del que dispone el grupo de
+trabajo en el IFLP, el mismo recurso previsto en el plan del Trabajo de Diploma
+para la etapa de construcci\'on de clasificadores. El flujo se dise\~n\'o de
+forma escalable: primero pruebas sobre conjuntos reducidos en m\'aquina local
+para depurar la configuraci\'on, luego entrenamientos completos en el
+\emph{cluster} del IFLP y, una vez consolidado el procedimiento, la
+posibilidad de procesar las muestras completas en la GRID del WLCG.
+
+\subsection{Desarrollo del c\'odigo de an\'alisis}
+
+El aporte de c\'odigo del becario se organiz\'o en cuatro bloques, todos
+versionados y documentados para su reutilizaci\'on por el grupo:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{Fork} del TDD con la configuraci\'on de volcado de los
+        \emph{TauJets} de \texttt{CaloMVA} y las variables adicionales, m\'as el
+        parche de Athena requerido (preparado para ser propuesto como
+        \emph{merge request} al repositorio central).
+  \item Configuraciones de preprocesamiento (Umami) y de entrenamiento (SALT)
+        para cada una de las combinaciones de variables estudiadas.
+  \item \emph{Scripts} de graficaci\'on y evaluaci\'on, que producen las curvas
+        de eficiencia, \emph{mistag} y ROC con el estilo est\'andar de ATLAS y
+        sus bandas de incertidumbre estad\'istica.
+  \item Utilidades de barrido de hiperpar\'ametros y de comparaci\'on
+        sistem\'atica de modelos.
+\end{itemize}
+
+% =====================================================================
+% 6. LABOR Y RESULTADOS
+% =====================================================================
+\clearpage
+\section{Labor desarrollada y resultados obtenidos}
+\label{sec:resultados}
+
+\subsection{Cronolog\'ia de actividades}
+
+La Tabla~\ref{tab:cronologia} resume el desarrollo del trabajo.
+
+\begin{table}[htbp]
+\centering
+\caption{Cronolog\'ia sint\'etica de las actividades desarrolladas durante el
+per\'iodo de la beca.}
+\label{tab:cronologia}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.0cm}p{11.5cm}@{}}
+\toprule
+\textbf{Etapa} & \textbf{Actividades} \\
+\midrule
+Formaci\'on inicial &
+  Estudio de la f\'isica del lept\'on $\tau$ y de su reconstrucci\'on en ATLAS;
+  estudio de la arquitectura del \emph{trigger} (L1: eFEX/jFEX, eTAU/jTAU/cTAU;
+  HLT: secuencias \texttt{ptonly}, \texttt{tracktwoMVA}, \texttt{tracktwoLLP},
+  \texttt{trackLRT}); lectura de la bibliograf\'ia de GNN y \emph{transformers};
+  familiarizaci\'on con Athena, ROOT y el entorno de c\'omputo del IFLP. \\
+\addlinespace
+Puesta en marcha del \emph{pipeline} &
+  Primeros entrenamientos sobre muestras HDF5 preexistentes con las variables
+  \emph{baseline}; validaci\'on del flujo TDD $\to$ Umami $\to$ SALT $\to$
+  evaluaci\'on. \\
+\addlinespace
+Producci\'on de datos propia &
+  \emph{Fork} del TDD y parche de Athena; cambio al contenedor
+  \texttt{HLT\_TrigTauRecMerged\_CaloMVA}; incorporaci\'on de variables de
+  \emph{clusters} y de celdas; producci\'on de los HDF5 de se\~nal ($18$M
+  $\tau$) y fondo ($60$M $\tau$ falsos); producci\'on adicional con
+  \emph{hits} de p\'ixeles y SCT. \\
+\addlinespace
+Exploraci\'on de arquitecturas &
+  Evaluaci\'on de 10 tama\~nos de red; estudio del sesgo inducido por la
+  preselecci\'on \texttt{perf} frente a \texttt{idperf}. \\
+\addlinespace
+Optimizaci\'on de variables &
+  Comparaci\'on sistem\'atica de conjuntos de entrada: BV, $\pt$ (+$\eta$),
+  fracciones por capa (CLyr), variables de alto nivel de \emph{clusters} (TCLV)
+  y de celdas (TCEV). \\
+\addlinespace
+Validaci\'on y robustez &
+  Desempe\~no diferencial en $\pt$ y $\eta$; separaci\'on 1P/3P; evaluaci\'on
+  en $t\bar{t}$ y $Z\to\tau\tau$ de dos generadores distintos. \\
+\addlinespace
+Comunicaci\'on &
+  Preparaci\'on y presentaci\'on de resultados en una reuni\'on del grupo de
+  \emph{Tau Trigger} de ATLAS (CERN, Ginebra; modalidad remota). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Definici\'on del punto de trabajo y m\'etricas}
+
+Por dise\~no, una preselecci\'on debe ser marcadamente laxa en se\~nal: el
+objetivo es que no degrade el rechazo global una vez combinada con la
+identificaci\'on primaria (\emph{GNTau}). Se adopt\'o como punto de trabajo
+nominal $\epssig = 98\%$ (con resultados equivalentes a $99\%$ producidos en
+paralelo como control), fijando el umbral en el puntaje de salida de la red de
+modo de obtener esa eficiencia global. Las m\'etricas reportadas son:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Eficiencia de se\~nal} $\epssig$: fracci\'on de $\tauh$
+        verdaderos (1P+3P) que superan el umbral.
+  \item \textbf{Tasa de \emph{mistag}} $\epsbkg$: fracci\'on de \emph{jets} de
+        QCD que superan el umbral; su complemento, $1-\epsbkg$, es el rechazo de
+        fondo.
+  \item \textbf{Rechazo de fondo} $1/\epsbkg$ en funci\'on de la eficiencia de
+        $\tau$ (curva ROC), y su relaci\'on con un modelo de referencia.
+\end{itemize}
+
+\subsection{Elecci\'on del tama\~no de la red}
+\label{sec:tamano}
+
+El dise\~no de una red neuronal no responde a un procedimiento anal\'itico
+cerrado: la elecci\'on del n\'umero de capas y de su ancho es un conocimiento
+emp\'irico, que se construye por prueba y error sobre el problema concreto. En
+este caso el criterio de b\'usqueda estuvo fijado por la etapa de la cadena en
+la que el clasificador debe ejecutarse. Al tratarse de una preselecci\'on
+temprana, que corre una vez por cada RoI y antes de cualquier reconstrucci\'on
+de trazas, el objetivo no es maximizar el poder discriminante en abstracto sino
+\textbf{obtener la red m\'as peque\~na posible} que conserve ese poder: cada
+par\'ametro adicional se traduce en tiempo de inferencia multiplicado por la
+tasa de entrada del paso, y ese presupuesto temporal es precisamente el recurso
+que la preselecci\'on pretende ahorrar.
+
+\subsubsection*{Metodolog\'ia}
+
+Se entrenaron diez configuraciones de tama\~no decreciente, variando el ancho de
+las capas de la red inicializadora y de la red de clasificaci\'on. Los
+entrenamientos se realizaron con el repositorio
+\textbf{SALT}~\cite{salt}, que provee la implementaci\'on de la arquitectura y
+la gesti\'on del ciclo de entrenamiento y validaci\'on. La comparaci\'on entre
+tama\~nos se hizo sobre el \'indice de p\'erdida de validaci\'on
+(\emph{Val/Loss}) registrado \'epoca a \'epoca: para cada configuraci\'on se
+sigue la evoluci\'on de esa curva, se identifica su m\'inimo --- la \'epoca a
+partir de la cual el modelo comienza a sobreajustar, cuando la p\'erdida de
+validaci\'on deja de bajar y empieza a crecer --- y se toma ese valor m\'inimo
+como figura de m\'erito de la configuraci\'on.
+
+\subsubsection*{Resultados}
+
+Las diez configuraciones mostraron un comportamiento muy similar, lo que ya
+constituye el resultado central de este estudio: \textbf{el desempe\~no es
+robusto frente a reducciones sustanciales del tama\~no del modelo}, de modo que
+el costo de inferencia puede minimizarse sin sacrificar poder discriminante.
+Para la discusi\'on se presentan las \textbf{tres configuraciones de mejor
+rendimiento como grupo representativo} (Tabla~\ref{tab:modelos}); las restantes
+se comportan de manera equivalente y se omiten por brevedad.
+
+\begin{table}[htbp]
+\centering
+\caption{Las tres configuraciones de mejor rendimiento entre los diez tama\~nos
+de red evaluados, presentadas como grupo representativo. Se indica el ancho de
+las capas de la red inicializadora y de la red de clasificaci\'on, el valor
+m\'inimo de \emph{Val/Loss} alcanzado y la \'epoca en que se alcanza, le\'idos
+de la Figura~\ref{fig:valloss}. La configuraci\'on \texttt{idx0} es la adoptada
+para el resto del trabajo.}
+\label{tab:modelos}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+\textbf{Modelo} & \textbf{Red} & \textbf{Red de} & \textbf{\emph{Val/Loss}}
+  & \textbf{\'Epoca del} & \textbf{Observaci\'on} \\
+ & \textbf{inicializadora} & \textbf{clasificaci\'on} & \textbf{m\'inimo}
+  & \textbf{m\'inimo} & \\
+\midrule
+\texttt{idx0} & $16\times32\times16$ & $16\times32\times16\times2$
+  & $\mathbf{0{,}3385}$ & $\sim26$ & \textbf{Configuraci\'on adoptada} \\
+\texttt{idx1} & $16\times32\times64$ & $16\times32\times16\times2$
+  & $0{,}3433$ & $\sim8$ & \\
+\texttt{idx2} & $16\times32\times64$ & $64\times32\times2$
+  & $0{,}3434$ & $8$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{valloss_model_sizes.png}
+\caption{P\'erdida de validaci\'on (\emph{Val/Loss}) en funci\'on de la
+\'epoca de entrenamiento para las tres configuraciones de red de mejor
+rendimiento. Los puntos marcados se\~nalan la \'epoca de m\'inima p\'erdida de
+validaci\'on de cada curva, que es el criterio con el que se selecciona el
+modelo entrenado. Las configuraciones \texttt{idx1} y \texttt{idx2} alcanzan su
+\'optimo alrededor de la \'epoca~8 y a partir de all\'i la curva asciende con
+rapidez, se\~nal inequ\'ivoca de sobreajuste, por lo que su entrenamiento se
+detiene tempranamente; \texttt{idx0} desciende con mayor lentitud y alcanza su
+m\'inimo reci\'en hacia la \'epoca~26. Los tres valores m\'inimos quedan
+comprendidos en un intervalo de apenas $0{,}005$.}
+\label{fig:valloss}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{roc_model_sizes.png}
+\caption{Rechazo de fondo en funci\'on de la eficiencia de $\tau$ para las tres
+configuraciones de red de mejor rendimiento (Tabla~\ref{tab:modelos}),
+evaluadas con el conjunto de variables \emph{baseline}. La leyenda reproduce el
+\emph{Val/Loss} m\'inimo de cada modelo. El panel inferior muestra el cociente
+respecto de \texttt{idx0}: las otras dos configuraciones se mantienen por
+debajo de la unidad en pr\'acticamente todo el rango \'util, es decir que
+\texttt{idx0} ofrece el mejor rechazo de fondo a eficiencia de se\~nal fija,
+aunque las diferencias no superan el $5\%$.}
+\label{fig:roc}
+\end{figure}
+
+Se adopt\'o \texttt{idx0} como \textbf{configuraci\'on seleccionada para el
+resto del trabajo}, con las especificaciones de capas consignadas en la
+Tabla~\ref{tab:modelos}. El criterio fue doble y apunta en la misma
+direcci\'on: su \emph{Val/Loss} m\'inimo es sensiblemente menor que el de las
+otras dos ($0{,}3385$ frente a $0{,}3433$ y $0{,}3434$) y su curva ROC domina a
+las restantes en pr\'acticamente todo el rango \'util de eficiencia
+(Figura~\ref{fig:roc}), es decir que ofrece el mejor rechazo de fondo a
+eficiencia de se\~nal fija. La ventaja se paga en tiempo de entrenamiento ---
+\texttt{idx0} alcanza su \'optimo reci\'en hacia la \'epoca~26, frente a la
+\'epoca~8 de \texttt{idx1} e \texttt{idx2} --- y en una red de clasificaci\'on
+con una capa m\'as, un costo que se consider\'o aceptable frente a la mejora en
+desempe\~no. Que las diferencias entre las diez configuraciones se mantengan
+dentro de m\'argenes tan estrechos es, de todos modos, el resultado de fondo:
+confirma que el clasificador tolera reducciones sustanciales de tama\~no y que
+hay margen para ajustar el modelo al presupuesto temporal del paso una vez
+medidos los tiempos de inferencia en Athena.
+
+\subsection{Sesgo de la muestra de fondo: entrenamiento \texttt{perf} vs.\
+\texttt{idperf}}
+
+Se compararon dos entrenamientos id\'enticos salvo por la preselecci\'on de la
+muestra: \texttt{perf}, con cortes en n\'umero de trazas
+($N_{\mathrm{trk}}\le3$, $N_{\mathrm{trk}}^{\mathrm{iso}}\le1$), frente a
+\texttt{idperf}, sin ellos. Ambos se evaluaron sobre la misma muestra
+\texttt{idperf}, de modo que la \'unica diferencia es la composici\'on del
+conjunto con el que se entren\'o. Los resultados se recogen en la
+Figura~\ref{fig:perf}.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{perf_mistag_pt.png}
+  \caption{\emph{Mistag} de \emph{jets} de QCD vs.\ $\pt$.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{perf_mistag_eta.png}
+  \caption{\emph{Mistag} de \emph{jets} de QCD vs.\ $\eta$.}
+\end{subfigure}
+\\[4pt]
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{perf_eff_pt.png}
+  \caption{Eficiencia de $\tauh$ vs.\ $\pt$.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{perf_eff_eta.png}
+  \caption{Eficiencia de $\tauh$ vs.\ $\eta$.}
+\end{subfigure}
+\\[6pt]
+\begin{subfigure}[b]{0.56\textwidth}
+  \includegraphics[width=\textwidth]{perf_roc.png}
+  \caption{Rechazo de fondo vs.\ eficiencia de $\tau$ (curva ROC).}
+\end{subfigure}
+\caption{Comparaci\'on de los entrenamientos \texttt{perf} e \texttt{idperf}
+con el conjunto de variables \emph{baseline}, evaluados ambos sobre una muestra
+\texttt{idperf} y al punto de trabajo $\epssig = 98\%$. El entrenamiento
+\texttt{idperf} rechaza m\'as fondo en todo el rango cinem\'atico: el cociente
+de los paneles inferiores de (a) y (b) se mantiene entre $0{,}86$ y $0{,}97$,
+es decir entre un $3\%$ y un $14\%$ menos de \emph{jets} mal
+identificados. La curva ROC (e) resume esa ventaja: a eficiencia de $\tau$
+fija, \texttt{idperf} rechaza entre un $8\%$ y un $15\%$ m\'as de fondo en todo
+el rango. En eficiencia de se\~nal las diferencias son mucho menores y cambian
+de signo con $\eta$ (panel d).}
+\label{fig:perf}
+\end{figure}
+
+El resultado es inequ\'ivoco: se obtiene un \textbf{mejor rechazo de fondo en
+todo el rango cuando se entrena con \texttt{idperf}}. La interpretaci\'on es
+directa: la preselecci\'on \texttt{perf} elimina del conjunto de entrenamiento
+aquellos \emph{jets} que no satisfacen los cortes en n\'umero de trazas, es
+decir justamente los m\'as dif\'iciles de rechazar con informaci\'on
+calorim\'etrica. Entrenada sobre esa muestra depurada, la red nunca aprende a
+descartarlos; entrenada sobre \texttt{idperf}, s\'i. Como la preselecci\'on
+debe ejecutarse \emph{antes} del \emph{tracking}, el fondo real que
+enfrentar\'a es el de \texttt{idperf}, de modo que el entrenamiento
+\texttt{perf} no solo rinde menos sino que mide su propio desempe\~no sobre un
+fondo que no existe en esa etapa de la cadena.
+
+En eficiencia de se\~nal el panorama es m\'as matizado y las diferencias son un
+orden de magnitud menores. El entrenamiento \texttt{perf} exhibe una eficiencia
+levemente superior a $|\eta|$ grande --- plausiblemente asociada a la
+instrumentaci\'on calorim\'etrica menos favorable en esa regi\'on ---, mientras
+que \texttt{idperf} la supera en la regi\'on central, con un cociente que llega
+a $1{,}01$ en $\eta\simeq0$. En funci\'on de $\pt$ ambos entrenamientos
+coinciden dentro del $0{,}5\%$. Dado que la ganancia en rechazo de fondo es muy
+superior a esta p\'erdida marginal de se\~nal, \textbf{todos los resultados que
+siguen corresponden a entrenamientos \texttt{idperf}}.
+
+\subsection{Resultado principal: \emph{clusters} frente a variables
+\emph{baseline}}
+
+La Figura~\ref{fig:bv_clusters} compara cuatro conjuntos de variables globales,
+manteniendo siempre los \emph{topo-clusters} como entrada de la red
+inicializadora: el conjunto \emph{baseline} completo (BV), BV$+\eta$, solo
+$\pt$, y $\pt+\eta$.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{bv_clusters_mistag_pt.png}
+  \caption{\emph{Mistag} de \emph{jets} de QCD vs.\ $\pt$.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{bv_clusters_mistag_eta.png}
+  \caption{\emph{Mistag} de \emph{jets} de QCD vs.\ $\eta$.}
+\end{subfigure}
+\\[4pt]
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{bv_clusters_eff_pt.png}
+  \caption{Eficiencia de $\tauh$ vs.\ $\pt$.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{bv_clusters_eff_eta.png}
+  \caption{Eficiencia de $\tauh$ vs.\ $\eta$.}
+\end{subfigure}
+\caption{Desempe\~no de la preselecci\'on \emph{calo-only} para distintos
+conjuntos de variables globales, a punto de trabajo $\epssig = 98\%$. La tasa
+de \emph{mistag} var\'ia entre $\sim0{,}70$ en el umbral
+($\pt\simeq20\GeV$) y $\sim0{,}28$ a $\pt>100\GeV$, es decir un rechazo de
+fondo de $30$--$70\%$, mientras la eficiencia de se\~nal se mantiene por
+encima del $97{,}5\%$ en todo el rango cinem\'atico.}
+\label{fig:bv_clusters}
+\end{figure}
+
+Los resultados m\'as destacados son los siguientes:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Rechazo de fondo del $30$ al $70\%$} seg\'un la regi\'on
+        cinem\'atica, con \textbf{eficiencia de se\~nal promedio superior al
+        $97{,}5\%$}.
+  \item La estructura en $\eta$ de la tasa de \emph{mistag} (m\'inimo de
+        $\sim0{,}30$ en la regi\'on central, m\'aximos de $\sim0{,}45$--$0{,}50$
+        en $1{,}5\lesssim|\eta|\lesssim2{,}5$) reproduce la geometr\'ia del
+        calor\'imetro: el poder discriminante es mayor donde la
+        instrumentaci\'on y la granularidad son mejores.
+  \item Las configuraciones reducidas ($\pt$ o $\pt+\eta$) tienen
+        \textbf{mejor} rechazo de fondo que BV en pr\'acticamente todo el rango
+        (hasta $\sim10\%$ mejor a alto $\pt$), a costa de una eficiencia de
+        se\~nal levemente inferior ($\sim0{,}3$--$0{,}5\%$). Esto es
+        relevante porque la identificaci\'on \emph{GNTauExt} utiliza
+        \'unicamente $\pt$ y $\eta$ como variables globales, de modo que la
+        configuraci\'on m\'as econ\'omica es tambi\'en competitiva.
+\end{itemize}
+
+\subsection{Fracciones de energ\'ia por capa}
+
+La incorporaci\'on de las fracciones de energ\'ia por capa calorim\'etrica
+(CLyr: \texttt{E\_FRAC\_EM0/1/2/3}, \texttt{E\_FRAC\_HAD}) como variables por
+\emph{cluster} \textbf{empeora} el rechazo de fondo en casi todo el rango
+cuando se agregan sobre el conjunto \emph{baseline}. El comportamiento del
+entrenamiento BV$+$CLyr result\'o particularmente an\'omalo y no fue posible
+identificar su causa dentro del per\'iodo de la beca; se consigna como cuesti\'on
+pendiente. Cabe notar, sin embargo, que esas mismas variables s\'i resultan
+beneficiosas en combinaci\'on con las variables de celdas, como se expone a
+continuaci\'on: la interacci\'on entre grupos de variables no es aditiva.
+
+\subsection{Configuraci\'on \'optima: variables de alto nivel}
+
+Se explor\'o finalmente el agregado de variables de alto nivel del
+\emph{TauJet} basadas en \emph{clusters} (TCLV) y en celdas (TCEV, los siete
+anillos conc\'entricos de energ\'ia). La Figura~\ref{fig:hlv} muestra el
+resultado.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{hlv_mistag_pt.png}
+  \caption{\emph{Mistag} vs.\ $\pt$.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{hlv_mistag_eta.png}
+  \caption{\emph{Mistag} vs.\ $\eta$.}
+\end{subfigure}
+\\[4pt]
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{hlv_eff_pt.png}
+  \caption{Eficiencia de $\tauh$ vs.\ $\pt$.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{hlv_eff_eta.png}
+  \caption{Eficiencia de $\tauh$ vs.\ $\eta$.}
+\end{subfigure}
+\caption{Efecto del agregado de variables de alto nivel basadas en
+\emph{clusters} (TCLV) y en celdas (TCEV), junto con las fracciones por capa
+(CLyr), a punto de trabajo $\epssig = 98\%$. La configuraci\'on
+$\pt+\mathrm{TCEV}+\mathrm{CLyr}$ (violeta) ofrece el mejor rechazo de fondo en
+todo el rango --- hasta un $12\%$ mejor que el \emph{baseline} a alto $\pt$
+--- con una eficiencia de se\~nal pr\'acticamente indistinguible de la mejor:
+las diferencias respecto de BV se mantienen por debajo del $0{,}5\%$ en todo
+el espectro de $\pt$.}
+\label{fig:hlv}
+\end{figure}
+
+La configuraci\'on \textbf{$\pt+\mathrm{TCEV}+\mathrm{CLyr}$} result\'o la de
+mejor desempe\~no global y fue adoptada como modelo de referencia. El resultado
+es favorable en dos sentidos, dado que la configuraci\'on de mejor desempe\~no es
+adem\'as una de las m\'as econ\'omicas en variables globales: prescinde del
+conjunto \emph{baseline} completo.
+
+\subsection{Robustez frente al tipo de muestra y al modo de decaimiento}
+
+El estudio se completa con dos controles adicionales.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[b]{0.43\textwidth}
+  \includegraphics[width=\textwidth]{samples_eff_pt.png}
+  \caption{Eficiencia vs.\ $\pt$.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.43\textwidth}
+  \includegraphics[width=\textwidth]{samples_eff_eta.png}
+  \caption{Eficiencia vs.\ $\eta$.}
+\end{subfigure}
+\caption{Eficiencia de se\~nal del modelo de referencia
+($\pt+\mathrm{TCEV}+\mathrm{CLyr}$) evaluada sobre cuatro muestras de se\~nal
+independientes, a punto de trabajo $\epssig = 99\%$. El desempe\~no es
+esencialmente el mismo para todas ellas, lo que indica que el clasificador no
+aprendi\'o caracter\'isticas espec\'ificas del generador o del proceso de
+producci\'on utilizado en el entrenamiento.}
+\label{fig:samples}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering
+\begin{subfigure}[b]{0.45\textwidth}
+  \includegraphics[width=\textwidth]{prong1p_eff_pt.png}
+  \caption{$\tau$ de 1 traza (1P), vs.\ $\pt$.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.45\textwidth}
+  \includegraphics[width=\textwidth]{prong1p_eff_eta.png}
+  \caption{$\tau$ de 1 traza (1P), vs.\ $\eta$.}
+\end{subfigure}
+\\[4pt]
+\begin{subfigure}[b]{0.45\textwidth}
+  \includegraphics[width=\textwidth]{prong3p_eff_pt.png}
+  \caption{$\tau$ de 3 trazas (3P), vs.\ $\pt$.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.45\textwidth}
+  \includegraphics[width=\textwidth]{prong3p_eff_eta.png}
+  \caption{$\tau$ de 3 trazas (3P), vs.\ $\eta$.}
+\end{subfigure}
+\caption{Eficiencia de se\~nal separada por modo de decaimiento, para las mismas
+configuraciones de variables de la Figura~\ref{fig:hlv} y al mismo punto de
+trabajo ($\epssig = 98\%$). Las dos categor\'ias presentan el mismo
+comportamiento cualitativo en $\pt$ y en $\eta$, y las diferencias entre
+configuraciones son del mismo orden en ambas: el clasificador no distingue
+entre $\tau$ de 1 y 3 trazas, como corresponde a un discriminante que no accede
+a la informaci\'on de \emph{tracking}. La mayor dispersi\'on estad\'istica de
+los paneles 3P refleja la menor fracci\'on de decaimiento de ese modo
+($14{,}6\%$ frente a $49{,}5\%$).}
+\label{fig:prong}
+\end{figure}
+
+\paragraph{Dependencia con la muestra.}
+La Figura~\ref{fig:samples} muestra la eficiencia del modelo de referencia
+evaluada en $\gamma^{*}\to\tau\tau$, $t\bar{t}$ y $Z\to\tau\tau$ generada con
+dos programas distintos (\textsc{Powheg+Pythia}\,8 y \textsc{Sherpa}). Las
+eficiencias son compatibles entre s\'i dentro de las incertidumbres
+estad\'isticas en casi todo el rango, con degradaci\'on solo en los \'ultimos
+\emph{bins} de $\pt$, de estad\'istica escasa.
+
+\paragraph{Separaci\'on 1P / 3P.}
+Al separar la eficiencia de se\~nal por multiplicidad de mesones cargados
+(Figura~\ref{fig:prong}) no se observan diferencias significativas entre $\tau$
+de 1 y 3 trazas. Esto es esperable --- y deseable --- en un clasificador que no
+usa informaci\'on de trazas, y garantiza que la preselecci\'on no introduzca un
+sesgo en el modo de decaimiento que deba corregirse en etapas posteriores de la
+cadena. La tasa de \emph{mistag} no admite esta separaci\'on, dado que el fondo
+son \emph{jets} de QCD, para los que el n\'umero de mesones cargados del $\tau$
+no est\'a definido: el rechazo de fondo es por lo tanto com\'un a ambas
+categor\'ias y es el de la Figura~\ref{fig:hlv}.
+
+\subsection{Producci\'on de datos con \emph{hits} de silicio}
+
+En paralelo se complet\'o la producci\'on de conjuntos HDF5 que incluyen las
+coordenadas de los \emph{hits} (\emph{space points}) de los detectores de
+p\'ixeles y SCT contenidos en la RoI, con la misma preselecci\'on que el estudio
+\emph{calo-only} y con la misma configuraci\'on usada por el proyecto
+\emph{HitZ}. Estas muestras est\'an disponibles y validadas, pero su
+estad\'istica es menor y su composici\'on distinta (se\~nal:
+$\gamma^{*}\to\tau\tau$ y $t\bar{t}$; fondo: $t\bar{t}$), de modo que el
+entrenamiento con \emph{hits} qued\'o como paso inmediato siguiente y no se
+incluye en este informe.
+
+% =====================================================================
+% 7. DISCUSION
+% =====================================================================
+\clearpage
+\section{Discusi\'on y an\'alisis}
+\label{sec:discusion}
+
+\subsection{Contraste con la hip\'otesis inicial}
+
+La hip\'otesis de partida era doble: que la informaci\'on calorim\'etrica
+disponible antes del \emph{tracking} contiene poder discriminante \'util, y que
+ese poder es explotable con un modelo suficientemente liviano. Ambas
+afirmaciones quedaron verificadas, y en el primer caso con un margen mayor al
+anticipado. Es importante se\~nalar que la expectativa previa del grupo, tal
+como fue formulada al inicio del proyecto, era que las variables
+calorim\'etricas por s\'i solas no tendr\'ian ``gran poder discriminante'' y que
+el aporte decisivo vendr\'ia de los \emph{hits} de silicio. El resultado
+obtenido --- $30$--$70\%$ de rechazo de fondo con $\epssig\simeq98\%$, sin
+utilizar informaci\'on de trazas ni de \emph{hits} --- \textbf{supera esa
+expectativa} y
+modifica el orden de prioridades del proyecto: una preselecci\'on
+\emph{calo-only} es ya por s\'i misma una candidata viable para el men\'u del
+\emph{Run~4} si se necesita un rechazo a\'un m\'as temprano.
+
+\subsection{Interpretaci\'on f\'isica de los resultados}
+
+Varios rasgos de los resultados admiten una interpretaci\'on f\'isica directa y
+operan como control de consistencia:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Dependencia con $\eta$}: el m\'inimo de la tasa de
+        \emph{mistag} en la regi\'on central y su crecimiento hacia
+        $|\eta|\to2{,}5$ sigue la calidad de la instrumentaci\'on
+        calorim\'etrica, con el deterioro esperable en la transici\'on
+        \emph{barrel}-\emph{endcap} y en la regi\'on de tapas.
+  \item \textbf{Dependencia con $\pt$}: la separaci\'on mejora
+        mon\'otonamente con el $\pt$ (de $\epsbkg\simeq0{,}70$ a $20\GeV$ hasta
+        $\simeq0{,}28$ por encima de $100\GeV$). A alto $\pt$ la cascada del
+        $\tauh$ es marcadamente m\'as colimada que la de un \emph{jet} de QCD de
+        la misma energ\'ia, y esa diferencia se refleja en los momentos de los
+        \emph{topo-clusters} y en el perfil de energ\'ia en anillos.
+  \item \textbf{Utilidad de las variables de celdas}: que el mejor modelo sea
+        $\pt+\mathrm{TCEV}+\mathrm{CLyr}$ refuerza la lectura anterior. La
+        energ\'ia en anillos conc\'entricos ($\Delta R < 0{,}05$ a
+        $\Delta R < 0{,}4$) es esencialmente una medida del perfil radial de la
+        cascada, es decir, el observable f\'isico que distingue un $\tauh$ de un
+        \emph{jet}.
+  \item \textbf{Independencia del modo de decaimiento}: la ausencia de
+        diferencias entre $\tau$ 1P y 3P es consistente con un discriminante que
+        no accede a la multiplicidad de trazas y que, por lo tanto, opera sobre
+        propiedades globales del dep\'osito de energ\'ia.
+\end{itemize}
+
+\subsection{Dificultades encontradas}
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Sesgo en las muestras disponibles.} Los primeros HDF5 utilizados
+        (heredados de otro miembro del grupo) hab\'ian sido producidos con una
+        preselecci\'on \texttt{perf}, que incluye cortes en n\'umero de trazas.
+        Para un clasificador que se ejecuta \emph{antes} del \emph{tracking},
+        esto constituye un sesgo conceptual en el fondo. Su detecci\'on y correcci\'on
+        exigieron desarrollar una producci\'on propia, lo que a su vez requiri\'o
+        un \emph{fork} del TDD y un parche a Athena.
+  \item \textbf{Cambio de contenedor de datos.} Las herramientas de la
+        comunidad de \emph{flavour tagging} est\'an dise\~nadas para
+        \emph{TauJets} de precisi\'on; volcar el contenedor
+        \texttt{HLT\_TrigTauRecMerged\_CaloMVA} e incorporar variables no
+        contempladas originalmente implic\'o trabajo de desarrollo en el TDD.
+  \item \textbf{Comportamiento an\'omalo de las variables de capa.} El efecto
+        negativo del agregado de CLyr sobre BV no tiene a\'un una explicaci\'on
+        satisfactoria. Puede deberse a correlaciones con las variables de
+        \emph{cluster} ya presentes, a efectos de normalizaci\'on, o a la
+        capacidad limitada de las redes reducidas para aprovechar entradas
+        adicionales. Su estudio queda pendiente.
+  \item \textbf{Objetivo no completado: \emph{hits} de silicio.} La limitaci\'on
+        fue de disponibilidad de datos, no metodol\'ogica. Las muestras con
+        \emph{hits} de p\'ixeles y SCT tienen estad\'istica sensiblemente menor
+        y una composici\'on distinta a la usada en el estudio principal;
+        entrenar sobre ellas antes de consolidar la l\'inea de base
+        \emph{calo-only} habr\'ia dado resultados dif\'iciles de interpretar.
+        Adem\'as, los \emph{hits} presentes en las muestras actuales est\'an
+        asociados a trazas de \emph{jets} reconstruidos \emph{offline}, por lo
+        que constituyen una aproximaci\'on a la informaci\'on realmente
+        disponible en el HLT. La decisi\'on de priorizar el estudio
+        \emph{calo-only} de alta estad\'istica fue tomada en conjunto con el
+        grupo y, a la luz de los resultados obtenidos, result\'o adecuada.
+  \item \textbf{Fluctuaciones estad\'isticas en los extremos cinem\'aticos.} Los
+        \'ultimos \emph{bins} de $\pt$ ($>100\GeV$) de las muestras de
+        validaci\'on cruzada tienen poblaci\'on escasa, lo que limita las
+        conclusiones sobre la robustez del modelo en esa regi\'on.
+\end{itemize}
+
+\subsection{Antecedentes}
+
+El trabajo se apoya en dos l\'ineas convergentes de la bibliograf\'ia reciente, a
+las que a\~nade un aporte propio. Por un lado, la adopci\'on de GNN y \emph{transformers}
+para la identificaci\'on de objetos hadr\'onicos: el etiquetado de \emph{jets}
+mediante ``nubes de part\'iculas''~\cite{particlenet}, la familia GN2 de
+ATLAS~\cite{gn2} y los clasificadores de $\tau$ basados en redes
+profundas~\cite{deeptau} han demostrado mejoras sustanciales frente a m\'etodos
+tradicionales, y el an\'alisis de CMS en
+$X\to HH\to b\bar{b}\tau\tau$~\cite{CMS:bbtautau_resonant} es un ejemplo
+concreto de c\'omo esas herramientas se traducen en l\'imites m\'as
+restrictivos. Por otro lado, la l\'inea fenomenol\'ogica del propio IFLP, que
+muestra c\'omo el uso de redes neuronales profundas mejora significativamente
+las perspectivas de descubrimiento en producci\'on doble de Higgs mediada por
+\emph{leptoquarks}~\cite{DaRold:2025} respecto de an\'alisis basados en cortes
+rectangulares~\cite{DaRold:2024}.
+
+La novedad del presente aporte reside en el \emph{punto de aplicaci\'on} m\'as
+que en la arquitectura: mientras esos trabajos aplican aprendizaje autom\'atico
+al final
+de la cadena --- con el evento ya completamente reconstruido --- aqu\'i se
+demuestra que una fracci\'on apreciable del poder discriminante puede
+recuperarse en el primer paso del HLT, con informaci\'on parcial y a un costo
+computacional m\'inimo. Ello resulta necesario para evitar que las limitaciones
+del \emph{trigger} comprometan la sensibilidad que esas t\'ecnicas ofrecen en el
+an\'alisis \emph{offline}.
+
+% =====================================================================
+% 8. FORMACION
+% =====================================================================
+\clearpage
+\section{Formaci\'on acad\'emica y actividades complementarias}
+\label{sec:formacion}
+
+\subsection{Presentaci\'on en el grupo de \emph{Tau Trigger} de ATLAS}
+
+\noindent\fcolorbox{cernblue}{cernblue!5}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule}
+\textbf{Actividad destacada del per\'iodo.} Los resultados presentados en este
+informe fueron expuestos por el becario en una \textbf{reuni\'on del grupo de
+\emph{Tau Trigger} de la Colaboraci\'on ATLAS, con sede en el CERN (Ginebra,
+Suiza), en modalidad virtual}. La presentaci\'on, titulada
+\emph{``Calo($+$Hits) GN2 preselection in the Tau-Trigger''}, incluy\'o la
+descripci\'on de la estrategia, las muestras y el preprocesamiento, la
+comparaci\'on sistem\'atica de arquitecturas y conjuntos de variables, los
+resultados de desempe\~no y el plan de trabajo siguiente. Se trata de una
+instancia de comunicaci\'on cient\'ifica ante los expertos de referencia
+internacional en el tema, con discusi\'on directa de la metodolog\'ia y de los
+resultados, y constituye la contribuci\'on formal del trabajo al programa de
+desarrollo del \emph{trigger} de $\tau$ de ATLAS para el \emph{Run~4}.
+\end{minipage}}
+
+\vspace{0.4cm}
+
+Esta experiencia resulta relevante por dos motivos. En primer lugar, exigi\'o
+traducir un trabajo t\'ecnico a la forma y el vocabulario de una colaboraci\'on
+internacional, con sus convenciones de presentaci\'on de resultados (estilo de
+figuras, puntos de trabajo, tratamiento de incertidumbres, distinci\'on entre
+material interno y aprobado). En segundo lugar, la retroalimentaci\'on recibida
+orient\'o directamente las prioridades del trabajo posterior, en particular la decisi\'on de consolidar el estudio
+\emph{calo-only} antes de avanzar con los \emph{hits}.
+
+\subsection{Actividades formativas en el IFLP}
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Reuniones semanales} con becarios e investigadores del Grupo de
+        Altas Energ\'ias del IFLP, con seguimiento continuo del avance del
+        trabajo, discusi\'on de resultados parciales y planificaci\'on de los
+        pasos siguientes. Estas reuniones fueron el principal \'ambito de
+        formaci\'on metodol\'ogica y el mecanismo por el cual se detectaron y
+        corrigieron problemas como el sesgo de la muestra \texttt{perf}.
+  \item \textbf{Asistencia a los seminarios y charlas} dictados por becarios e
+        investigadores del grupo, que brindaron un panorama amplio del programa
+        de f\'isica del IFLP en ATLAS y en fenomenolog\'ia m\'as all\'a del
+        Modelo Est\'andar, y permitieron situar el trabajo propio en un contexto
+        m\'as general.
+  \item \textbf{Interacci\'on con la rama fenomenol\'ogica} del grupo, que
+        trabaja en producci\'on doble de Higgs mediada por \emph{leptoquarks},
+        aprovechando la retroalimentaci\'on entre teor\'ia y experimento que
+        caracteriza al instituto.
+\end{itemize}
+
+\subsection{Lecturas y estudio bibliogr\'afico}
+
+Se realiz\'o una revisi\'on sistem\'atica de los trabajos previos del \'area, que
+puede agruparse en tres bloques:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Sistema de \emph{trigger} y reconstrucci\'on de $\tau$ en
+        ATLAS}: documentaci\'on del \emph{trigger} para el
+        \emph{Run~3}~\cite{ATLAS:trigger_run3}, desempe\~no del \emph{trigger}
+        de $\tau$ en \emph{Run~2}~\cite{ATLAS:tau_trigger_run2,ATLAS:egamma_tau_triggers},
+        reconstrucci\'on e identificaci\'on de $\tauh$~\cite{ATLAS:tau_reco},
+        agrupamiento topol\'ogico de celdas~\cite{ATLAS:topoclustering} y el
+        \emph{Technical Design Report} del sistema de \emph{trigger} y
+        adquisici\'on para la Fase~II~\cite{ATLAS:TDAQTDR}.
+  \item \textbf{Aprendizaje autom\'atico}: introducci\'on a las redes de
+        grafos~\cite{gnn_intro}, mecanismos de atenci\'on~\cite{attention},
+        etiquetado de \emph{jets} con nubes de part\'iculas~\cite{particlenet},
+        la arquitectura GN2 de ATLAS~\cite{gn2} y la revisi\'on de aprendizaje
+        autom\'atico para f\'isicos de~\cite{mehta_ml_physicists}.
+  \item \textbf{Motivaci\'on f\'isica}: b\'usquedas de producci\'on de pares de
+        Higgs en el canal $b\bar{b}\tau\tau$ de
+        ATLAS~\cite{ATLAS:bbtautau} y CMS~\cite{CMS:bbtautau_resonant},
+        proyecciones para el HL-LHC~\cite{HLLHC:projections}, y los trabajos del
+        grupo sobre \emph{leptoquarks} y producci\'on doble de
+        Higgs~\cite{DaRold:2021,DaRold:2024,DaRold:2025}.
+\end{itemize}
+
+\subsection{Competencias t\'ecnicas adquiridas}
+
+Programaci\'on cient\'ifica en \textsc{Python} y \textsc{C++}; uso de
+ROOT~\cite{root} para inspecci\'on y an\'alisis de datos de colisionador;
+\emph{framework} Athena de ATLAS~\cite{athena} y el formato de datos AOD;
+\emph{Training Dataset Dumper}~\cite{tdd} y manejo de datos en formato HDF5;
+preprocesamiento con Umami~\cite{umami}; entrenamiento de redes neuronales con
+SALT~\cite{salt} sobre \textsc{PyTorch}~\cite{pytorch}; c\'omputo en
+\emph{cluster} con GPU y nociones de c\'omputo distribuido en la GRID; control
+de versiones con \texttt{git} y flujo de trabajo colaborativo (\emph{forks},
+\emph{merge requests}) en el entorno de desarrollo del CERN.
+
+% =====================================================================
+% 9. CONCLUSIONES
+% =====================================================================
+\clearpage
+\section{Conclusiones y pr\'oximos pasos}
+\label{sec:conclusiones}
+
+\subsection{Conclusiones}
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item Se implement\'o, entren\'o y caracteriz\'o una preselecci\'on de
+        $\tauh$ basada en redes neuronales de grafos con atenci\'on, operando
+        \'unicamente con informaci\'on calorim\'etrica en el paso
+        \texttt{CaloMVA} del HLT de ATLAS, es decir, \emph{antes} de cualquier
+        reconstrucci\'on de trazas.
+  \item La preselecci\'on \emph{calo-only} alcanza un rechazo de fondo del
+        $30$ al $70\%$ (seg\'un $\pt$ y $\eta$) con una eficiencia de se\~nal
+        superior al $97{,}5\%$. El resultado es m\'as favorable de lo
+        anticipado al inicio del proyecto y constituye, por s\'i mismo, una
+        candidata viable para un rechazo temprano en el men\'u del
+        \emph{Run~4}.
+  \item El desempe\~no es robusto frente a reducciones sustanciales del tama\~no
+        de la red, lo que es una condici\'on necesaria para su ejecuci\'on
+        dentro del presupuesto temporal del HLT.
+  \item La configuraci\'on \'optima de variables resulta ser
+        $\pt+\mathrm{TCEV}+\mathrm{CLyr}$, que prescinde del conjunto
+        \emph{baseline} completo: la configuraci\'on de mejor desempe\~no es
+        adem\'as una de las m\'as econ\'omicas.
+  \item El clasificador no introduce sesgos apreciables entre $\tau$ de 1 y 3
+        trazas ni entre muestras de se\~nal de distinto origen o generador.
+  \item Se cumplieron todos los objetivos del plan de trabajo con la \'unica
+        excepci\'on del entrenamiento con \emph{hits} de silicio, cuya
+        infraestructura de datos qued\'o sin embargo completamente preparada.
+\end{enumerate}
+
+\subsection{Pr\'oximos pasos inmediatos}
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Entrenamiento con \emph{hits} de p\'ixeles y SCT}, comenzando
+        por evaluar el mejor modelo \emph{calo-only} sobre las muestras nuevas
+        para establecer una l\'inea de base comparable, y solicitando luego
+        muestras con \emph{hits} del ITk para las condiciones del
+        \emph{Run~4}.
+  \item \textbf{Entrenamientos sobre mezclas de muestras}
+        ($\gamma^{*}\to\tau\tau$, $Z\to\tau\tau$, $t\bar{t}$), cuyos HDF5 ya
+        est\'an producidos, para reducir a\'un m\'as la dependencia con el
+        proceso de se\~nal.
+  \item \textbf{Optimizaci\'on de hiperpar\'ametros} para un ajuste fino del
+        tama\~no de las capas, con el objetivo de minimizar el costo de
+        inferencia.
+  \item \textbf{Implementaci\'on y validaci\'on en Athena} (modo
+        \emph{standalone}), midiendo tiempos de CPU y eficiencias sobre
+        simulaci\'on de \emph{tag-and-probe} y sobre datos
+        (\texttt{DRAW\_TAULH}); la infraestructura necesaria ya est\'a
+        disponible y solo requiere reincorporar algunas variables de $\tau$
+        (anillos de celdas y fracciones por capa).
+  \item \textbf{Definici\'on del punto de trabajo final}, en funci\'on del
+        solapamiento entre esta preselecci\'on y la identificaci\'on primaria
+        \emph{GNTau}, con el criterio de impacto nulo en el rechazo global.
+  \item \textbf{Estudio del comportamiento an\'omalo} del conjunto BV$+$CLyr.
+\end{itemize}
+
+\subsection{Articulaci\'on con el Trabajo de Diploma}
+
+El trabajo desarrollado en esta beca se articula directamente con el plan de
+Trabajo de Diploma del becario para la obtenci\'on del t\'itulo de
+\textbf{Licenciado en F\'isica} (UNLP), titulado \emph{``Producci\'on doble de
+Higgs mediada por LeptoQuarks: estudio fenomenol\'ogico con herramientas de
+aprendizaje autom\'atico''}. Ese plan propone estudiar la producci\'on doble de
+Higgs en el canal $b\bar{b}\tau^{+}\tau^{-}$ en el marco de un modelo con
+\emph{leptoquarks} que incrementa la secci\'on eficaz respecto del ME, y obtener
+las perspectivas de descubrimiento y exclusi\'on para el HL-LHC utilizando redes
+neuronales profundas, redes de grafos y mecanismos de atenci\'on basados en
+\emph{transformers}~\cite{DaRold:2021,DaRold:2024,DaRold:2025}.
+
+La articulaci\'on opera en tres planos:
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Metodol\'ogico.} Las herramientas dominadas durante la beca
+        --- entrenamiento de GNN con atenci\'on, preprocesamiento de grandes
+        vol\'umenes de datos, evaluaci\'on de clasificadores con m\'etricas de
+        se\~nal-fondo, c\'omputo en GPU sobre el \emph{cluster} del IFLP --- son
+        exactamente las que requiere la etapa de construcci\'on de
+        clasificadores del Trabajo de Diploma.
+  \item \textbf{F\'isico.} El canal elegido para la tesina es el mismo cuya
+        sensibilidad depende de la eficiencia de reconstrucci\'on del par de
+        $\tau$, que entra cuadr\'aticamente en el n\'umero de eventos de
+        se\~nal. El trabajo desarrollado en el \'ambito del \emph{trigger} aporta un
+        conocimiento directo de d\'onde se sit\'uan los l\'imites reales de esa
+        eficiencia y de qu\'e hip\'otesis resultan realistas en un estudio
+        fenomenol\'ogico.
+  \item \textbf{Institucional.} El plan de tesina se\~nala expl\'icitamente que
+        se beneficiar\'a de la retroalimentaci\'on entre teor\'ia y experimento
+        posibilitada por la interacci\'on con miembros de la Colaboraci\'on
+        ATLAS que forman parte de la rama experimental del grupo de trabajo.
+        Esta beca materializ\'o esa interacci\'on: el becario se integr\'o al trabajo
+        experimental cuyos resultados su tesina utilizar\'a como insumo.
+\end{itemize}
+
+% =====================================================================
+% 10. BIBLIOGRAFIA
+% =====================================================================
+\clearpage
+\addcontentsline{toc}{section}{Referencias}
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+
+% =====================================================================
+% 11. AVALES Y FIRMAS
+% =====================================================================
+\clearpage
+\section*{Avales y firmas}
+\addcontentsline{toc}{section}{Avales y firmas}
+
+\noindent
+Quien suscribe, en su calidad de Director de la beca, manifiesta su
+\textbf{conformidad} con el presente Informe Final, dejando constancia de que
+las tareas descriptas fueron efectivamente desarrolladas por el/la becario/a en
+el per\'iodo \Periodo, en el marco del plan de trabajo aprobado, y que el grado
+de cumplimiento de los objetivos es el consignado en la
+Tabla~\ref{tab:cumplimiento}.
+
+\vspace{1.8cm}
+
+\noindent
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\rule{0.85\textwidth}{0.4pt}\\[3pt]
+\textbf{\Becario}\\
+Becario\\
+{\footnotesize Beca Formativa 2025}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\rule{0.85\textwidth}{0.4pt}\\[3pt]
+\textbf{\Director}\\
+Director de beca\\
+{\footnotesize IFLP, CONICET--UNLP}
+\end{minipage}
+
+\vspace{2.2cm}
+
+\noindent
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\rule{0.85\textwidth}{0.4pt}\\[3pt]
+\textbf{\Codirector}\\
+Co-director de beca\\
+{\footnotesize IFLP, CONICET--UNLP}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\rule{0.85\textwidth}{0.4pt}\\[3pt]
+\textbf{\rule{0pt}{1em}}\\
+Director del IFLP\\
+{\footnotesize Conformidad institucional}
+\end{minipage}
+
+\vspace{1.5cm}
+
+\noindent{\footnotesize
+Lugar y fecha: La Plata, \dotfill\ de \dotfill\ de \dotfill}
+
+\end{document}
