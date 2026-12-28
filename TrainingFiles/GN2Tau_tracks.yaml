@@ -74,11 +74,22 @@ model:
 
 data:
   variables:
-    
     tracks:
     - PT
     - Eta
-    # - Phi
-    # - DZ
-    # - D0
+    - Phi
+    - DZ
+    - D0
     # - Charge
+    
+    Electron:
+    - PT
+    - Eta
+    - Phi
+    - IsolationVar
+
+    Muon:
+    - PT
+    - Eta
+    - Phi
+    - IsolationVar
