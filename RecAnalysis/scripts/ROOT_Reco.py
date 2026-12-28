@@ -34,10 +34,10 @@ Pre_eta_jet = 2.5
 Pre_PT_track = 0      # GeV
 Pre_eta_track = 2.5
 
-Delphes = "HL-LHC"
+Delphes = "FondosTTH"
 Energy_label = "14TeV"
 BenchMark = "BM500"
-process = "gg-hh_pp-tth"
+process = "Tau&NoTau"
 
 # Cross-sections and Branching Ratios
 
@@ -46,20 +46,11 @@ xs_signal = 6646.179    # ab
 # BG1 = ttbarHj
    
 bg1_xs_had = 17973.669      # ab (W decays to u d s c t b)
-bg1_xs_semilep = 11481.687  # ab (W decays to u d s c)
-bg1_xs_lep = 1833.643       # ab (W decays to e u)
+bg1_xs_semilep = 17222.53   # ab (W decays to u d s c, W decays to e u ta)
+bg1_xs_lep = 4125.696       # ab (W decays to e u ta)
 
-# BG2 =  ttbar
-
-bg2_xs_had = 230177964.000  # ab (W decays to u d s c t b) 
-bg2_xs_lep = 5870589.240    # ab (W decays to ta)
-
-# Cross-sections and Branching Ratios                                                                                                                                                                                                                                                                                                                                           
-xs_signal = 6646.179    # ab                                                                                                                                                                                                                                                                                                                                                    
-# BG1 = ttbarHj                                                                                                                                                                                                                                                                                                                                                                 
-bg1_xs_had = 17973.669      # ab (W decays to u d s c t b)
-bg1_xs_semilep = 11481.687  # ab (W decays to u d s c)
-bg1_xs_lep = 1833.643       # ab (W decays to e u)                                                                                                                                                                                                                                                                                                                              
+bg1_xs_semilep_NoTau = 11481.687  # ab (W decays to u d s c)
+bg1_xs_lep_NoTau = 1833.643       # ab (W decays to e u)                                                                                                                                                                                                                                                                                                                              
 
 # BG 2 = ttbar
 
@@ -85,12 +76,12 @@ bg3_xs_lep_NoTau = 24.78 * 1e6       # ab (W decays to e u)
 #     numero de eventos, la mezcla quedaria determinada por cuantos eventos se  
 #     generaron de cada uno y no por la fisica.                                                                                                                                                                                                                                                                                                                                 
 rutas = {
-     "LQ - gg > hhj": {"BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                                                                  "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
-                                     xs=xs_signal),
-                    },
-
+#     "LQ - gg > hhj": {"BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                                                                  "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
+#                                     xs=xs_signal),
+#                    },
+#
     "BG1 - pp > tthj": {
-        "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",   
+        "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj-lep/ROOTs/output_*_delphes_events.root",   
                              xs=bg1_xs_lep),
         "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep/ROOTs/output_*_delphes_events.root",    
                              xs=bg1_xs_semilep),
@@ -98,15 +89,25 @@ rutas = {
                              xs=bg1_xs_had),
                     },
 
-    "BG2 - pp > ttbar": {
-        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbar-lep/ROOTs/output_*_delphes_events.root",
-                            xs=bg2_xs_lep),
-        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_ttbar-semilep/ROOTs/output_*_delphes_events.root",
-                            xs=bg2_xs_sl),
-        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbar-had_Matched_4M/ROOTs/output_*_delphes_events.root",
-                            xs=bg2_xs_had),
-                    }, 
+    "BG1 - pp > tthj - NoTau": {
+        "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
+                             xs=bg1_xs_lep_NoTau),
+        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep_NoTau/ROOTs/output_*_delphes_events.root",
+                             xs=bg1_xs_semilep_NoTau),
+        "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
+                             xs=bg1_xs_had),
+                    },
 
+
+#    "BG2 - pp > ttbar": {
+#        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbar-lep/ROOTs/output_*_delphes_events.root",
+#                            xs=bg2_xs_lep),
+#        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_ttbar-semilep/ROOTs/output_*_delphes_events.root",
+#                            xs=bg2_xs_sl),
+#        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbar-had_Matched_4M/ROOTs/output_*_delphes_events.root",
+#                            xs=bg2_xs_had),
+#                    }, 
+#
 
 #    "BG3 - pp > ttbar - NoTau": {
 #        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbar-lep-NoTau/ROOTs/output_*_delphes_events.root", 
