@@ -50,24 +50,30 @@ tables:
     prefixes: 'Electron'
     separator: '.'
     cuts:
-      - 'PT > 100'
+      - 'PT > 125'
     columns:
       - PT
       - Eta
       - Phi
+      - D0
+      - DZ
       - IsolationVar
+      - Charge
 
   - name: 'Muon'
     n_rows: 5
     prefixes: 'Muon'
     separator: '.'
     cuts:
-      - 'PT > 100'
+      - 'PT > 125'
     columns:
       - PT
       - Eta
       - Phi
+      - D0
+      - DZ
       - IsolationVar
+      - Charge
 
 
 
