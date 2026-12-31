@@ -34,10 +34,10 @@ Pre_eta_jet = 2.5
 Pre_PT_track = 0      # GeV
 Pre_eta_track = 2.5
 
-Delphes = "FondosTTH"
+Delphes = "HL-LHC"
 Energy_label = "14TeV"
 BenchMark = "BM500"
-process = "Tau&NoTau"
+process = "gg-hh_pp-tth_pp-ttbar"
 
 # Cross-sections and Branching Ratios
 
@@ -76,10 +76,10 @@ bg3_xs_lep_NoTau = 24.78 * 1e6       # ab (W decays to e u)
 #     numero de eventos, la mezcla quedaria determinada por cuantos eventos se  
 #     generaron de cada uno y no por la fisica.                                                                                                                                                                                                                                                                                                                                 
 rutas = {
-#     "LQ - gg > hhj": {"BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                                                                  "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
-#                                     xs=xs_signal),
-#                    },
-#
+    "LQ - gg > hhj": {"BP500": dict(patron=["/mnt/R5/gbarco/BM500_gghhj_1800k/ROOTs/output_ggHH_bbtata_BP1_81_*_delphes_events.root",                                                                                                                  "/mnt/R5/gbarco/BM500_gghhj-3M/ROOTs/output_gg_hhj-3M_116_*_delphes_events.root"],
+                                     xs=xs_signal),
+                    },
+
     "BG1 - pp > tthj": {
         "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj-lep/ROOTs/output_*_delphes_events.root",   
                              xs=bg1_xs_lep),
@@ -89,25 +89,25 @@ rutas = {
                              xs=bg1_xs_had),
                     },
 
-    "BG1 - pp > tthj - NoTau": {
-        "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
-                             xs=bg1_xs_lep_NoTau),
-        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep_NoTau/ROOTs/output_*_delphes_events.root",
-                             xs=bg1_xs_semilep_NoTau),
-        "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
-                             xs=bg1_xs_had),
-                    },
-
-
-#    "BG2 - pp > ttbar": {
-#        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbar-lep/ROOTs/output_*_delphes_events.root",
-#                            xs=bg2_xs_lep),
-#        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_ttbar-semilep/ROOTs/output_*_delphes_events.root",
-#                            xs=bg2_xs_sl),
-#        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbar-had_Matched_4M/ROOTs/output_*_delphes_events.root",
-#                            xs=bg2_xs_had),
-#                    }, 
+#    "BG1 - pp > tthj - NoTau": {
+#        "leptonico": dict(patron="/mnt/R5/gbarco/pp_tthj_1800k/ROOTs/output_*_delphes_events.root",
+#                             xs=bg1_xs_lep_NoTau),
+#        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_tthj-semilep_NoTau/ROOTs/output_*_delphes_events.root",
+#                             xs=bg1_xs_semilep_NoTau),
+#        "hadronico": dict(patron="/mnt/R5/gbarco/pp_tthj-had/ROOTs/output_*_delphes_events.root",
+#                             xs=bg1_xs_had),
+#                    },
 #
+
+    "BG2 - pp > ttbar": {
+        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbar-lep/ROOTs/output_*_delphes_events.root",
+                            xs=bg2_xs_lep),
+        "semi-lep": dict(patron="/mnt/R5/gbarco/pp_ttbar-semilep/ROOTs/output_*_delphes_events.root",
+                            xs=bg2_xs_sl),
+        "hadronico": dict(patron="/mnt/R5/gbarco/pp_ttbar-had_Matched_4M/ROOTs/output_*_delphes_events.root",
+                            xs=bg2_xs_had),
+                    }, 
+
 
 #    "BG3 - pp > ttbar - NoTau": {
 #        "leptonico": dict(patron="/mnt/R5/gbarco/pp_ttbar-lep-NoTau/ROOTs/output_*_delphes_events.root", 
