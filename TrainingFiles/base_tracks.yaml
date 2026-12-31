@@ -44,7 +44,7 @@ data:
   val_file:   /mnt/R5/gbarco/TrainingV10_ttbar_MET100_KGC_euPT125/pp_output_val.h5
   test_file:  /mnt/R5/gbarco/TrainingV10_ttbar_MET100_KGC_euPT125/pp_output_test.h5
   class_dict: /mnt/R5/gbarco/TrainingV10_ttbar_MET100_KGC_euPT125/class_dict.yaml
-  norm_dict:  /mnt/R5/gbarco/TrainingV10_ttbar_MET100_KGC_euPT125/norm_dict.yaml
+  norm_dict:  /mnt/R5/gbarco/TrainingV10_ttbar_MET100_KGC_euPT125/norm_dict_top25.yaml
   batch_size: 3500 #3500
   num_workers: 12
   num_train: -1
@@ -62,7 +62,7 @@ data:
     Electron: Electron
     Muon: Muon
   num_inputs:
-    tracks: 50
+    tracks: 25
     Electron: 5      # <= n_rows de esa tabla en el dumper
     Muon: 5
   non_finite_to_num: false
